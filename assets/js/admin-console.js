@@ -5,7 +5,7 @@
   function draw() {
     var el = document.getElementById('admin');
     if (TPF.mode() !== 'prof') {
-      el.innerHTML = '<section class="card" style="margin:16px 0"><h1>Admin console</h1><p>Professor Mode is locked. Long-press the <b>build v1</b> label in the corner for 3 seconds, or:</p><button class="btn primary" type="button" id="adm-unlock">UNLOCK PROFESSOR MODE</button></section>';
+      el.innerHTML = '<section class="card" style="margin:16px 0"><h1>Admin console</h1><p>Professor Mode is locked. Long-press the <b>build</b> label in the header for 3 seconds, or:</p><button class="btn primary" type="button" id="adm-unlock">UNLOCK PROFESSOR MODE</button></section>';
       el.querySelector('#adm-unlock').onclick = function () { TPF.admin.ask('prof'); };
       return;
     }

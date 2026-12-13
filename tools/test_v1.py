@@ -60,7 +60,7 @@ async def audit_pages(br, base, vp, offline):
     pg = await ctx.new_page(); page_watch(pg, bag)
     if offline:
         await pg.goto(base); await pg.wait_for_function('navigator.serviceWorker && navigator.serviceWorker.controller', timeout=20000)
-        n = await pg.evaluate("""async () => { for (let i = 0; i < 100; i++) { const c = await caches.open('tpf-v1'); const k = await c.keys(); if (k.length >= self.PRE_N) return k.length; await new Promise(r => setTimeout(r, 200)); } const c = await caches.open('tpf-v1'); return (await c.keys()).length; }""".replace('self.PRE_N', str(PRE_N)))
+        n = await pg.evaluate("""async () => { for (let i = 0; i < 100; i++) { const c = await caches.open('tpf-v1.1'); const k = await c.keys(); if (k.length >= self.PRE_N) return k.length; await new Promise(r => setTimeout(r, 200)); } const c = await caches.open('tpf-v1.1'); return (await c.keys()).length; }""".replace('self.PRE_N', str(PRE_N)))
         ok(tag + ' SW precached all', n >= PRE_N, '%s of %s' % (n, PRE_N))
         await ctx.set_offline(True)
     for p in (PAGES[:6] if QUICK else PAGES):
@@ -76,6 +76,11 @@ async def audit_pages(br, base, vp, offline):
         ok(tag + ' images ' + p, not a['broken'], a['broken'])
         ok(tag + ' katex ' + p, a['katex'] == 0, a['katex'])
         ok(tag + ' title ' + p, 'Proof Foundry' in a['title'], a['title'])
+        ic = await pg.evaluate(ICON_CHECK)
+        ok(tag + ' every tab/nav button has an SVG icon ' + p, not ic['missing'] and ic['n'] >= 6, ic)
+        if '#' in p and p.endswith('#story'): ok(tag + ' lesson has 5 tabs with icons ' + p, await pg.locator('.tabbar .tab svg.ic').count() == 5)
+        if not offline:
+            c = await pg.evaluate(CONTRAST); ok(tag + ' contrast AA ' + p, not c['bad'] and c['checked'] > 5, c['bad'][:4])
         if p == '' and not offline and w == 1024:
             await pg.screenshot(path=os.path.join(SHOTS, 'hub-1024.png'))
     ok(tag + ' console clean', not bag['console'], bag['console'][:3])
@@ -230,11 +235,15 @@ async def walk_ride(ctx, pg, bag, base):
     st = await pg.evaluate('TPF_RIDE.state()'); ok('hint costs 25 fuel', st['fuel'] == 75, st['fuel'])
     inst = await pg.evaluate('TPF_RIDE.instance()'); await pg.evaluate('a => TPF_RIDE.answer(a)', inst['answer'])
     r = await pg.evaluate('TPF_RIDE.submit()'); ok('hinted credit capped at 0.5', r['ok'] and r['credit'] == 0.5, r)
+    c = await pg.evaluate(CONTRAST); ok('contrast ride feedback (ok, hinted)', not c['bad'], c['bad'][:4])
+    await pg.evaluate('TPF_RIDE.next()'); await pg.wait_for_timeout(120); c = await pg.evaluate(CONTRAST); ok('contrast ride item', not c['bad'], c['bad'][:4])
+    await pg.evaluate('TPF_RIDE.answer({})'); await pg.evaluate('TPF_RIDE.submit()'); await pg.wait_for_timeout(120); c = await pg.evaluate(CONTRAST); ok('contrast ride feedback (bad)', not c['bad'], c['bad'][:4])
     # failing run
     await pg.evaluate("TPF_RIDE.start('T2', 9, {splash: false})")
     while (await pg.evaluate('TPF_RIDE.state()'))['phase'] == 'item':
         await pg.evaluate('TPF_RIDE.answer({})'); await pg.evaluate('TPF_RIDE.submit()'); await pg.evaluate('TPF_RIDE.next()')
     ok('blank run fails', 'NOT YET' in await pg.inner_text('#ride'))
+    c = await pg.evaluate(CONTRAST); ok('contrast ride result (not yet)', not c['bad'], c['bad'][:4])
     ok('failed rerun keeps pass', await pg.evaluate("TPF.store.ridePassed('T2')"))
     ok('walk-ride console clean', not bag['console'], bag['console'][:3])
 
@@ -327,6 +336,68 @@ async def walk_modes(br, base):
     ok('walk-modes console clean', not bag['console'], bag['console'][:3])
     await ctx.close()
 
+
+# ---------- v1.1: layout fit, icons, contrast ----------
+CONTRAST = open(os.path.join(ROOT, 'tools', 'contrast.js'), encoding='utf8').read()
+FIT_VPS = [(1024, 690), (1180, 740)]   # usable iPad Safari/Chrome heights (chrome eats 70-100 px of 768 / 820)
+ICON_CHECK = """() => { const sel = '.tabbar .tab, .navbtn, .ride-tiers .btn, .mode-tabs .btn, .nav-sq'; const all = Array.from(document.querySelectorAll(sel)); return { n: all.length, missing: all.filter(e => !e.querySelector('svg.ic')).map(e => (e.id || e.className) + ' ' + e.textContent.trim().slice(0, 14)) }; }"""
+FIT_JS = r"""() => { const q = s => document.querySelector(s); const ih = innerHeight, iw = innerWidth;
+  const inside = e => { if (!e) return false; const r = e.getBoundingClientRect(); return r.top >= -0.5 && r.left >= -0.5 && r.bottom <= ih + 0.5 && r.right <= iw + 0.5 && r.width > 0; };
+  const nx = q('#story-next') || q('#story-to-toy'); const dots = Array.from(document.querySelectorAll('.dot'));
+  const caps = q('.story-caps'); const chip = q('.panel-chip'); const img = q('#panel-img');
+  return { scrollOK: document.documentElement.scrollHeight <= ih + 2, sh: document.documentElement.scrollHeight, ih,
+    header: inside(q('#topbar')), tabs: inside(q('.tabbar')), img: inside(q('.panel-img')), prev: inside(q('#story-prev')), next: inside(nx), dots: dots.length > 0 && dots.every(inside), count: inside(q('#story-count')),
+    capsOK: !caps || caps.scrollHeight <= caps.clientHeight + 1, capsIn: inside(caps),
+    chip: chip ? chip.textContent : null, fit: img ? getComputedStyle(img).objectFit : null, oldBack: !!Array.from(document.querySelectorAll('#pane-story button, #pane-story a')).find(b => /^\s*(←\s*)?back\s*$/i.test(b.textContent)), oldCaption: !!q('#pane-story .kicker') }; }"""
+async def layout_fit(br, base):
+    for (w, h) in FIT_VPS:
+        tag = 'fit %dx%d' % (w, h)
+        ctx = await br.new_context(viewport={'width': w, 'height': h}, service_workers='block')
+        bag = {'external': [], 'status': [], 'console': []}; watch(ctx, base, bag)
+        pg = await ctx.new_page(); page_watch(pg, bag)
+        for k in range(1, 5):
+            await pg.goto('about:blank'); await pg.goto(base + 'chapters/ch1/f%d/#story' % k); await pg.wait_for_timeout(250)
+            n = await pg.evaluate('TPF_LESSON.panels.length'); code = await pg.evaluate('TPF_LESSON.code'); sheets = await pg.evaluate('TPF_LESSON.panels.map(p => p.sheet)')
+            for i in range(n):
+                await pg.click('.dot[data-i="%d"]' % i); m = await pg.evaluate(FIT_JS); nm = '%s I.%d panel %d' % (tag, k, i + 1)
+                ok(nm + ' no vertical scroll', m['scrollOK'], '%s>%s' % (m['sh'], m['ih']))
+                ok(nm + ' header+tabs visible', m['header'] and m['tabs'], m)
+                ok(nm + ' art within viewport', m['img'], m)
+                ok(nm + ' nav row (arrows, dots, counter) within viewport', m['prev'] and m['next'] and m['dots'] and m['count'], m)
+                ok(nm + ' dialogue fits without inner scroll', m['capsOK'] and m['capsIn'], m)
+                ok(nm + ' chip + contain', m['chip'] == '%s P%02d · %s' % (code, i + 1, sheets[i]) and m['fit'] == 'contain', (m['chip'], m['fit']))
+                ok(nm + ' old BACK button and caption removed', not m['oldBack'] and not m['oldCaption'], m)
+            # keyboard + counter
+            await pg.click('.dot[data-i="0"]'); await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(60)
+            ok(tag + ' I.%d ArrowRight advances' % k, (await pg.inner_text('#story-count')).strip() == '2 / %d' % n, await pg.inner_text('#story-count'))
+            await pg.keyboard.press('ArrowLeft'); await pg.wait_for_timeout(60)
+            ok(tag + ' I.%d ArrowLeft goes back' % k, (await pg.inner_text('#story-count')).strip() == '1 / %d' % n)
+            await pg.click('.dot[data-i="%d"]' % (n - 1)); ok(tag + ' I.%d last panel offers TOY link' % k, await pg.locator('#story-to-toy').count() == 1)
+            # toy visuals are capped by height
+            await pg.goto('about:blank'); await pg.goto(base + 'chapters/ch1/f%d/#toy' % k); await pg.wait_for_timeout(400)
+            tall = await pg.evaluate("() => Array.from(document.querySelectorAll('.toy-svg, .board-svg')).filter(s => s.getBoundingClientRect().height > innerHeight * 0.52 + 2).map(s => Math.round(s.getBoundingClientRect().height))")
+            ok(tag + ' I.%d toy visuals capped by height' % k, not tall, tall)
+        ok(tag + ' console clean', not bag['console'], bag['console'][:3]); ok(tag + ' no external requests', not bag['external'], bag['external'][:3])
+        await ctx.close()
+
+async def contrast_states(br, base):
+    ctx = await br.new_context(viewport={'width': 1024, 'height': 768}, service_workers='block')
+    pg = await ctx.new_page()
+    async def chk(name):
+        c = await pg.evaluate(CONTRAST); ok('contrast ' + name, not c['bad'], c['bad'][:4])
+    await pg.goto(base); await pg.wait_for_timeout(200)
+    await pg.click('#btn-save'); await pg.wait_for_timeout(150); await chk('save panel modal')
+    await pg.keyboard.press('Escape')
+    await pg.click('#btn-demo'); await pg.fill('#pass-in', 'nope-nope'); await pg.click('#pass-go'); await pg.wait_for_timeout(300); await chk('passcode modal (wrong)')
+    await pg.goto(base + 'chapters/ch1/f1/#toy'); await pg.wait_for_function('window.TPF_TOY_BREAKIT_PRIMES && TPF_TOY_BREAKIT_PRIMES.ready')
+    await pg.evaluate("() => { const H = TPF_TOY_BREAKIT_PRIMES; H.reset(0); for (const s of TPF_QZ.toy.missions.M1.steps) H[s[0]].apply(H, s.slice(1)); }"); await pg.wait_for_timeout(300); await chk('toy after a win')
+    await pg.click('#t1-break'); await pg.wait_for_timeout(150); await chk('toy break-one-rule on')
+    await pg.goto('about:blank'); await pg.goto(base + 'chapters/ch1/f2/#toy'); await pg.wait_for_timeout(400); await chk('f2 toy')
+    await pg.goto('about:blank'); await pg.goto(base + 'chapters/ch1/f4/#toy'); await pg.wait_for_timeout(400); await chk('f4 toy')
+    await pg.goto('about:blank'); await pg.goto(base + 'chapters/ch1/f1/#field'); await pg.wait_for_function('window.TPF_FIELD && TPF_FIELD.ready'); await pg.click('#forge-check'); await pg.wait_for_timeout(200); await chk('forge feedback (bad)')
+    await pg.evaluate("() => { const a = TPF_QZ.field.answers; for (const id of Object.keys(a)) TPF_FIELD.set(id, a[id]); }"); await pg.click('#forge-check'); await pg.wait_for_timeout(200); await chk('forge feedback (ok)')
+    await ctx.close()
+
 # ---------- greps ----------
 def repo_files():
     out = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split()
@@ -361,15 +432,22 @@ async def main():
     t0 = time.time()
     async with async_playwright() as p:
         br = await p.chromium.launch()
-        for vp in ([] if '--walk' in sys.argv else VIEWPORTS):
-            for off in (False, True):
+        for vp in ([] if '--walk' in sys.argv else (VIEWPORTS[:1] if '--ui' in sys.argv else VIEWPORTS)):
+            for off in ((False,) if '--ui' in sys.argv else (False, True)):
                 n0 = R['pass'] + len(R['fail'])
                 await audit_pages(br, base, vp, off)
                 print('audit %dx%d %s: %d checks, %d failing so far' % (vp[0], vp[1], 'offline' if off else 'online', R['pass'] + len(R['fail']) - n0, len(R['fail'])), flush=True)
-        a0 = R['pass']
         async def guard(name, coro):
             try: return await coro
             except Exception as e: ok(name + ' crashed', False, repr(e)); return None
+        a0 = R['pass']
+        if '--walk' not in sys.argv:
+            n0 = R['pass'] + len(R['fail']); await guard('layout-fit', layout_fit(br, base)); print('layout fit: %d checks, %d failing so far' % (R['pass'] + len(R['fail']) - n0, len(R['fail'])), flush=True)
+            await guard('contrast-states', contrast_states(br, base))
+        if '--ui' in sys.argv:
+            await br.close(); httpd.shutdown(); print('ui: %d passed, %d failed' % (R['pass'], len(R['fail'])))
+            for f in R['fail'][:60]: print('  FAIL', f)
+            subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'inject_hashes.py')], env={k: v for k, v in os.environ.items() if k not in ('TPF_ADMIN_PASSWORD', 'TPF_DEMO_PASSCODE')}, check=True, capture_output=True); sys.exit(1 if R['fail'] else 0)
         r = await guard('walk-lessons', walk_lessons(br, base))
         if r:
             ctx, pg, bag = r

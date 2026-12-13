@@ -61,7 +61,7 @@
   function tierTabs() {
     return '<nav class="ride-tiers" aria-label="Checkride tiers">' + C.order.map(function (t) {
       var cfg = C.tiers[t], ok = open(t), cl = cfg.cloaked && !ok, r = TPF.store.ride(t);
-      return '<button type="button" class="btn' + (t === tier ? ' primary' : '') + (ok ? '' : ' locked') + '" data-tier="' + t + '">' + (cl ? '▒▒▒ ▒▒▒▒ · CLOAKED' : cfg.name) + (r.passed ? ' ✓' : '') + '</button>';
+      return '<button type="button" class="btn' + (t === tier ? ' primary' : '') + (ok ? '' : ' locked') + '" data-tier="' + t + '">' + TPF.icon(cl ? 'lock' : ({ T1: 'sketch', T2: 'bench', T3: 'theorem', T4: 'book' })[t]) + (cl ? '▒▒▒ ▒▒▒▒ · CLOAKED' : cfg.name) + (r.passed ? ' ✓' : '') + '</button>';
     }).join('') + '</nav>';
   }
   function shell(inner) {
@@ -74,7 +74,7 @@
     var cfg = C.tiers[tier], r = TPF.store.ride(tier);
     shell('<section class="card ride-intro"><p class="zone">' + TPF.esc(cfg.zone) + (tier === 'T4' ? ' · Uncle Paul keeps The Book' : '') + '</p><p>' + cfg.draw + ' questions drawn from a pool of ' + pool(tier).length + '. Pass with <b>' + cfg.pass + ' of ' + cfg.draw + '</b>. You start with <b>' + C.fuel + ' fuel</b>; each hint burns ' + C.hintCost + ' and caps that question at half credit.</p>' +
       (r.runs ? '<p class="small">Best so far: ' + r.best + ' / ' + cfg.draw + (r.passed ? ' · <span class="tag green">PASSED</span>' : '') + (r.perfect ? ' <span class="tag gold">PERFECT</span>' : '') + '</p>' : '') +
-      '<p class="small muted">Iris: “I don\'t grade effort. I grade whether it breaks.”</p><button class="btn gold" type="button" id="ride-begin">BEGIN ' + cfg.name.toUpperCase() + '</button></section>');
+      '<p class="small muted">Iris: “I don\'t grade effort. I grade whether it breaks.”</p><button class="btn gold" type="button" id="ride-begin">' + TPF.icon('ride') + 'BEGIN ' + cfg.name.toUpperCase() + '</button></section>');
     el.querySelector('#ride-begin').onclick = function () { start(tier); };
   }
   function drawIntro() { shell('<section class="card"><p>Iris adjusts her glasses…</p></section>'); }
@@ -178,6 +178,7 @@
   TPF.ready(function () {
     el = document.getElementById('ride'); var t = TPF.q('tier'); if (t && C.tiers[t]) tier = t;
     else { var best = C.order.filter(function (x) { return open(x); }); tier = best.length ? best[best.length - 1] : 'T1'; if (tier === 'T4' && !TPF.store.ridePassed('T3')) tier = 'T3'; }
+    TPF.setHeader({ back: { href: './', label: 'CHAPTER I' }, kicker: 'Chapter I checkride', title: 'IRIS ASKS' });
     drawHome(); hook();
     g.addEventListener('tpf:mode', function () { hook(); if (!run) drawHome(); });
   });

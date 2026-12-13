@@ -85,20 +85,20 @@
 
   /* ---------- lesson page ---------- */
   var L = null, K = 0;
-  var TABS = [['story', 'STORY'], ['toy', 'TOY'], ['code', 'CODEX'], ['field', 'Forge Job'], ['log', 'PROOF LOG']];
+  var TABS = [['story', 'STORY', 'story'], ['toy', 'TOY', 'toy'], ['code', 'CODEX', 'codex'], ['field', 'Forge Job', 'forge'], ['log', 'PROOF LOG', 'log']];
   var current = 'story', storyIdx = 0;
   TPF.pageStage = function () { return { tab: current, panel: storyIdx }; };
   function plateState() { return TPF.store.lessonDone(K); }
   function hero() {
     var done = plateState();
-    return '<section class="lesson-hero card indigo"><div class="kicker" style="color:#F6E7B0">Shelf I · The Liar\'s Workshop · Lesson ' + L.code + '</div>' +
-      '<h1 style="color:#fff">' + esc(L.title) + '</h1><p class="small" style="color:#dfe6f5">' + L.hook + '</p>' +
-      '<div class="row small"><span class="tag ' + (done ? 'gold' : '') + '" id="plate-tag">' + (done ? 'THEOREM VAULTED · ' + esc(L.plate.title) : 'Plate I.' + K + ' · not yet vaulted') + '</span>' +
-      '<a class="btn sm" href="../" style="margin-left:auto">Chapter I</a>' + (K > 1 ? '<a class="btn sm" href="../f' + (K - 1) + '/">← I.' + (K - 1) + '</a>' : '') + (K < 4 ? '<a class="btn sm" href="../f' + (K + 1) + '/">I.' + (K + 1) + ' →</a>' : '<a class="btn sm" href="../ride.html?from=ch1f4">IRIS ASKS →</a>') + '</div></section>';
+    var prev = K > 1 ? '<a class="btn sm" href="../f' + (K - 1) + '/" aria-label="Lesson I.' + (K - 1) + '">' + TPF.icon('back') + '<span class="lbl">I.' + (K - 1) + '</span></a>' : '';
+    var next = K < 4 ? '<a class="btn sm" href="../f' + (K + 1) + '/" aria-label="Lesson I.' + (K + 1) + '"><span class="lbl">I.' + (K + 1) + '</span>' + TPF.icon('next') + '</a>' : '<a class="btn sm gold" href="../ride.html?from=ch1f4">' + TPF.icon('ride') + '<span class="lbl">IRIS ASKS</span></a>';
+    return '<div class="hero-row"><span class="tag ' + (done ? 'gold' : '') + '" id="plate-tag">' + (done ? 'THEOREM VAULTED · ' + esc(L.plate.title) : 'Plate I.' + K + ' · not yet vaulted') + '</span><span class="grow"></span>' + prev + next + '</div>' +
+      '<p class="hook small">' + L.hook + '</p>';
   }
   function tabsHTML() {
     return '<nav class="tabbar" role="tablist" aria-label="Lesson sections">' + TABS.map(function (t) {
-      return '<a role="tab" class="tab" id="tab-' + t[0] + '" href="#' + t[0] + '" aria-controls="pane-' + t[0] + '" data-noremember>' + t[1] + '</a>';
+      return '<a role="tab" class="tab" id="tab-' + t[0] + '" href="#' + t[0] + '" aria-controls="pane-' + t[0] + '" data-noremember>' + TPF.icon(t[2]) + '<span class="lbl">' + t[1] + '</span></a>';
     }).join('') + '</nav>';
   }
   function show(tab, noScroll) {
@@ -109,29 +109,39 @@
       if (p) p.hidden = t[0] !== tab; if (b) { b.setAttribute('aria-selected', t[0] === tab ? 'true' : 'false'); b.classList.toggle('on', t[0] === tab); }
     });
     if (tab === 'toy') mountToy(); if (tab === 'field') mountField(); if (tab === 'code') mountCodex(); if (tab === 'log') drawLog();
-    if (!noScroll) { var tb = document.querySelector('.tabbar'); if (tb && g.scrollY > tb.offsetTop) g.scrollTo(0, Math.max(0, document.getElementById('lesson-hero-wrap').offsetHeight - 10)); }
+    var hw = document.getElementById('lesson-hero-wrap'); if (hw) hw.hidden = (tab === 'story');
+    if (!noScroll) { var hb = document.getElementById('topbar'), hh = hb ? hb.offsetHeight : 0; if (g.scrollY > hh) g.scrollTo(0, hh); }
   }
   /* STORY */
   var SPK = { n: 'CONSOLE', a: 'AVRAM', v: 'IRIS', f: 'KIT' };
-  function drawStory() {
-    var el = document.getElementById('pane-story'); var p = L.panels[storyIdx];
-    var legend = (p.id === 'ch1/f3/p9');
-    el.innerHTML = '<div class="story">' +
-      '<figure class="panel-fig"><div class="panel-img"><img id="panel-img" src="../../../' + p.img + '" alt="' + esc(p.alt) + '" width="576" height="432">' +
-      (p.sheet !== 'LAB' ? '<span class="tag hist-tag">HISTORICAL</span>' : '') + (legend ? '<span class="legend-stamp">LEGEND</span>' : '') +
-      (p.cup ? '<button type="button" class="cup-btn hold" id="coffee-cup" aria-label="A tiny coffee cup on a high ledge">☕</button>' : '') + '</div>' +
-      '<figcaption class="caps">' + p.caps.map(function (c) { return '<p class="cap cap-' + c.s + '"><b>' + SPK[c.s] + '</b> ' + esc(c.t) + '</p>'; }).join('') + '</figcaption></figure>' +
-      '<div class="story-nav row"><button class="btn" type="button" id="story-prev"' + (storyIdx ? '' : ' disabled') + '>← Back</button>' +
-      '<span class="kicker" id="story-count">Panel ' + (storyIdx + 1) + ' of ' + L.panels.length + '</span>' +
-      (storyIdx < L.panels.length - 1 ? '<button class="btn primary" type="button" id="story-next">Next →</button>' : '<a class="btn gold" href="#toy" id="story-to-toy" data-noremember>To the TOY →</a>') + '</div>' +
-      '<div class="dots" role="group" aria-label="Panels">' + L.panels.map(function (q, i) { return '<button type="button" class="dot' + (i === storyIdx ? ' on' : '') + '" data-i="' + i + '" aria-label="Panel ' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('') + '</div></div>';
-    el.querySelector('#story-prev').onclick = function () { go(storyIdx - 1); };
-    var nx = el.querySelector('#story-next'); if (nx) nx.onclick = function () { go(storyIdx + 1); };
-    el.querySelectorAll('.dot').forEach(function (d) { d.onclick = function () { go(+d.getAttribute('data-i')); }; });
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function drawStory(focus) {
+    var el = document.getElementById('pane-story'); var p = L.panels[storyIdx]; var N = L.panels.length;
+    var legend = (p.id === 'ch1/f3/p9'), hist = (p.sheet !== 'LAB');
+    var last = storyIdx >= N - 1;
+    el.innerHTML = '<div class="story"><div class="story-main">' +
+      '<figure class="panel-fig"><div class="panel-img"><img id="panel-img" src="../../../' + p.img + '" alt="' + esc(p.alt) + '" width="576" height="432" decoding="async">' +
+      '<span class="panel-chip' + (hist ? ' hist-tag' : '') + '">' + esc(L.code) + ' P' + pad2(p.n || storyIdx + 1) + ' · ' + esc(p.sheet) + '</span>' + (legend ? '<span class="legend-stamp">LEGEND</span>' : '') +
+      (p.cup ? '<button type="button" class="cup-btn hold" id="coffee-cup" aria-label="A tiny coffee cup on a high ledge">☕</button>' : '') + '</div></figure>' +
+      '<div class="story-nav"><button class="nav-sq" type="button" id="story-prev" aria-label="Previous panel"' + (storyIdx ? '' : ' disabled') + '>' + TPF.icon('back') + '</button>' +
+      '<div class="dots" role="group" aria-label="Panels">' + L.panels.map(function (q, i) { return '<button type="button" class="dot' + (i === storyIdx ? ' on' : '') + '" data-i="' + i + '" aria-label="Panel ' + (i + 1) + '"' + (i === storyIdx ? ' aria-current="true"' : '') + '></button>'; }).join('') + '</div>' +
+      (last ? '<a class="nav-sq fill" href="#toy" id="story-to-toy" data-noremember aria-label="To the TOY">' + TPF.icon('toy') + '</a>' : '<button class="nav-sq fill" type="button" id="story-next" aria-label="Next panel">' + TPF.icon('next') + '</button>') + '</div>' +
+      '<div class="story-count" id="story-count" aria-live="polite">' + (storyIdx + 1) + ' / ' + N + '</div></div>' +
+      '<div class="story-caps" role="group" aria-label="Dialogue">' + p.caps.map(function (c) { return '<p class="cap cap-' + c.s + '"><b>' + SPK[c.s] + '</b> ' + esc(c.t) + '</p>'; }).join('') + '</div></div>';
+    el.querySelector('#story-prev').onclick = function () { go(storyIdx - 1, '#story-prev'); };
+    var nx = el.querySelector('#story-next'); if (nx) nx.onclick = function () { go(storyIdx + 1, '#story-next'); };
+    el.querySelectorAll('.dot').forEach(function (d) { d.onclick = function () { var i = +d.getAttribute('data-i'); go(i, '.dot[data-i="' + i + '"]'); }; });
     var cup = el.querySelector('#coffee-cup'); if (cup) cup.onclick = function () { TPF.store.cup(p.id); cup.classList.add('found'); toast('☕ Coffee cup ' + TPF.store.raw().cups.length + ' of 9 found. MARGIN NOTES updated.'); };
+    var pi = el.querySelector('.panel-img'), sx = null, sy = null;
+    pi.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+    pi.addEventListener('touchend', function (e) {
+      if (sx == null) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) go(storyIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    if (focus) { var fb = el.querySelector(focus); if (fb && !fb.disabled) fb.focus({ preventScroll: true }); }
     TPF.store.storySeen(K, storyIdx + 1);
   }
-  function go(i) { storyIdx = Math.max(0, Math.min(L.panels.length - 1, i)); drawStory(); }
+  function go(i, focus) { var j = Math.max(0, Math.min(L.panels.length - 1, i)); if (j === storyIdx && !focus) return; storyIdx = j; drawStory(focus); }
   function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3200); }
   TPF.toast = toast;
   /* TOY frame */
@@ -152,7 +162,7 @@
     },
     lesson: function () { return K; }
   };
-  function refreshHero() { var w = document.getElementById('lesson-hero-wrap'); if (w) w.innerHTML = hero(); }
+  function refreshHero() { var w = document.getElementById('lesson-hero-wrap'); if (w) { w.innerHTML = hero(); if (TPF.math) TPF.math.render(w); } }
   function mountToy() {
     if (toyMounted) { drawMissions(); return; }
     toyMounted = true;
@@ -170,7 +180,7 @@
     var ids = [];
     el.innerHTML = '<div class="forge-head"><div class="kicker">Forge Job · ' + esc(L.forge.time) + ' · no multiple choice</div><h2>' + esc(L.forge.title) + '</h2>' +
       '<p>' + L.forge.setting + '</p><p class="small muted"><b>Inputs:</b> ' + L.forge.inputs + '</p></div><div id="forge-visual"></div><div id="forge-tasks"></div>' +
-      '<div class="row"><button class="btn primary" type="button" id="forge-check">CHECK MY WORK</button><span id="forge-stars">' + TPF.starsHTML(TPF.store.fieldStars(K)) + '</span></div>' +
+      '<div class="row"><button class="btn primary" type="button" id="forge-check">' + TPF.icon('check') + 'CHECK MY WORK</button><span id="forge-stars">' + TPF.starsHTML(TPF.store.fieldStars(K)) + '</span></div>' +
       '<div class="feedback info" id="forge-msg" role="status">Scoring: ' + L.forge.scoring + '</div>';
     if (def.visual) def.visual(el.querySelector('#forge-visual'));
     var box = el.querySelector('#forge-tasks');
@@ -260,11 +270,17 @@
   TPF.lessonPage = function (k) {
     K = k; L = g.TPF_LESSON;
     var main = document.getElementById('lesson');
-    main.innerHTML = '<div id="lesson-hero-wrap">' + hero() + '</div>' + tabsHTML() + TABS.map(function (t) { return '<section class="pane" role="tabpanel" id="pane-' + t[0] + '" aria-labelledby="tab-' + t[0] + '" hidden></section>'; }).join('');
+    TPF.setHeader({ back: { href: '../', label: 'CHAPTER I' }, kicker: 'Shelf I · Lesson ' + L.code, title: L.title, h1: true });
+    main.innerHTML = tabsHTML() + '<div id="lesson-hero-wrap" class="hero-strip" hidden>' + hero() + '</div>' + TABS.map(function (t) { return '<section class="pane" role="tabpanel" id="pane-' + t[0] + '" aria-labelledby="tab-' + t[0] + '" hidden></section>'; }).join('');
     drawStory();
     var r = TPF.restoreHere(function (r) { if (r.stage && r.stage.panel != null) { storyIdx = r.stage.panel; drawStory(); } });
     show((location.hash || '#story').slice(1), true);
     g.addEventListener('hashchange', function () { show((location.hash || '#story').slice(1)); });
+    document.addEventListener('keydown', function (e) {
+      if (current !== 'story' || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      var t = e.target, tag = t && t.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.getElementById('pass-modal') || document.querySelector('.modal-bg')) return;
+      if (e.key === 'ArrowLeft') { go(storyIdx - 1, storyIdx ? '#story-prev' : null); } else if (e.key === 'ArrowRight' && storyIdx < L.panels.length - 1) { go(storyIdx + 1, '#story-next'); }
+    });
     g.addEventListener('tpf:mode', function () { drawMissions(); refreshHero(); if (current === 'log') drawLog(); if (current === 'code') mountCodex(); if (TPF.answers) { TPF.answers.mount(document.getElementById('toy-ribbon'), 'toy'); TPF.answers.mount(document.getElementById('field-ribbon'), 'field'); } if (g.TPF_TOYDEF && g.TPF_TOYDEF.modeChanged) g.TPF_TOYDEF.modeChanged(); });
     g.addEventListener('online', function () { if (current === 'log') drawLog(); }); g.addEventListener('offline', function () { if (current === 'log') drawLog(); });
     return r;

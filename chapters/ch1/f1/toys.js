@@ -196,7 +196,7 @@
   g.TPF_TOYDEF = {
     mount: function (stage, a) {
       el = stage; api = a; S = fresh(0);
-      el.innerHTML = '<div class="row" style="justify-content:space-between"><div class="mode-tabs"><button class="btn" type="button" data-mode="primes">PRIME MACHINE</button><button class="btn" type="button" data-mode="circle">CIRCLE</button></div>' +
+      el.innerHTML = '<div class="row" style="justify-content:space-between"><div class="mode-tabs"><button class="btn" type="button" data-mode="primes">' + TPF.icon('cog') + 'PRIME MACHINE</button><button class="btn" type="button" data-mode="circle">' + TPF.icon('circle') + 'CIRCLE</button></div>' +
         '<button type="button" class="switch" role="switch" aria-checked="false" id="t1-break"><span class="knob"></span>BREAK ONE RULE: allow "proof by 1,000 examples"</button></div>' +
         '<div id="t1-body"></div><div id="t1-ex"></div><div class="feedback info" id="t1-fb" role="status">Scrub n. When the machine prints a composite, pin it.</div>';
       el.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { S.mode = b.getAttribute('data-mode'); draw(); }; });

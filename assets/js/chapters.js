@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   var TPF = g.TPF = g.TPF || {};
-  g.TPF_BUILD = TPF.BUILD = 'build v1';
+  g.TPF_BUILD = TPF.BUILD = 'build v1.1';
   var me = document.currentScript;
   TPF.ROOT = new URL('../../', me ? me.src : location.href).href;
   TPF.url = function (p) { return new URL(p, TPF.ROOT).href; };
@@ -97,28 +97,36 @@
 
   /* ---------- header & chrome ---------- */
   var LOGO = '<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#22355C" stroke="#D4A017" stroke-width="3"/><path d="M10 28 L20 9 L30 28 Z" fill="none" stroke="#F4F6FB" stroke-width="2.5"/><path d="M15 28 L20 19 L25 28 Z" fill="#D4A017"/></svg>';
+  function ico(n) { return TPF.icon ? TPF.icon(n) : ''; }
   TPF.header = function (opts) {
     opts = opts || {};
-    var h = document.createElement('header'); h.className = 'topbar'; h.id = 'topbar';
+    var titled = document.body.hasAttribute('data-hdr');
+    var h = document.createElement('header'); h.className = 'topbar' + (titled ? ' has-title' : ''); h.id = 'topbar';
     var ret = TPF.returnLink();
-    var back = ret ? '<a class="btn sm gold" id="return-link" href="' + ret.href + '" data-noremember>' + ret.label + '</a>' : '';
+    var back = ret ? '<a class="btn sm gold" id="return-link" href="' + ret.href + '" data-noremember>' + ico('back') + '<span class="lbl">' + ret.label.replace(/^\u2190\s*/, '') + '</span></a>' : '';
     h.innerHTML = '<div class="wrap">' +
       '<a class="brand" href="' + TPF.url('') + '" aria-label="The Proof Foundry: The Vault">' + LOGO + '<span>The Proof Foundry</span></a>' + back +
+      '<span id="hdr-back-slot"></span><div class="hdr-title" id="hdr-title" hidden></div>' +
       '<span class="grow"></span><nav class="topnav" aria-label="Foundry">' +
-      '<a class="btn" href="' + TPF.url('toys.html') + '">ALL TOYS &amp; FORGE JOBS</a>' +
-      '<a class="btn" href="' + TPF.url('checkrides.html') + '">ALL CHECKRIDES</a>' +
-      '<a class="btn" href="' + TPF.url('deck/') + '">CODEX</a>' +
-      '<a class="btn" href="' + TPF.url('archive/') + '">MARGIN NOTES</a>' +
-      '<button class="btn" type="button" id="btn-save">SAVE / RESTORE</button>' +
-      '<button class="btn" type="button" id="btn-demo">DEMO MODE</button>' +
-      '</nav></div>';
+      '<a class="navbtn" href="' + TPF.url('toys.html') + '" aria-label="All toys and Forge Jobs" title="All toys &amp; Forge Jobs">' + ico('toy') + '<span>TOYS</span></a>' +
+      '<a class="navbtn" href="' + TPF.url('checkrides.html') + '" aria-label="All checkrides" title="All checkrides">' + ico('ride') + '<span>RIDES</span></a>' +
+      '<a class="navbtn" href="' + TPF.url('deck/') + '" aria-label="CODEX" title="CODEX">' + ico('codex') + '<span>CODEX</span></a>' +
+      '<a class="navbtn" href="' + TPF.url('archive/') + '" aria-label="Margin notes" title="Margin notes">' + ico('notes') + '<span>NOTES</span></a>' +
+      '<button class="navbtn" type="button" id="btn-save" aria-label="Save or restore" title="Save / restore">' + ico('save') + '<span>SAVE</span></button>' +
+      '<button class="navbtn" type="button" id="btn-demo" aria-label="Demo mode" title="Demo mode">' + ico('demo') + '<span>DEMO</span></button>' +
+      '</nav><div class="build-label hold" id="build-label" role="note" title="' + TPF.BUILD + '">' + TPF.BUILD + '</div></div>';
     document.body.insertBefore(h, document.body.firstChild);
     h.querySelector('#btn-save').addEventListener('click', function () { TPF.savePanel && TPF.savePanel.open(); });
     h.querySelector('#btn-demo').addEventListener('click', function () { TPF.admin && TPF.admin.ask('demo'); });
-    var bl = document.createElement('div'); bl.className = 'build-label hold'; bl.id = 'build-label'; bl.textContent = TPF.BUILD;
-    bl.setAttribute('role', 'note'); bl.title = TPF.BUILD;
-    document.body.appendChild(bl);
+    var bl = h.querySelector('#build-label'); bl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     return h;
+  };
+  /* Fill the slim header's back button and kicker/title block (lesson and checkride pages). */
+  TPF.setHeader = function (o) {
+    var t = document.getElementById('hdr-title'), s = document.getElementById('hdr-back-slot'); if (!t) return;
+    if (s) s.innerHTML = o.back ? '<a class="btn sm" id="hdr-back" href="' + o.back.href + '">' + ico('back') + '<span class="lbl">' + TPF.esc(o.back.label) + '</span></a>' : '';
+    t.innerHTML = '<span class="kicker">' + TPF.esc(o.kicker || '') + '</span><span class="ttl"' + (o.h1 ? ' role="heading" aria-level="1"' : '') + '>' + TPF.esc(o.title || '') + '</span>'; t.hidden = false;
+    t.title = (o.kicker || '') + ' · ' + (o.title || '');
   };
   TPF.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   TPF.starsHTML = function (n, of) { of = of || 3; var s = '<span class="stars" aria-label="' + n + ' of ' + of + ' stars">'; for (var i = 0; i < of; i++) s += i < n ? '★' : '<span class="off">★</span>'; return s + '</span>'; };

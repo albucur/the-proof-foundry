@@ -133,7 +133,7 @@
       '<span class="small">Size</span><button class="btn sm" type="button" id="t4-smaller">−</button><b>' + S.n + '×' + S.n + '</b><button class="btn sm" type="button" id="t4-bigger">+</button></div>' +
       '<div class="board-wrap" style="margin-top:8px"><div>' + boardSVG() + '</div><div style="flex:1;min-width:220px"><div class="tool-seg" role="group" aria-label="Tool"><button class="btn sm' + (S.tool === 'place' ? ' on' : '') + '" type="button" data-tool="place">PLACE DOMINO</button><button class="btn sm' + (S.tool === 'cut' ? ' on' : '') + '" type="button" data-tool="cut">CUT / RESTORE SQUARE</button></div>' +
       '<p class="small muted">Place: tap two neighbouring squares (or drag from one to the next). Tap a domino to lift it.</p>' +
-      '<div class="row"><button type="button" class="switch" role="switch" id="t4-colours" aria-checked="' + S.colours + '" style="border-color:#1B2A4A;color:#1B2A4A;background:#eef2fa"><span class="knob"></span>COLOURS</button>' +
+      '<div class="row"><button type="button" class="switch" role="switch" id="t4-colours" aria-checked="' + S.colours + '"><span class="knob"></span>COLOURS</button>' +
       (S.colours ? '<span class="counter" id="t4-counter">dark ' + cn.dark + ' · light ' + cn.light + '</span>' : '') + '</div>' +
       '<p class="small">Squares ' + cn.squares + ' · dominoes placed ' + cn.tiles + ' · moves ' + S.moves + '</p>' +
       '<div class="row"><button class="btn" type="button" id="t4-auto">AUTO-TRY ×1000</button><button class="btn" type="button" id="t4-clear">LIFT ALL</button>' + (S.n === 8 ? '<button class="btn gold" type="button" id="t4-gomory">GOMORY SNAKE</button>' : '') + '</div>' +

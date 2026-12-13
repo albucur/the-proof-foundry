@@ -1,4 +1,4 @@
-/* Hub · THE VAULT */
+/* Hub · THE VAULT (dark navy) */
 .hub-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:center;margin:18px 0}
 @media (max-width:900px){.hub-hero{grid-template-columns:minmax(0,1fr)}}
 .hub-hero h1{font-size:2.1rem;margin-top:.1em}
@@ -10,11 +10,16 @@
 .hub-tiles{margin:14px 0}
 .plain-list{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}
 .plain-list .btn{width:100%;justify-content:flex-start}
-.scrap{margin:16px 0;background:linear-gradient(#efe4c8,#e3d4ad)}
+.hub-tiles .btn.primary{margin-top:4px}
+.scrap{margin:16px 0;background:linear-gradient(160deg,var(--surface2),var(--surface))}
 .pin-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.pin-card{position:relative;background:#fffaf0;border:2px solid #cdbb8f;border-radius:10px;padding:14px 12px 10px;transform:rotate(-1deg);box-shadow:0 3px 8px rgba(0,0,0,.1)}
+/* the pinned notes stay paper: dark ink on cream, lit against the navy board */
+.pin-card{position:relative;background:#f5ecd6;color:#1F242D;border:2px solid #cdbb8f;border-radius:10px;padding:14px 12px 10px;transform:rotate(-1deg);box-shadow:0 6px 14px rgba(0,0,0,.45)}
 .pin-card:nth-child(even){transform:rotate(1.2deg)}
 .pin-card.on{border-color:#B3261E}
-.pin-card .pin-head{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F6E7B0,#B8860B);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.pin-card .kicker{color:#7a5a00}
+.pin-card .muted{color:#4d5260}
+.pin-card .katex{color:#1F242D}
+.pin-card .pin-head{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F6E7B0,#B8860B);box-shadow:0 2px 3px rgba(0,0,0,.4)}
 .pin-card .claim{font-size:1.05rem;margin:.3em 0}
 .pin-card .claim s{text-decoration-color:#B3261E;text-decoration-thickness:2px}

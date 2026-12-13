@@ -23,9 +23,9 @@
         var d = S.lessonDone(l.k), L = S.lesson(l.k), m = ['M1', 'M2', 'M3', 'M4'].filter(function (x) { return L.toy[x] && L.toy[x].done; }).length;
         return '<article class="card"><div class="row"><span class="tag ' + (d ? 'gold' : '') + '">' + (d ? 'THEOREM VAULTED' : 'Plate I.' + l.k) + '</span><span class="small muted">' + l.code + '</span></div><h3><a class="title-link" href="f' + l.k + '/">' + TPF.esc(l.title) + '</a></h3>' +
           '<p class="small">Plate: <i>' + TPF.esc(l.plate) + '</i><br>Toy: ' + TPF.esc(l.toy) + ' · ' + m + ' of 4 missions<br>Forge Job: ' + TPF.esc(l.field) + ' · ' + TPF.starsHTML(S.fieldStars(l.k)) + '</p>' +
-          '<div class="row"><a class="btn primary" href="f' + l.k + '/#story">STORY</a><a class="btn" href="f' + l.k + '/#toy">TOY</a><a class="btn" href="f' + l.k + '/#field">Forge Job</a></div></article>';
+          '<div class="row"><a class="btn primary" href="f' + l.k + '/#story">' + TPF.icon('story') + 'STORY</a><a class="btn" href="f' + l.k + '/#toy">' + TPF.icon('toy') + 'TOY</a><a class="btn" href="f' + l.k + '/#field">' + TPF.icon('forge') + 'Forge Job</a></div></article>';
       }).join('') + '</section>' +
-      '<section class="card" style="margin:16px 0"><div class="row"><div style="margin-right:auto"><div class="kicker">Chapter I checkride</div><h2>IRIS ASKS</h2><p class="small">' + (TPF.req('ch1.ride.T1') ? 'Sketch is open.' : 'Opens when Lessons I.1–I.4 are vaulted (' + S.lessonsDone() + ' of 4).') + '</p></div><a class="btn gold" href="ride.html?from=ch1">ENTER IRIS ASKS</a></div></section>' +
+      '<section class="card" style="margin:16px 0"><div class="row"><div style="margin-right:auto"><div class="kicker">Chapter I checkride</div><h2>IRIS ASKS</h2><p class="small">' + (TPF.req('ch1.ride.T1') ? 'Sketch is open.' : 'Opens when Lessons I.1–I.4 are vaulted (' + S.lessonsDone() + ' of 4).') + '</p></div><a class="btn gold" href="ride.html?from=ch1">' + TPF.icon('ride') + 'ENTER IRIS ASKS</a></div></section>' +
       crew() +
       '<section class="card"><div class="kicker">Chapter 0 · coming next</div><p class="small">Bench Check (nine calibration instruments) arrives in the next build. The hook is already wired: your progress here carries straight over.</p></section>';
   }

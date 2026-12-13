@@ -3,7 +3,7 @@
 *Patterns lie. Only proof survives.* A browser-based proof-and-reasoning workshop for Avram, built by Alex Bucur.
 
 - **Live site:** https://albucur.github.io/the-proof-foundry/index.html
-- **Current build:** `v1` (M1a: Core Engine + Chapter I + real Chapter I art)
+- **Current build:** `v1.1` (M1a + UI layout patch: panel-fit story screens, Oil-and-Water nav, icons, dark navy theme)
 - **Owner:** Alex Bucur
 
 ## What is in v1

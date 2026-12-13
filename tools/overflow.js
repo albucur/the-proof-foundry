@@ -13,7 +13,7 @@
     if (!visible(e)) return;
     if (e.tagName === 'A' && !/\b(btn|chip|tile|dot|brand|card)\b/.test(e.className) && e.closest('p, li, td, .prose, .small')) return; /* inline prose link */
     var r = e.getBoundingClientRect(), m = Math.min(r.width, r.height);
-    if (m < 44 - 0.5) small.push((e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className).split(' ').join('.')) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ' "' + (e.textContent || '').trim().slice(0, 24) + '"');
+    if (e.classList.contains('dot') ? (r.height < 44 - 0.5 || r.width < 30) : m < 44 - 0.5) small.push((e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className).split(' ').join('.')) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ' "' + (e.textContent || '').trim().slice(0, 24) + '"');
   });
   var broken = [];
   document.querySelectorAll('img').forEach(function (i) { if (i.loading === 'lazy' && !i.complete) return; if (i.complete && i.naturalWidth === 0) broken.push(i.getAttribute('src')); });

@@ -1,6 +1,17 @@
-# PATCH LIST (open items after v1)
+# PATCH LIST (open items after v1.1)
 
 Owner: Alex Bucur
+
+## Done in v1.1
+- [x] Story panel + dialogue fit one iPad screen (no scroll) at 1024x690 and 1180x740.
+- [x] Oil-and-Water style nav (arrow, dots, arrow, n / N) on dark; panel ID chip on the art.
+- [x] Consistent inline SVG icons on every tab and nav button.
+- [x] Dark navy theme with AA contrast.
+
+## UI follow-ups (v1.1)
+- [ ] Portrait iPad (768 wide) stacks the dialogue under a smaller panel and the header wraps to two rows; fine to read, not a fit target.
+- [ ] Toy and Forge Job screens still scroll when their controls are tall; only the fixed-size visuals were capped by height.
+- [ ] Dialogue cards use a coloured speaker badge inline with the line (compact); a badge-above-line variant would cost about 16 px per card.
 
 ## Art (from docs/ch1-ART-REVIEW.md)
 - [ ] ch1/f2/p9: Avram missing from panel.

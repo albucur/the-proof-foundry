@@ -41,7 +41,7 @@
   function lessonsList() {
     return TPF.CH1.lessons.map(function (l) {
       var d = TPF.store.lessonDone(l.k);
-      return '<li><a class="btn' + (d ? '' : ' ghost') + '" href="chapters/ch1/f' + l.k + '/">' + (d ? '✓ ' : '') + l.code + ' · ' + TPF.esc(l.title) + '</a></li>';
+      return '<li><a class="btn' + (d ? '' : ' ghost') + '" href="chapters/ch1/f' + l.k + '/">' + TPF.icon('story') + (d ? '✓ ' : '') + l.code + ' · ' + TPF.esc(l.title) + '</a></li>';
     }).join('');
   }
   function rideRow() {
@@ -54,15 +54,15 @@
     var S = TPF.store, n = S.lessonsDone();
     var el = document.getElementById('hub');
     el.innerHTML =
-      '<section class="hub-hero"><div class="hero-text"><div class="kicker">THE VAULT · build v1</div><h1>The Proof Foundry</h1><p>Patterns lie. Only proof survives. Break the Pattern-Jumper\'s laws, pin the wreckage to the Scrap Heap, and vault what can\'t be broken.</p>' +
+      '<section class="hub-hero"><div class="hero-text"><div class="kicker">THE VAULT · ' + TPF.BUILD + '</div><h1>The Proof Foundry</h1><p>Patterns lie. Only proof survives. Break the Pattern-Jumper\'s laws, pin the wreckage to the Scrap Heap, and vault what can\'t be broken.</p>' +
       '<p class="vault-status"><b id="vault-count">' + n + ' of 4</b> plates on Shelf I · <b>' + S.pins().length + ' of 6</b> pins on the Scrap Heap' + (S.ridePassed('T3') ? ' · <span class="tag green">UNBREAKABLE ✓</span>' : '') + '</p>' +
-      '<div class="row"><a class="btn primary" href="chapters/ch1/' + (n < 4 ? 'f' + (n + 1) + '/' : '') + '">' + (n ? 'CONTINUE SHELF I' : 'ENTER SHELF I') + '</a><a class="btn" href="chapters/ch1/ride.html">IRIS ASKS</a></div></div>' +
+      '<div class="row"><a class="btn primary" href="chapters/ch1/' + (n < 4 ? 'f' + (n + 1) + '/' : '') + '">' + TPF.icon('vault') + (n ? 'CONTINUE SHELF I' : 'ENTER SHELF I') + '</a><a class="btn" href="chapters/ch1/ride.html">' + TPF.icon('ride') + 'IRIS ASKS</a></div></div>' +
       '<div class="hero-vault card indigo">' + vaultSVG() + '<div class="plate-info small" id="plate-info" role="status">Tap a plate on Shelf I.</div></div></section>' +
       '<section class="grid c3 hub-tiles">' +
-      '<article class="card tile-ch1"><div class="kicker">Shelf I · Chapter I</div><h2>The Liar\'s Workshop</h2><p class="small">Contradiction &amp; Invariants · 4 lessons · 4 toys · 4 Forge Jobs · 19 CODEX cards</p><ul class="plain-list">' + lessonsList() + '</ul><a class="btn primary" href="chapters/ch1/">Chapter I overview</a></article>' +
+      '<article class="card tile-ch1"><div class="kicker">Shelf I · Chapter I</div><h2>The Liar\'s Workshop</h2><p class="small">Contradiction &amp; Invariants · 4 lessons · 4 toys · 4 Forge Jobs · 19 CODEX cards</p><ul class="plain-list">' + lessonsList() + '</ul><a class="btn primary" href="chapters/ch1/">' + TPF.icon('vault') + 'Chapter I overview</a></article>' +
       '<article class="card tile-bench"><div class="kicker">Chapter 0 · coming next</div><h2>Bench Check</h2><p class="small">Nine quick instruments calibrate the bench to where you are right now: no grades, just a starting point. Arrives in the next build; your Shelf I progress carries over.</p>' +
-      '<div class="row"><button class="btn" type="button" disabled>CALIBRATE THE BENCH</button><a class="btn" href="chapters/ch1/">SKIP TO SHELF I</a></div></article>' +
-      '<article class="card tile-ride"><div class="kicker">Chapter I checkride</div><h2>IRIS ASKS</h2><p class="small">Sketch → Workbench → Theorem → The Book. Pass Theorem to stamp Shelf I UNBREAKABLE.</p><ul class="plain-list">' + rideRow() + '</ul><a class="btn primary" href="checkrides.html">ALL CHECKRIDES</a></article></section>' +
+      '<div class="row"><button class="btn" type="button" disabled>' + TPF.icon('cog') + 'CALIBRATE THE BENCH</button><a class="btn" href="chapters/ch1/">' + TPF.icon('vault') + 'SKIP TO SHELF I</a></div></article>' +
+      '<article class="card tile-ride"><div class="kicker">Chapter I checkride</div><h2>IRIS ASKS</h2><p class="small">Sketch → Workbench → Theorem → The Book. Pass Theorem to stamp Shelf I UNBREAKABLE.</p><ul class="plain-list">' + rideRow() + '</ul><a class="btn primary" href="checkrides.html">' + TPF.icon('ride') + 'ALL CHECKRIDES</a></article></section>' +
       '<section class="scrap card"><div class="row"><h2 style="margin-right:auto">The Scrap Heap</h2><span class="small muted">Broken conjectures, pinned with their killers</span></div><div class="pin-wall">' + scrapHeap() + '</div></section>' +
       '<p class="foot">The Proof Foundry · for Avram · by Alex Bucur · ' + TPF.BUILD + ' · works offline once loaded</p>';
     el.querySelectorAll('[data-plate]').forEach(function (p) {

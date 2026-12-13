@@ -3,7 +3,7 @@
 - **Owner:** Alex Bucur
 - **Live URL:** https://albucur.github.io/the-proof-foundry/index.html
 - **Hosting:** GitHub Pages from `main` root (`.nojekyll`), repo `albucur/the-proof-foundry`
-- **Current build:** `v1.1` — UI layout patch on M1a (service worker cache `tpf-v1.1`; header and hub footer read "build v1.1"). Not yet published; the live site is still v1.
+- **Current build:** `v1.1` — UI layout patch on M1a (service worker cache `tpf-v1.1`; header and hub footer read "build v1.1"). Published 2026-12-13; the live site is v1.1.
 
 ## Done in v1.1
 - Story panel + dialogue fit one iPad screen; Oil-and-Water style nav (arrow, dots, arrow, n / N) with panel ID chip; inline SVG icons on every tab and nav button; dark navy theme (AA contrast audited). See CHANGES.md.

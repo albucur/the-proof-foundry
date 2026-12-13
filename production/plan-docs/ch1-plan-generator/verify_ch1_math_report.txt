@@ -1,0 +1,55 @@
+PASS  n^2+n+41 prime for n=0..39
+PASS  n=40 -> 1681 = 41^2
+PASS  n=41 -> 1763 = 41*43
+PASS  n=82 -> 6847 = 41*167
+PASS  n=41k factorization
+PASS  40^2+40+41 = 40*41+41
+PASS  n^2-n+41 prime n=1..40, composite at 41
+PASS  Euler lucky numbers = 2,3,5,11,17,41  [[2, 3, 5, 11, 17, 41]]
+PASS  n^2+n+17 prime n=0..15; n=16 -> 289=17^2
+PASS  (p-1)^2+(p-1)+p = p^2
+PASS  circle regions 1,2,4,8,16,31,57
+PASS  quartic form
+PASS  6 generic points on circle -> 31 regions (exact geometry)
+PASS  regular hexagon pins -> 30 regions (3 long diagonals concur)
+PASS  glass quotes 31*18=558, 30*18=540, 32*18=576
+PASS  mc traps 32,30,16,15 distinct from 31 and derived
+PASS  Euclid numbers 3,7,31,211,2311 prime
+PASS  2*3*5*7*11*13+1 = 30031 = 59*509
+PASS  smallest prime factor of 30031 is 59
+PASS  30031 mod each listed prime = 1
+PASS  30031 mod 17 = 9 (17 does not divide)
+PASS  510511 = 19*97*277
+PASS  {3,5,7}: 106 = 2*53
+PASS  {2,3,5}: 31 prime
+PASS  2*3*5*7+1 = 211 prime
+PASS  2^11-1 = 2047 = 23*89; 2^p-1 prime p=2,3,5,7
+PASS  (2k+1)^2 = 4k^2+4k+1
+PASS  a=2k in a^2=2b^2 -> b^2=2k^2
+PASS  a=3k in a^2=3b^2 -> b^2=3k^2
+PASS  squares mod 3 in {0,1}; mod 4 in {0,1}
+PASS  sqrt(4)=2/1 witness, b=1 odd
+PASS  sqrt2, sqrt3 irrational (sympy)
+PASS  7/5 squared = 49/25 = 1.96
+PASS  99/70 squared = 9801/4900; 99^2-2*70^2 = 1
+PASS  Pell near-misses a^2-2b^2 = +-1
+PASS  next near-miss after 41/29 is 99/70
+PASS  70*sqrt2 = 98.9949...; 99 overshoots by 0.0051 cm
+PASS  sqrt2 * sqrt2 = 2 (rational)
+PASS  smallest n with n*sqrt2 within 0.01 of an integer is 70  [[70, 99, 169]]
+PASS  mutilated 8x8: 62 squares, 30 dark / 32 light
+PASS  mutilated 8x8: max dominoes = 30 (not 31)
+PASS  Break-One-Rule: diagonal dominoes allowed -> 31-domino tiling exists
+PASS  Gomory: every (dark,light) removal from 8x8 is tileable (1024 cases)
+PASS  toy M1: 4x4 minus (1,1)&(4,3) tileable (7 dominoes)
+PASS  floor A: 6x6 opp corners: 16 dark / 18 light, imbalance 2, untileable
+PASS  floor B: 6x6 adjacent corners tileable with 17 panels
+PASS  floor B cost 17*$14 = $238
+PASS  floor C: balanced 16/16 yet max 15 panels (corner trapped)
+PASS  10x10 diagonal 4-colouring counts 25,26,25,24 (unequal -> no 1x4 tiling)  [[25, 26, 25, 24]]
+PASS  Zero-Divider: a=b => a-b=0
+PASS  1=2 chain identities hold before the illegal step
+PASS  x=3 variant divides by x-3 = 0
+PASS  31 dominoes x 2 = 62
+
+53 checks, 53 passed, 0 failed

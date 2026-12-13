@@ -1,0 +1,4 @@
+# Optional: only for production/plan-docs (builds the .docx/.pdf gate documents) and production/art/tools (image helpers).
+python-docx==1.2.0
+lxml==6.2.1
+pillow==13.0.0

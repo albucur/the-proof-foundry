@@ -1,6 +1,6 @@
 # The Proof Foundry · Chapter I Art Review
 
-Owner: Alex Bucur · Generated Sun Dec 13, 2026 (ET) · Folder: /workspace/proof-foundry-art-ch1/
+Owner: Alex Bucur · Generated Sun Dec 13, 2026 (ET) · Folder: production/art/ch1/
 
 ## Generation count
 - Model sheets: 2 (model-sheet-troublemakers-ch1.jpg, model-sheet-historical-ch1.jpg)

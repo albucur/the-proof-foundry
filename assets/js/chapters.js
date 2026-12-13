@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   var TPF = g.TPF = g.TPF || {};
-  g.TPF_BUILD = TPF.BUILD = 'build v1.1.1';
+  g.TPF_BUILD = TPF.BUILD = 'build v1.1.2';
   var me = document.currentScript;
   TPF.ROOT = new URL('../../', me ? me.src : location.href).href;
   TPF.url = function (p) { return new URL(p, TPF.ROOT).href; };

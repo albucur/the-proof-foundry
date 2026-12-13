@@ -114,6 +114,6 @@ check("x=3 variant divides by x-3 = 0", (x-3).subs(x,3)==0 and expand((x-3)*(x+3
 check("31 dominoes x 2 = 62", 31*2==62)
 fails=[r for r in R if not r[1]]
 print(f"{len(R)} checks, {len(R)-len(fails)} passed, {len(fails)} failed")
-with open('/workspace/proof-foundry-m1-plan/verify_ch1_math_report.txt','w') as fh:
+with open('verify_ch1_math_report.txt','w') as fh:
     for nm,okk,dt in R: fh.write(f"{'PASS' if okk else 'FAIL'}  {nm}{('  ['+dt+']') if dt else ''}\n")
     fh.write(f"\n{len(R)} checks, {len(R)-len(fails)} passed, {len(fails)} failed\n")

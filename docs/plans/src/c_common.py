@@ -3,7 +3,7 @@ TITLE="The Proof Foundry · Chapter I Script"
 SHELF="Shelf I · The Liar's Workshop — Contradiction & Invariants"
 META=[
  ["Owner","Alex Bucur"],
- ["Learner","Avram (14) · Algebra I / intro Geometry baseline"],
+ ["Learner","Avram (a teen) · Algebra I / intro Geometry baseline"],
  ["Gate","Milestone 1 · Gate 1: Chapter I Script & Checkride Plan (no code, no art)"],
  ["Date","Sunday, Dec 13, 2026 (ET)"],
  ["Source of truth","Approved M0 proposal (Section 3.2 Shelf I, Sections 4–5) + locked M0 decisions"],
@@ -13,7 +13,7 @@ STYLE=("Chalk & Brass Foundry painted anime / game-cinematic style; warm gold fo
  "chalk-white filament glow; 4:3 landscape; every board, display, tag, scroll and plaque is blank (math is overlaid later in SVG); "
  "no text, numbers, letters or logos anywhere; calm, uncluttered lower third for captions; teen-appropriate.")
 CAST={
- "avram":"Avram (14, lab look matching refs avram-arena-drums.png and avram-bunk-stretch.png: rolled-sleeve work shirt over a tee, leather work apron, chalk on fingertips, drumsticks tucked in the apron pocket, a roll of white hockey stick tape clipped to the apron strap)",
+ "avram":"Avram (a teen, lab look matching refs avram-arena-drums.png and avram-bunk-stretch.png: rolled-sleeve work shirt over a tee, leather work apron, chalk on fingertips, drumsticks tucked in the apron pocket, a roll of white hockey stick tape clipped to the apron strap)",
  "iris":"Iris (~17, default look only: indigo hoodie with chalk dust on the sleeves, brass stylus behind one ear, practical boots, hair loose; no glasses, no clipboard)",
  "kit":"Kit Lemma (~19, lanky, oversized canvas apron, chalk sticking out of every pocket, slightly singed eyebrows)",
  "pj":"The Pattern-Jumper (spring-legged imp built of brass dominoes)",

@@ -1,28 +1,34 @@
 # CHANGES
 
+## v1.1.2 — Zero-start handover pack (2026-12-13)
+- **New entry point:** `READ-ME-FIRST.md` (what the app is, live URL, status, WORKFLOW RULES box, reading order, first-hour checklist).
+- **New/rewritten docs:** `docs/WORKFLOW-RULES.md` (14 rules), `docs/HANDOVER.md` (architecture, file map, data formats, add-a-chapter procedure, QA, packaging, publish prompt, known issues, open decisions), `docs/OWNER-RULES-LEDGER.md` (all decisions, dated), `docs/ART-PIPELINE.md`, `docs/README.md` index, plans split out of the M0 proposal (`CAST-BIBLE`, `CHAPTER-PLAN`, `CHAPTER-0-BENCH-CHECK`, `IRIS-ASKS`, `TOYS-AND-FORGE-JOBS`, `CONCEPT-AND-STYLE`, `ANCHOR-TEXT`, `ENGINEERING-PLAN`, `M0-OPEN-QUESTIONS`, full `plans/M0-proposal.md`). STATUS, PATCH-LIST, README refreshed.
+- **Toolchain made portable:** `requirements.txt` (pinned), `requirements-docs.txt`, `package.json`, `tools/setup_fresh_box.sh`, `tools/package_release.py` (flat tar + sha256 + manifest). `tools/check_tex.js` no longer hard-codes a path; `tools/test_v1.py` greps work on an extracted archive without git and skip (not fail) the Demo-hash check when `TPF_DEMO_CHECK` is unset.
+- **Art pipeline in the repo:** `production/art/` (Chapter I prompts, model sheets, raw and contact sheets, swatches v1/v2, crop and composite tools, review) and `production/plan-docs/` (gate-document generators).
+- **Skills:** `handover/skills/` (proof-foundry-workflow, -art-pipeline, -publish, kids-character-kit, alex-mentor-voice; the last two are public-safe reductions), `handover/NEW-BOT-ONBOARDING.md`, `OWNER-MUST-SUPPLY.md`, `PUBLISH-PROMPT-TEMPLATE.md`.
+- **Service worker:** `production/` and `handover/` (and `.venv`) added to `SKIP_DIRS` in `tools/gen_sw.py`, so nothing new is precached (precache list unchanged). Cache `tpf-v1.1.2`, build label `build v1.1.2`.
+- **Privacy pass:** removed an app URL from a CSS comment and the learner's age and the old owner pseudonym from copied plan files; prompts now use repo-relative paths.
+- No change to math, art, copy or behaviour. Shipped passcode hashes unchanged (real Demo hash, placeholder Professor hash).
+- QA: 13,640 math checks, 166 TeX strings / 0 bad, 2,335 browser checks, fresh-clone dry run from the release archive.
+
 ## v1.1.1 — Demo passcode set (hash only)
 - Demo passcode set (hash only): the real Demo hash is now in `assets/js/admin-hashes.js`; the plaintext is stored nowhere.
 - Professor hash left as the throwaway placeholder; Professor mode will be configured later, once there are saved games and scores to watch.
 - Build label `build v1.1.1`; service worker cache `tpf-v1.1.1`.
-- QA: `tools/test_v1.py` now checks that the shipped Demo hash unlocks Demo mode with the real passcode (supplied only through an environment variable at runtime) and rejects a wrong one, and restores the shipped hash file after the run instead of replacing it with throwaway hashes.
+- QA: `tools/test_v1.py` checks that the shipped Demo hash unlocks Demo mode with the real passcode (supplied only through an environment variable at runtime) and rejects a wrong one, and restores the shipped hash file after the run.
 
 ## v1.1 — UI layout patch (owner feedback; no math, art or copy changes)
-1. **Panels fit the screen.** The story art is sized by the available height (art column = min(57% width, available height x 4/3), `aspect-ratio: 4/3`, `object-fit: contain`), with the dialogue cards beside it, so heading, tabs, panel, nav row and dialogue sit on one iPad screen (verified at 1024x690 and 1180x740, no page scroll). Text size is unchanged. The header is one slim bar; the lesson hook and plate tag moved into a strip under the tabs on TOY / CODEX / Forge Job / PROOF LOG. Toy boards and circle diagrams are capped by viewport height too.
-2. **Navigation like Oil and Water, on dark.** Under the panel: square outlined left arrow, clickable dots (current gold), filled right arrow (the last panel's arrow becomes "To the TOY"), small `n / N` counter. The old BACK button and the caption line are gone; the panel ID is a chip over the art's top-left corner (`I.1 P01 · LAB`). Keyboard arrows and swipe work.
-3. **Icons everywhere.** New `assets/js/icons.js`: inline SVG stroke icons (`currentColor`, zero requests), one per concept (story, toy, codex, forge, log, ride, vault, notes, save, demo, back/next, cog, circle, tiers). Lesson tabs, header nav, hub and overview buttons, checkride tiers and toy mode tabs use the same icons.
-4. **Dark navy theme.** Palette rebuilt as CSS variables in `assets/css/shared.css` around the navy of pearl-aurora-eagle-umbra.grok.me (bg #070c22, surface #101b40, raised #15224f, line rgba(160,190,255,.14), ink #eef1fb, dim #9aa6c8) with the brass/gold and chalk accents kept. WCAG AA contrast is now audited in `tools/test_v1.py` (`tools/contrast.js`).
-- Build label is now `build v1.1` and sits in the header (long-press for Professor Mode is unchanged). Service worker cache `tpf-v1.1`.
-- QA additions: per-panel fit check at 1024x690 and 1180x740, icon-on-every-tab check, AA contrast audit on every page and on modal/feedback states.
+1. **Panels fit the screen.** Art column = min(57% width, available height × 4/3), `aspect-ratio: 4/3`, `object-fit: contain`, dialogue beside it, so heading, tabs, panel, nav row and dialogue sit on one iPad screen (verified at 1024×690 and 1180×740, no page scroll). Text size unchanged. One slim header; the lesson hook and plate tag moved into a strip under the tabs on TOY / CODEX / Forge Job / PROOF LOG. Toy boards and circle diagrams are capped by viewport height too.
+2. **Navigation like Oil and Water, on dark.** Square outlined left arrow, clickable dots (current gold), filled right arrow (last panel: "To the TOY"), small `n / N` counter; panel ID chip over the art (`I.1 P01 · LAB`). Keyboard arrows and swipe work.
+3. **Icons everywhere.** `assets/js/icons.js`: inline SVG stroke icons (`currentColor`, zero requests), one per concept; used by lesson tabs, header nav, hub and overview buttons, checkride tiers and toy mode tabs.
+4. **Dark navy theme.** Palette as CSS variables in `assets/css/shared.css` (bg #070c22, surface #101b40, raised #15224f, ink #eef1fb, dim #9aa6c8) with the brass/gold and chalk accents kept; WCAG AA audited in `tools/test_v1.py` (`tools/contrast.js`).
+- QA additions: per-panel fit check, icon-on-every-tab check, AA contrast audit.
 
 ## v1 — M1a: Core Engine + Chapter I + Real Art
-- New: The Vault hub (nine shelves, Shelf I live, Scrap Heap pins, build label).
-- New: Chapter I · The Liar's Workshop — Lessons I.1–I.4 each with story, toy (4 missions), CODEX, Forge Job and Proof Log.
-- New: IRIS ASKS checkride (Sketch, Workbench, Theorem, The Book), 30 items x seeded instances, graded in-browser.
-- New: toys page, checkrides page, deck, archive (records), admin console with demo/professor banners.
-- New: save/restore codes with Undo; magic-link strip; return links.
-- New: offline-first service worker (`tpf-v1`) precaching every page, script, style, image and KaTeX font; vendored KaTeX with zero network calls.
-- Art: 40 real story panels (576x432 JPEG) replace the placeholder panels; 8 cast portraits; Iris examiner portrait on the checkride; "Meet the Foundry" crew gallery on the Chapter I overview.
-- Fix: the Chapter I overview now shows the Chapter 0 "coming next" card (a missing concatenation had silently dropped it).
-- Removed: placeholder generator (`tools/make_placeholders.py`) and the placeholder cast sheet.
-- Docs: README, STATUS, CHANGES, PATCH-LIST, HANDOVER, OWNER-RULES-LEDGER, ch1 art review.
+- The Vault hub (nine shelves, Shelf I live, Scrap Heap pins, build label).
+- Chapter I · The Liar's Workshop: Lessons I.1–I.4 each with story, toy (4 missions), CODEX, Forge Job and Proof Log.
+- IRIS ASKS checkride (Sketch, Workbench, Theorem, The Book), 30 items × seeded instances, graded in-browser.
+- Toys page, checkrides page, deck, archive (records), admin console with demo/professor banners; save/restore codes with Undo.
+- Offline-first service worker (`tpf-v1`) precaching every page, script, style, image and KaTeX font; vendored KaTeX with zero network calls.
+- Art: 40 real story panels (576×432 JPEG) and 8 cast portraits; Iris examiner portrait on the checkride; crew gallery on the Chapter I overview.
 - QA: verify_math 100% (0 wrong keys), 0 KaTeX errors, 4-viewport Playwright audit online and offline.

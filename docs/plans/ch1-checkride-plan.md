@@ -5,7 +5,7 @@
 | Item | Detail |
 |---|---|
 | Owner | Alex Bucur |
-| Learner | Avram (14) · Algebra I / intro Geometry baseline |
+| Learner | Avram (a teen) · Algebra I / intro Geometry baseline |
 | Gate | Milestone 1 · Gate 1: Chapter I Script & Checkride Plan (no code, no art) |
 | Date | Sunday, Dec 13, 2026 (ET) |
 | Source of truth | Approved M0 proposal (Section 3.2 Shelf I, Sections 4–5) + locked M0 decisions |

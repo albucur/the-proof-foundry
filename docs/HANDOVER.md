@@ -8,7 +8,7 @@ Owner: Alex Bucur · Live: https://albucur.github.io/the-proof-foundry/index.htm
 3. Run the QA gate (below) until it is 100% green.
 4. Package the release: stage everything that belongs on `main` and tar it **from inside the stage dir** (files land at the repo root, no wrapper folder). Archive, sha256 and manifest go to the persistent store under `backups/the-proof-foundry/releases/`.
 5. **Publish with a CloudAgent:** extract `site-v1.tar.gz` into a checkout of `albucur/the-proof-foundry`, commit to `main`, push. Pages serves `main` root; `.nojekyll` is present.
-6. Inject real passcode hashes before publishing: `TPF_ADMIN_PASSWORD=… TPF_DEMO_PASSCODE=… python3 tools/inject_hashes.py` (passcodes come from Alex; they are never written to disk or committed, only their salted SHA-256 hashes).
+6. Passcode hashes: as of v1.1.1 the shipped `assets/js/admin-hashes.js` holds the real **Demo** hash (set by the owner) and a throwaway **Professor** placeholder. Professor mode will be configured later, once there are saved games and scores to watch. `tools/inject_hashes.py` rewrites BOTH hashes (from env `TPF_ADMIN_PASSWORD` / `TPF_DEMO_PASSCODE`, or random placeholders if unset), so never run it on the shipped file without restoring the real Demo hash. `tools/test_v1.py` swaps in random dev hashes while it runs and restores the shipped file afterwards. Passcodes are never written to disk or committed, only their salted SHA-256 hashes (`tpf|<role>|<trimmed passcode>`).
 
 ## Layout rules (v1.1)
 - Header: one slim bar (`TPF.header` + `TPF.setHeader` for back button and kicker/title). The build label lives in the header; long-press still opens Professor Mode.
@@ -31,7 +31,7 @@ Owner: Alex Bucur · Live: https://albucur.github.io/the-proof-foundry/index.htm
 | `tests/verify_math.py` | sympy + networkx verification of every answer key |
 | `tools/` | gen_data, gen_sw, inject_hashes, export_items, check_tex, overflow, contrast, test_v1 |
 | `docs/` | This file, owner rules, plans, art review |
-| `sw.js` | Generated service worker (`tpf-v1.1`) |
+| `sw.js` | Generated service worker (`tpf-v1.1.1`) |
 
 ## Test commands
 ```

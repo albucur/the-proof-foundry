@@ -1,5 +1,11 @@
 # CHANGES
 
+## v1.1.1 — Demo passcode set (hash only)
+- Demo passcode set (hash only): the real Demo hash is now in `assets/js/admin-hashes.js`; the plaintext is stored nowhere.
+- Professor hash left as the throwaway placeholder; Professor mode will be configured later, once there are saved games and scores to watch.
+- Build label `build v1.1.1`; service worker cache `tpf-v1.1.1`.
+- QA: `tools/test_v1.py` now checks that the shipped Demo hash unlocks Demo mode with the real passcode (supplied only through an environment variable at runtime) and rejects a wrong one, and restores the shipped hash file after the run instead of replacing it with throwaway hashes.
+
 ## v1.1 — UI layout patch (owner feedback; no math, art or copy changes)
 1. **Panels fit the screen.** The story art is sized by the available height (art column = min(57% width, available height x 4/3), `aspect-ratio: 4/3`, `object-fit: contain`), with the dialogue cards beside it, so heading, tabs, panel, nav row and dialogue sit on one iPad screen (verified at 1024x690 and 1180x740, no page scroll). Text size is unchanged. The header is one slim bar; the lesson hook and plate tag moved into a strip under the tabs on TOY / CODEX / Forge Job / PROOF LOG. Toy boards and circle diagrams are capped by viewport height too.
 2. **Navigation like Oil and Water, on dark.** Under the panel: square outlined left arrow, clickable dots (current gold), filled right arrow (the last panel's arrow becomes "To the TOY"), small `n / N` counter. The old BACK button and the caption line are gone; the panel ID is a chip over the art's top-left corner (`I.1 P01 · LAB`). Keyboard arrows and swipe work.

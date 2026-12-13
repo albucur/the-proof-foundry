@@ -17,6 +17,10 @@ SHOTS = os.path.join(ROOT, 'tools', 'shots')
 AUDIT = open(os.path.join(ROOT, 'tools', 'overflow.js'), encoding='utf8').read()
 QUICK = '--quick' in sys.argv
 ADMIN, DEMO = 'adm-' + secrets.token_urlsafe(9), 'demo-' + secrets.token_urlsafe(9)
+HASH_FILE = os.path.join(ROOT, 'assets', 'js', 'admin-hashes.js')
+SHIPPED_HASHES = open(HASH_FILE, encoding='utf8').read()  # kept byte-for-byte; restored after the run so the shipped Demo hash survives QA
+def restore_shipped():
+    open(HASH_FILE, 'w', encoding='utf8').write(SHIPPED_HASHES)
 env = dict(os.environ, TPF_ADMIN_PASSWORD=ADMIN, TPF_DEMO_PASSCODE=DEMO)
 subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'inject_hashes.py')], env=env, check=True, capture_output=True)
 
@@ -60,7 +64,7 @@ async def audit_pages(br, base, vp, offline):
     pg = await ctx.new_page(); page_watch(pg, bag)
     if offline:
         await pg.goto(base); await pg.wait_for_function('navigator.serviceWorker && navigator.serviceWorker.controller', timeout=20000)
-        n = await pg.evaluate("""async () => { for (let i = 0; i < 100; i++) { const c = await caches.open('tpf-v1.1'); const k = await c.keys(); if (k.length >= self.PRE_N) return k.length; await new Promise(r => setTimeout(r, 200)); } const c = await caches.open('tpf-v1.1'); return (await c.keys()).length; }""".replace('self.PRE_N', str(PRE_N)))
+        n = await pg.evaluate("""async () => { for (let i = 0; i < 100; i++) { const c = await caches.open('tpf-v1.1.1'); const k = await c.keys(); if (k.length >= self.PRE_N) return k.length; await new Promise(r => setTimeout(r, 200)); } const c = await caches.open('tpf-v1.1.1'); return (await c.keys()).length; }""".replace('self.PRE_N', str(PRE_N)))
         ok(tag + ' SW precached all', n >= PRE_N, '%s of %s' % (n, PRE_N))
         await ctx.set_offline(True)
     for p in (PAGES[:6] if QUICK else PAGES):
@@ -398,6 +402,24 @@ async def contrast_states(br, base):
     await pg.evaluate("() => { const a = TPF_QZ.field.answers; for (const id of Object.keys(a)) TPF_FIELD.set(id, a[id]); }"); await pg.click('#forge-check'); await pg.wait_for_timeout(200); await chk('forge feedback (ok)')
     await ctx.close()
 
+
+# ---------- v1.1.1: the SHIPPED Demo hash (real Demo passcode supplied only through env TPF_DEMO_CHECK at runtime) ----------
+async def shipped_demo_check(br, base):
+    real = os.environ.get('TPF_DEMO_CHECK')
+    if not ok('shipped Demo check: passcode supplied via env TPF_DEMO_CHECK', bool(real)): return
+    restore_shipped()
+    ctx, pg, bag = await fresh(br, base)
+    await pg.goto(base); await pg.wait_for_timeout(200)
+    await pg.click('#btn-demo'); await pg.fill('#pass-in', 'wrong-' + secrets.token_hex(4)); await pg.click('#pass-go'); await pg.wait_for_timeout(400)
+    ok('shipped Demo hash: wrong passcode does not unlock', await pg.locator('#mode-banner').count() == 0 and await pg.locator('#pass-modal').count() == 1)
+    await pg.wait_for_timeout(2300)
+    await pg.fill('#pass-in', real); await pg.click('#pass-go'); await pg.wait_for_timeout(500)
+    ok('shipped Demo hash: real Demo passcode unlocks Demo mode', await pg.locator('#mode-banner').count() == 1 and 'DEMO MODE' in await pg.inner_text('#mode-banner'))
+    ok('shipped Demo check console clean', not bag['console'], bag['console'][:3])
+    await ctx.close()
+    # re-inject the random per-run dev hashes for the remaining walkthroughs
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'inject_hashes.py')], env=env, check=True, capture_output=True)
+
 # ---------- greps ----------
 def repo_files():
     out = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split()
@@ -444,10 +466,11 @@ async def main():
         if '--walk' not in sys.argv:
             n0 = R['pass'] + len(R['fail']); await guard('layout-fit', layout_fit(br, base)); print('layout fit: %d checks, %d failing so far' % (R['pass'] + len(R['fail']) - n0, len(R['fail'])), flush=True)
             await guard('contrast-states', contrast_states(br, base))
+            await guard('shipped-demo', shipped_demo_check(br, base))
         if '--ui' in sys.argv:
             await br.close(); httpd.shutdown(); print('ui: %d passed, %d failed' % (R['pass'], len(R['fail'])))
             for f in R['fail'][:60]: print('  FAIL', f)
-            subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'inject_hashes.py')], env={k: v for k, v in os.environ.items() if k not in ('TPF_ADMIN_PASSWORD', 'TPF_DEMO_PASSCODE')}, check=True, capture_output=True); sys.exit(1 if R['fail'] else 0)
+            restore_shipped(); sys.exit(1 if R['fail'] else 0)
         r = await guard('walk-lessons', walk_lessons(br, base))
         if r:
             ctx, pg, bag = r
@@ -461,7 +484,7 @@ async def main():
     nfiles = greps()
     # leave the repo with throwaway hashes nobody knows (real ones are injected from env before publish)
     clean = {k: v for k, v in os.environ.items() if k not in ('TPF_ADMIN_PASSWORD', 'TPF_DEMO_PASSCODE')}
-    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'inject_hashes.py')], env=clean, check=True, capture_output=True)
+    restore_shipped()
     print('test_v1: %d passed, %d failed (%.0f s)' % (R['pass'], len(R['fail']), time.time() - t0))
     for f in R['fail'][:40]: print('  FAIL', f)
     sys.exit(1 if R['fail'] else 0)

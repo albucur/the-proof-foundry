@@ -1,6 +1,12 @@
-# PATCH LIST (open items after v1.1)
+# PATCH LIST (open items after v1.1.1)
 
 Owner: Alex Bucur
+
+## Done in v1.1.1
+- [x] Demo passcode set (hash only).
+
+## Passcodes
+- [ ] Professor mode: configure the Professor hash later, once there are saved games and scores to watch.
 
 ## Done in v1.1
 - [x] Story panel + dialogue fit one iPad screen (no scroll) at 1024x690 and 1180x740.
@@ -28,4 +34,4 @@ Owner: Alex Bucur
 
 ## Engineering
 - [ ] Hub could show a cast portrait on the hero.
-- [ ] Inject the real admin/demo hashes at publish time; keep the plaintext off the box.
+- [x] Inject the real Demo hash (done in v1.1.1). Professor hash still a placeholder (see Passcodes above).

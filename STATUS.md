@@ -5,7 +5,7 @@
 - **Owner:** Alex Bucur
 - **Live URL:** https://albucur.github.io/the-proof-foundry/index.html
 - **Hosting:** GitHub Pages from `main` root (`.nojekyll`), repo `albucur/the-proof-foundry`
-- **Release:** **v1.1.2**, the zero-start handover pack (docs, toolchain, art pipeline, skills; see CHANGES.md). The **live site** is v1.1.1 until Alex approves publishing this release. v1.1.2 changes only a CSS comment and the build label (`build v1.1.2`, service worker cache `tpf-v1.1.2`); no behaviour, math, art or copy changes.
+- **Release:** **v1.1.2**, the zero-start handover pack (docs, toolchain, art pipeline, skills; see CHANGES.md). Published 2026-12-13; the live site is v1.1.2. v1.1.2 changes only a CSS comment and the build label (`build v1.1.2`, service worker cache `tpf-v1.1.2`); no behaviour, math, art or copy changes.
 - **Start here:** `READ-ME-FIRST.md` (workflow rules box) → `docs/HANDOVER.md` → `docs/WORKFLOW-RULES.md` → `docs/OWNER-RULES-LEDGER.md`.
 
 ## Done

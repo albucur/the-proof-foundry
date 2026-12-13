@@ -3,7 +3,7 @@
 - **Owner:** Alex Bucur
 - **Live URL:** https://albucur.github.io/the-proof-foundry/index.html
 - **Hosting:** GitHub Pages from `main` root (`.nojekyll`), repo `albucur/the-proof-foundry`
-- **Current build:** `v1.1.1` — Demo passcode set (hash only) on v1.1 (service worker cache `tpf-v1.1.1`; header and hub footer read "build v1.1.1"). Not yet published; the live site is v1.1.
+- **Current build:** `v1.1.1` — Demo passcode set (hash only) on v1.1 (service worker cache `tpf-v1.1.1`; header and hub footer read "build v1.1.1"). Published 2026-12-13; the live site is v1.1.1.
 
 ## Done in v1.1.1
 - Demo passcode set (hash only): `assets/js/admin-hashes.js` now holds the real Demo hash. The Professor hash stays a throwaway placeholder; Professor mode will be configured later, once there are saved games and scores to watch.

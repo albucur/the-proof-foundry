@@ -1,0 +1,20 @@
+# PATCH LIST (open items after v1)
+
+Owner: Alex Bucur
+
+## Art (from docs/ch1-ART-REVIEW.md)
+- [ ] ch1/f2/p9: Avram missing from panel.
+- [ ] ch1/f4/p8: Zero-Divider missing.
+- [ ] ch1/f4/p9: Kit missing; faint doodles on the scroll (no legible text).
+- [ ] ch1/f4/p2: stray mini-Kit where the Pattern-Jumper should cheer.
+- [ ] ch1/f1/p2, f2/p7, f2/p8, f2/p10, f3/p1, f4/p6: minor kept flaws (Avram absent, hoodie colour, daylight instead of night).
+- [ ] Iris is drawn with a high bun on the model sheet; the script says "hair loose". Pick one and align script or art.
+- [ ] Ouro's tail ends in an arrow on the sheet (not biting it); appears only in ch1/f2/p7.
+
+## Content
+- [ ] Chapter 0 · Bench Check (nine instruments); hub tile is disabled until it ships.
+- [ ] Chapters II–IX and Finale.
+
+## Engineering
+- [ ] Hub could show a cast portrait on the hero.
+- [ ] Inject the real admin/demo hashes at publish time; keep the plaintext off the box.

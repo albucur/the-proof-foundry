@@ -1,0 +1,5 @@
+/* Admin console */
+.scroll-x{overflow-x:auto}
+#admin textarea{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+#admin table.log td{font-size:.82rem}
+#admin code{white-space:normal}

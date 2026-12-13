@@ -1,0 +1,146 @@
+[
+ {
+  "lesson": 1,
+  "v": "v1.1",
+  "tag": "NEW FEATURE",
+  "html": "The Scrap Heap is online. Broken conjectures are pinned with their killers."
+ },
+ {
+  "lesson": 1,
+  "v": "v1.1",
+  "tag": "DEPRECATED",
+  "html": "Proof by many examples."
+ },
+ {
+  "lesson": 1,
+  "v": "v1.1",
+  "tag": "ROLLED BACK",
+  "html": "Plate “The Prime Machine: always prime” (Kit, 40 checks). Cracked at <span data-tex=\"n = 40\">n = 40</span>."
+ },
+ {
+  "lesson": 1,
+  "v": "v1.1",
+  "tag": "SIDE EFFECT",
+  "html": "Kit now says “probably” before every sentence."
+ },
+ {
+  "lesson": 1,
+  "v": "v1.1",
+  "tag": "LEDGER",
+  "html": "Plates 1 · Pins 2 (<span data-tex=\"n^{2} + n + 41\">n² + n + 41</span> at <span data-tex=\"n = 40\">n = 40</span>; regions-double at 6 pins) · Coffee cups 1 of 1 hidden."
+ },
+ {
+  "lesson": 1,
+  "v": "v1.1",
+  "tag": "NEXT",
+  "html": "Iris wants a list of every prime."
+ },
+ {
+  "lesson": 2,
+  "v": "v1.2",
+  "tag": "NEW FEATURE",
+  "html": "Proof by contradiction added to the toolbox. Euclid Scrubber online."
+ },
+ {
+  "lesson": 2,
+  "v": "v1.2",
+  "tag": "DEPRECATED",
+  "html": "“Euclid's number is always prime.”"
+ },
+ {
+  "lesson": 2,
+  "v": "v1.2",
+  "tag": "ROLLED BACK",
+  "html": "Ouro's “primes never run out, so there's always another” (circular; assumed the conclusion)."
+ },
+ {
+  "lesson": 2,
+  "v": "v1.2",
+  "tag": "SIDE EFFECT",
+  "html": "The Pattern-Jumper now refuses to say the number 30,031."
+ },
+ {
+  "lesson": 2,
+  "v": "v1.2",
+  "tag": "LEDGER",
+  "html": "Plates 2 · Pins 3 · First Ouro sighting logged."
+ },
+ {
+  "lesson": 2,
+  "v": "v1.2",
+  "tag": "NEXT",
+  "html": "A square, its diagonal, and a 2,500-year-old secret."
+ },
+ {
+  "lesson": 3,
+  "v": "v1.3",
+  "tag": "NEW FEATURE",
+  "html": "Parity Lemma (<span data-tex=\"2k\">2k</span>, <span data-tex=\"2k + 1\">2k + 1</span>) and the Descent Strip."
+ },
+ {
+  "lesson": 3,
+  "v": "v1.3",
+  "tag": "DEPRECATED",
+  "html": "“All lengths are whole-number ratios.”"
+ },
+ {
+  "lesson": 3,
+  "v": "v1.3",
+  "tag": "ROLLED BACK",
+  "html": "Kit's “exact fraction by Friday” (<span data-tex=\"99/70\">99/70</span>, off by <span data-tex=\"1/4{,}900\">1/4,900</span> when squared)."
+ },
+ {
+  "lesson": 3,
+  "v": "v1.3",
+  "tag": "SIDE EFFECT",
+  "html": "Hippasus file stamped LEGEND; Kit's tape measure demoted to ‘estimating device’."
+ },
+ {
+  "lesson": 3,
+  "v": "v1.3",
+  "tag": "LEDGER",
+  "html": "Plates 3 · Pins 4."
+ },
+ {
+  "lesson": 3,
+  "v": "v1.3",
+  "tag": "NEXT",
+  "html": "31 dominoes, 62 squares, one very confident intern."
+ },
+ {
+  "lesson": 4,
+  "v": "v1.4",
+  "tag": "NEW FEATURE",
+  "html": "Invariants and the colour toggle. PROVE IMPOSSIBLE button online."
+ },
+ {
+  "lesson": 4,
+  "v": "v1.4",
+  "tag": "DEPRECATED",
+  "html": "“Try harder and it'll fit.” · “Cancel whatever matches.”"
+ },
+ {
+  "lesson": 4,
+  "v": "v1.4",
+  "tag": "ROLLED BACK",
+  "html": "The Zero-Divider's <span data-tex=\"1 = 2\">1 = 2</span> (illegal <span data-tex=\"\\div  (a - b)\">÷ (a − b)</span> with <span data-tex=\"a = b\">a = b</span>)."
+ },
+ {
+  "lesson": 4,
+  "v": "v1.4",
+  "tag": "SIDE EFFECT",
+  "html": "Kit's 47 failed layouts donated to the Scrap Heap as a mosaic."
+ },
+ {
+  "lesson": 4,
+  "v": "v1.4",
+  "tag": "LEDGER",
+  "html": "Plates 4 of 4 · Pins 6 · Shelf I awaiting checkride."
+ },
+ {
+  "lesson": 4,
+  "v": "v1.4",
+  "tag": "NEXT",
+  "html": "IRIS ASKS · Shelf I checkride. Bring a pencil. Iris brings the hammer."
+ }
+]

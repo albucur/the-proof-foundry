@@ -1,0 +1,1678 @@
+[
+ {
+  "num": 1,
+  "code": "I.1",
+  "title": "The Prime Machine Lies",
+  "hook": "The machine <span data-tex=\"n^{2} + n + 41\">n² + n + 41</span> prints primes 40 times running; Kit vaults it; at <span data-tex=\"n = 40\">n = 40</span> it prints <span data-tex=\"1{,}681 = 41^{2}\">1,681 = 41²</span> and the plate cracks. Then the circle regions <span data-tex=\"1, 2, 4, 8, 16\">1, 2, 4, 8, 16</span> → <span data-tex=\"31\">31</span>.",
+  "core": "Core 1: checking examples reframed as conjecture → test → break → prove. Core 2 seed: one counterexample beats any number of examples.",
+  "panels": [
+   {
+    "id": "ch1/f1/p1",
+    "n": 1,
+    "sheet": "LAB",
+    "alt": "Avram enters a dusk forge-observatory with an empty round vault of nine brass shelves; Iris leans on the vault door beside a large hammer.",
+    "img": "assets/art/ch1/f1/p1.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "SHELF I · THE LIAR'S WORKSHOP. Vault status: 0 of 9 shelves."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Nothing goes on a shelf until it can't be broken."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "And who does the breaking?"
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Guess."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f1/p2",
+    "n": 2,
+    "sheet": "LAB",
+    "alt": "Kit wheels in a brass hand-cranked machine with the Pattern-Jumper perched on top; Avram looks sceptical.",
+    "img": "assets/art/ch1/f1/p2.jpg",
+    "caps": [
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Behold! Feed it any number, it prints a prime. Every time."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Every time, or every time you tried?"
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Is there a difference?"
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f1/p3",
+    "n": 3,
+    "sheet": "LAB",
+    "alt": "Avram cranks the machine as a long paper ribbon spills out; Kit counts outputs on his fingers.",
+    "img": "assets/art/ch1/f1/p3.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "RULE: n² + n + 41. Outputs n = 0 to 39: prime, prime, prime. Forty in a row."
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Forty! That's basically forever."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Goalies stop forty straight and still lose the shootout."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f1/p4",
+    "n": 4,
+    "sheet": "LAB",
+    "alt": "Kit proudly slots a gold plate onto the first vault shelf while Iris raises an eyebrow and the Pattern-Jumper leaps.",
+    "img": "assets/art/ch1/f1/p4.jpg",
+    "caps": [
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Vaulting it. “The Prime Machine: always prime.”"
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Did you prove it, or did you count it?"
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "I counted it really hard."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f1/p5",
+    "n": 5,
+    "sheet": "LAB",
+    "alt": "The machine shudders and glows amber as Avram stares at its output; Kit freezes.",
+    "img": "assets/art/ch1/f1/p5.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "n = 40. That's 40 · 41 + 41."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Which is 41 · 41."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "OUTPUT 1,681 = 41². STATUS: NOT PRIME."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f1/p6",
+    "n": 6,
+    "sheet": "LAB",
+    "alt": "The gold plate on the first shelf cracks with a flash; Kit clutches his head while Iris's hammer stays on the floor.",
+    "img": "assets/art/ch1/f1/p6.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "VAULT ALERT: plate cracked. Cause: one counterexample."
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "It worked forty times!"
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "It failed once. That's the number that counts."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f1/p7",
+    "n": 7,
+    "sheet": "LAB",
+    "alt": "Iris hands Avram a brass pin in front of a tall wall of pinned tags and cracked plates beside the vault.",
+    "img": "assets/art/ch1/f1/p7.jpg",
+    "caps": [
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "The Scrap Heap. Every broken conjecture gets pinned here, with its killer."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "A trophy wall for losing?"
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "For learning which wins were fake."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f1/p8",
+    "n": 8,
+    "sheet": "LAB",
+    "alt": "Avram pins the cracked plate to the Scrap Heap while the Pattern-Jumper sulks on a beam above.",
+    "img": "assets/art/ch1/f1/p8.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "SCRAP HEAP · PIN #1: n² + n + 41 is always prime. Killer: n = 40."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Rest in pieces."
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Too soon."
+     }
+    ],
+    "cup": true
+   },
+   {
+    "id": "ch1/f1/p9",
+    "n": 9,
+    "sheet": "LAB",
+    "alt": "The Pattern-Jumper presents a round disc with pins on its rim joined by glowing chords; Kit is dazzled, Avram unconvinced.",
+    "img": "assets/art/ch1/f1/p9.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "NEW CLAIM. Points on a circle, every pair joined. Regions: 1, 2, 4, 8, 16…"
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Doubling! Six points makes 32. Obviously."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "You said “obviously” about the last one."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f1/p10",
+    "n": 10,
+    "sheet": "LAB",
+    "alt": "Avram counts glowing regions on a six-pin disc while Iris watches and Kit loses count on his fingers.",
+    "img": "assets/art/ch1/f1/p10.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "…29, 30, 31. Thirty-one."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "SCRAP HEAP · PIN #2: regions double. Killer: 6 points → 31."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Two pins before lunch. Now vault something true."
+     }
+    ],
+    "cup": false
+   }
+  ],
+  "toy": {
+   "name": "BREAK-IT SANDBOX · Prime Machine &amp; Circle modes",
+   "hook": "window.TPF_TOY_BREAKIT_PRIMES",
+   "archetype": "Drag-to-Break Counterexample Sandbox",
+   "goal": "Break every Pattern-Jumper law in the bay, pin each killer to the Scrap Heap, then vault the one claim that survives a proof.",
+   "controls": [
+    "<b>n scrubber</b> (slider <span data-tex=\"0\\text{–}120\">0–120</span>, ±1 step buttons, number pad); the machine shows <span data-tex=\"n^{2} + n + 41\">n² + n + 41</span> and a factor tree when composite.",
+    "<b>PIN TO SCRAP HEAP</b> button (active only when the current output is composite or the count breaks the claim).",
+    "<b>Circle mode:</b> drag 2–7 pins around a circle; chords draw automatically; tap regions to count them (auto-count reveals only after Avram commits).",
+    "<b>COMMIT</b> pad: Avram types a prediction before any count or output is revealed.",
+    "<b>Break One Rule</b> switch (see below)."
+   ],
+   "missions": [
+    {
+     "id": "M1",
+     "task": "Find the first <span data-tex=\"n\">n</span> where the machine prints a composite, and pin it.",
+     "target": "<span data-tex=\"n = 40\">n = 40</span>, <span data-tex=\"1{,}681 = 41^{2}\">1,681 = 41²</span>"
+    },
+    {
+     "id": "M2",
+     "task": "Find a composite at a multiple of 41 and enter its factorisation; then pick the sentence-builder tiles that explain why every <span data-tex=\"n = 41k\">n = 41k</span> fails.",
+     "target": "<span data-tex=\"n = 41\">n = 41</span>: <span data-tex=\"1{,}763 = 41 \\times  43\">1,763 = 41 × 43</span>; <span data-tex=\"n = 41k \\Rightarrow  41(41k^{2} + k + 1)\">n = 41k ⇒ 41(41k² + k + 1)</span>"
+    },
+    {
+     "id": "M3",
+     "task": "Commit a prediction for 6 pins in general position, place them, count.",
+     "target": "Pattern says 32; true count <span data-tex=\"31\">31</span>"
+    },
+    {
+     "id": "M4",
+     "task": "STRETCH · BONUS: move the 6 pins until the count drops to 30, and say what happened.",
+     "target": "Evenly spaced pins: the 3 long chords meet at the centre → <span data-tex=\"30\">30</span>"
+    }
+   ],
+   "par": "M1 par = 8 scrubber moves; M2 par = 2 entries; M3 par = 1 commit + 6 drags. Stars per M0: ★ break it · ★★ smallest counterexample · ★★★ explain why (factor or sentence tiles).",
+   "failure": "If Avram pins a prime, the pin bounces off the wall with a dull clank and the machine shows the prime's lonely factor tree (just itself). If he commits 32 in M3, the regions light up one by one and stop at 31; the 32nd light flickers and dies.",
+   "breakrule": "<b>Allow “proof by 1,000 examples.”</b> With the switch on, Kit may vault any claim after enough checks. The toy auto-vaults the machine after 40 checks; scrubbing to 40 cracks it, and every plate vaulted by examples afterwards cracks in a chain while the Scrap Heap fills. Switching it off restores the vault.",
+   "hookspec": "<code>set(&#x27;mode&#x27;,&#x27;primes&#x27;|&#x27;circle&#x27;)</code>, <code>set(&#x27;n&#x27;, int)</code>, <code>act(&#x27;pin&#x27;)</code>, <code>act(&#x27;commit&#x27;, int)</code>, <code>act(&#x27;placePin&#x27;, {deg})</code>, <code>state().output</code>, <code>state().factors</code>, <code>state().regions</code>, <code>state().pins[]</code>, <code>mission(&#x27;M1&#x27;..&#x27;M4&#x27;)</code>."
+  },
+  "forge": {
+   "title": "The Stained-Glass Window",
+   "time": "4 min",
+   "setting": "A glazier is quoting a round stained-glass window for a hockey arena lobby. Six brass pins sit on the rim; lead lines join every pair of pins; each region becomes one pane at $18 per pane. Her apprentice quoted from the pattern 1, 2, 4, 8, 16.",
+   "inputs": "6 pins (irregular spacing first, then evenly spaced), price per pane $18, the apprentice's quote.",
+   "tasks": [
+    {
+     "n": "1",
+     "q": "What count did the apprentice's doubling pattern forecast, and what quote did it give?",
+     "a": "32 panes · $576"
+    },
+    {
+     "n": "2",
+     "q": "Count the panes on the toy-drawn window (irregular pins).",
+     "a": "31 panes · correct quote $558 (overcharge $18)"
+    },
+    {
+     "n": "3",
+     "q": "The architect wants the six pins evenly spaced around the rim. New count and quote?",
+     "a": "30 panes · $540 (three long lead lines meet at the centre)"
+    },
+    {
+     "n": "4",
+     "q": "Sentence builder: why was ‘doubling’ never safe to quote?",
+     "a": "Five matching cases are evidence; nobody proved the doubling rule, and the sixth case breaks it."
+    }
+   ],
+   "scoring": "★ tasks 1–2 numbers · ★★ plus the corrected quote · ★★★ plus task 3 count with the centre-crossing reason and the task 4 sentence.",
+   "verify": "Region counts <span data-tex=\"1 + C(n,2) + C(n,4)\">1 + C(n,2) + C(n,4)</span> = 31; exact-geometry count for a regular hexagon = 30; quotes <span data-tex=\"31 \\times  18 = 558\">31 × 18 = 558</span>, <span data-tex=\"30 \\times  18 = 540\">30 × 18 = 540</span>, <span data-tex=\"32 \\times  18 = 576\">32 × 18 = 576</span>."
+  },
+  "plate": {
+   "title": "The Machine Is Mortal",
+   "stmt": "`n² + n + 41` is composite at `n = 40` and at every positive multiple of 41.",
+   "online": "THEOREM VAULTED · Shelf I · Plate 1 of 4 · The Machine Is Mortal · Break-It Hammer: no crack",
+   "offline": "THEOREM VAULTED · Shelf I · Plate 1 of 4 · The Machine Is Mortal · Saved on this iPad · Offline ✓",
+   "stmt_html": "<span data-tex=\"n^{2} + n + 41\">n² + n + 41</span> is composite at <span data-tex=\"n = 40\">n = 40</span> and at every positive multiple of 41."
+  },
+  "log": [
+   {
+    "lesson": 1,
+    "v": "v1.1",
+    "tag": "NEW FEATURE",
+    "html": "The Scrap Heap is online. Broken conjectures are pinned with their killers."
+   },
+   {
+    "lesson": 1,
+    "v": "v1.1",
+    "tag": "DEPRECATED",
+    "html": "Proof by many examples."
+   },
+   {
+    "lesson": 1,
+    "v": "v1.1",
+    "tag": "ROLLED BACK",
+    "html": "Plate “The Prime Machine: always prime” (Kit, 40 checks). Cracked at <span data-tex=\"n = 40\">n = 40</span>."
+   },
+   {
+    "lesson": 1,
+    "v": "v1.1",
+    "tag": "SIDE EFFECT",
+    "html": "Kit now says “probably” before every sentence."
+   },
+   {
+    "lesson": 1,
+    "v": "v1.1",
+    "tag": "LEDGER",
+    "html": "Plates 1 · Pins 2 (<span data-tex=\"n^{2} + n + 41\">n² + n + 41</span> at <span data-tex=\"n = 40\">n = 40</span>; regions-double at 6 pins) · Coffee cups 1 of 1 hidden."
+   },
+   {
+    "lesson": 1,
+    "v": "v1.1",
+    "tag": "NEXT",
+    "html": "Iris wants a list of every prime."
+   }
+  ],
+  "margin": [
+   {
+    "id": "ch1f1-mn1",
+    "lesson": 1,
+    "tag": "COLD CASE",
+    "title": "Why 41?",
+    "title_raw": "Why 41?",
+    "html": "<span data-tex=\"n^{2} + n + p\">n² + n + p</span> is prime for <span data-tex=\"n = 0\">n = 0</span> to <span data-tex=\"p - 2\">p − 2</span> only for <span data-tex=\"p = 2, 3, 5, 11, 17, 41\">p = 2, 3, 5, 11, 17, 41</span> (Euler's lucky numbers). File reopens as a BONUS: card in Ch VII (Clock Codes).",
+    "unlock_text": "After toy M2",
+    "req": {
+     "lesson": 1,
+     "kind": "toy",
+     "mission": "M2"
+    }
+   },
+   {
+    "id": "ch1f1-mn2",
+    "lesson": 1,
+    "tag": "COLD CASE",
+    "title": "The real circle formula",
+    "title_raw": "The real circle formula",
+    "html": "The count is <span data-tex=\"1 + C(n,2) + C(n,4)\">1 + C(n,2) + C(n,4)</span>: start region + one per chord + one per crossing. Payoff in Ch VIII when <span data-tex=\"V - E + F = 2\">V − E + F = 2</span> explains it.",
+    "unlock_text": "After Forge Job",
+    "req": {
+     "lesson": 1,
+     "kind": "field"
+    }
+   },
+   {
+    "id": "ch1f1-mn3",
+    "lesson": 1,
+    "tag": "EASTER EGG",
+    "title": "Coffee cup 1 of 9",
+    "title_raw": "Coffee cup 1 of 9",
+    "html": "Found it in <code>ch1/f1/p8</code>. A mathematician, the joke goes, is a machine for turning coffee into theorems.",
+    "unlock_text": "On tap of the hidden cup",
+    "req": {
+     "lesson": 1,
+     "kind": "cup"
+    }
+   }
+  ],
+  "codex": [
+   "ch1-f1-c1",
+   "ch1-f1-c2",
+   "ch1-f1-c3",
+   "ch1-f1-c4",
+   "ch1-f1-c5"
+  ]
+ },
+ {
+  "num": 2,
+  "code": "I.2",
+  "title": "Euclid's Endless Primes",
+  "hook": "Iris: “Fine. List every prime.” Multiply them all and add 1.",
+  "core": "Core 2: proof by contradiction. Core 1: remainders, factor trees and the difference between ‘is prime’ and ‘has a prime factor’.",
+  "panels": [
+   {
+    "id": "ch1/f2/p1",
+    "n": 1,
+    "sheet": "LAB",
+    "alt": "Iris stands at a long chalk wall with a trailing column of marks; Avram and Kit watch from a workbench.",
+    "img": "assets/art/ch1/f2/p1.jpg",
+    "caps": [
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "New job. List every prime."
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Easy. 2, 3, 5, 7, 11, 13… I'll need a bigger wall."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "How much bigger?"
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "That's the job."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f2/p2",
+    "n": 2,
+    "sheet": "LAB",
+    "alt": "Kit lies exhausted under a huge scroll while the Pattern-Jumper lounges on it; Avram leans on a pillar spinning a puck.",
+    "img": "assets/art/ch1/f2/p2.jpg",
+    "caps": [
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "There must be a last prime. Everything ends."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "A scoreboard can always show one more goal."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Prove there's no last one, or it's just a vibe."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f2/p3",
+    "n": 3,
+    "sheet": "HISTORICAL-ONLY",
+    "alt": "Euclid unrolls a scroll at a sunlit table in an Alexandrian colonnade while two students listen.",
+    "img": "assets/art/ch1/f2/p3.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "ALEXANDRIA · c. 300 BCE. Euclid, Elements, Book IX."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "His move: hand me any list of primes, and I'll find a prime that isn't on it."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f2/p4",
+    "n": 4,
+    "sheet": "LAB",
+    "alt": "Avram draws a big sweeping stroke across the column of marks on the chalk wall while Iris and Kit watch.",
+    "img": "assets/art/ch1/f2/p4.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Pretend your list is complete. Multiply every prime on it. Call it P."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Then add 1. N = P + 1."
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Why plus one?"
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Watch the remainders."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f2/p5",
+    "n": 5,
+    "sheet": "LAB",
+    "alt": "Avram taps marks on the chalk wall with a drumstick, each glowing; Kit leans in with a finger raised.",
+    "img": "assets/art/ch1/f2/p5.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Divide N by any prime on the list: remainder 1. Every time."
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "So none of them divides N!"
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Kit. Correct."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f2/p6",
+    "n": 6,
+    "sheet": "LAB",
+    "alt": "Avram points to a glowing mark that floats beyond the end of the list; Kit gasps and Iris lifts an eyebrow.",
+    "img": "assets/art/ch1/f2/p6.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "But every number above 1 has a prime factor. That prime isn't on your list."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "So the list wasn't complete. Ever."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Contradiction. Keep going."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f2/p7",
+    "n": 7,
+    "sheet": "LAB",
+    "alt": "Ouro, a coiled brass serpent, offers Avram a scroll on the workbench; Avram leans back suspiciously.",
+    "img": "assets/art/ch1/f2/p7.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "OURO submits a shorter proof: “Primes never run out, so there is always another prime.”"
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "That's the claim in a fake moustache."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Circular. Next."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f2/p8",
+    "n": 8,
+    "sheet": "LAB",
+    "alt": "The Pattern-Jumper juggles glowing orbs while Kit cheers; Avram stands ready at a chalkboard.",
+    "img": "assets/art/ch1/f2/p8.jpg",
+    "caps": [
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "2 + 1, 2·3 + 1, 2·3·5 + 1: 3, 7, 31. Euclid numbers are always prime!"
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Try 2·3·5·7·11·13 + 1."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "30,031 = 59 × 509. NOT PRIME."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f2/p9",
+    "n": 9,
+    "sheet": "LAB",
+    "alt": "Avram pins a tag to the Scrap Heap wall as Kit brightens; Iris watches.",
+    "img": "assets/art/ch1/f2/p9.jpg",
+    "caps": [
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "So Euclid's proof is broken?"
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "No. 59 and 509 aren't on the list. That's all it needed."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "SCRAP HEAP · PIN #3: Euclid's number is always prime."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f2/p10",
+    "n": 10,
+    "sheet": "LAB",
+    "alt": "Iris strikes a new gold plate on the first shelf with her hammer; it rings unbroken as Avram grins and Kit stares.",
+    "img": "assets/art/ch1/f2/p10.jpg",
+    "caps": [
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Hm. Holds."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "THEOREM VAULTED · There are infinitely many primes."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Two plates. Zero cracks."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Don't get attached."
+     }
+    ],
+    "cup": false
+   }
+  ],
+  "toy": {
+   "name": "EUCLID SCRUBBER",
+   "hook": "window.TPF_TOY_EUCLID_SCRUBBER",
+   "archetype": "Interactive Proof Scrubber",
+   "goal": "Hand the machine any finite list of primes; it builds <span data-tex=\"N = (\\text{product}) + 1\">N = (product) + 1</span>, shows remainder 1 for every listed prime, factors <span data-tex=\"N\">N</span>, and lights a prime missing from the list. Then scrub Euclid's proof line by line.",
+   "controls": [
+    "<b>Prime grid:</b> tap primes up to 113 to build a list (1 to 10 primes).",
+    "<b>BUILD N</b> button: shows the product, <span data-tex=\"N\">N</span>, a remainder clock for each listed prime, and <span data-tex=\"N\">N</span>'s factor tree.",
+    "<b>Proof scrubber:</b> step the 6-line proof forward and back; each line highlights the earlier fact it relies on.",
+    "<b>Justification tags:</b> drag one of 5 tags onto each line (definition of N · remainder 1 · every number &gt; 1 has a prime factor · that factor is not listed · contradiction).",
+    "<b>Break One Rule</b> switch."
+   ],
+   "missions": [
+    {
+     "id": "M1",
+     "task": "List <span data-tex=\"\\{2, 3, 5, 7, 11, 13\\}\">{2, 3, 5, 7, 11, 13}</span>, build N, find a missing prime.",
+     "target": "<span data-tex=\"N = 30{,}031 = 59 \\times  509\">N = 30,031 = 59 × 509</span>; 59 and 509 are missing"
+    },
+    {
+     "id": "M2",
+     "task": "Build a list whose missing prime is smaller than every prime on it.",
+     "target": "<span data-tex=\"\\{3, 5, 7\\}\">{3, 5, 7}</span>: <span data-tex=\"N = 106 = 2 \\times  53\">N = 106 = 2 × 53</span>; 2 is missing"
+    },
+    {
+     "id": "M3",
+     "task": "Scrub the proof and tag every line; reject Ouro's decoy line.",
+     "target": "5 tags placed; decoy “primes never run out” rejected as circular"
+    },
+    {
+     "id": "M4",
+     "task": "STRETCH · BONUS: factor the next Euclid number, <span data-tex=\"2\\cdot 3\\cdot 5\\cdot 7\\cdot 11\\cdot 13\\cdot 17 + 1\">2·3·5·7·11·13·17 + 1</span>.",
+     "target": "<span data-tex=\"510{,}511 = 19 \\times  97 \\times  277\">510,511 = 19 × 97 × 277</span>"
+    }
+   ],
+   "par": "M1 par = 7 taps; M2 par = 4 taps; M3 par = 5 tag drops, 0 wrong. ★ missing prime found · ★★ under par · ★★★ every line tagged with no hint.",
+   "failure": "If Avram claims <span data-tex=\"N\">N</span> itself is the new prime when it is composite, <span data-tex=\"N\">N</span> splits on screen into its factors and the Pattern-Jumper cheers; the proof line “N has a prime factor” then lights up as the one that actually does the work.",
+   "breakrule": "<b>Allow 1 to be prime.</b> Now <span data-tex=\"1\">1</span> sits on every list and divides every <span data-tex=\"N\">N</span>, so the line “N has a prime factor not on the list” collapses: 1 always qualifies and nothing new is found. Iris: “That's why 1 isn't prime. Definitions are load-bearing.” (Feeds the Finale's REMOVE ONE AXIOM.)",
+   "hookspec": "<code>act(&#x27;toggle&#x27;, p)</code>, <code>act(&#x27;build&#x27;)</code>, <code>state().N</code>, <code>state().remainders{}</code>, <code>state().factors[]</code>, <code>state().missing[]</code>, <code>set(&#x27;line&#x27;, 0..5)</code>, <code>act(&#x27;tag&#x27;, {line, tag})</code>, <code>mission(&#x27;M1&#x27;..&#x27;M4&#x27;)</code>."
+  },
+  "forge": {
+   "title": "The Prime-Sieve Code Audit",
+   "time": "4 min",
+   "setting": "A junior developer's lock-code module hard-codes <code>PRIMES = [...]</code> and a comment claims the list is “complete, so codes built from it can't collide.” You audit three versions of the list.",
+   "inputs": "List A <span data-tex=\"\\{2, 3, 5\\}\">{2, 3, 5}</span> · List B <span data-tex=\"\\{3, 5, 7\\}\">{3, 5, 7}</span> · List C <span data-tex=\"\\{2, 3, 5, 7, 11, 13\\}\">{2, 3, 5, 7, 11, 13}</span>.",
+   "tasks": [
+    {
+     "n": "1",
+     "q": "For each list compute <span data-tex=\"N = (\\text{product}) + 1\">N = (product) + 1</span>.",
+     "a": "A: 31 · B: 106 · C: 30,031"
+    },
+    {
+     "n": "2",
+     "q": "For each list give one prime not on the list that divides <span data-tex=\"N\">N</span>.",
+     "a": "A: 31 · B: 2 (or 53) · C: 59 (or 509)"
+    },
+    {
+     "n": "3",
+     "q": "Enter <span data-tex=\"N \\bmod  p\">N mod p</span> for every listed prime in List C.",
+     "a": "All remainders are 1"
+    },
+    {
+     "n": "4",
+     "q": "Sentence builder: write the one-line bug report.",
+     "a": "No finite list of primes is complete: N leaves remainder 1 for every listed prime, so its prime factors are missing from the list."
+    }
+   ],
+   "scoring": "★ all three N values · ★★ plus a missing prime for each list (List B's 2 is the trap) · ★★★ plus the remainders and the bug report.",
+   "verify": "<span data-tex=\"31\">31</span> prime; <span data-tex=\"106 = 2 \\times  53\">106 = 2 × 53</span>; <span data-tex=\"30{,}031 = 59 \\times  509\">30,031 = 59 × 509</span>; <span data-tex=\"30{,}031 \\bmod  p = 1\">30,031 mod p = 1</span> for <span data-tex=\"p = 2, 3, 5, 7, 11, 13\">p = 2, 3, 5, 7, 11, 13</span>."
+  },
+  "plate": {
+   "title": "Infinitely Many Primes",
+   "stmt": "There is no largest prime.",
+   "online": "THEOREM VAULTED · Shelf I · Plate 2 of 4 · Infinitely Many Primes · Break-It Hammer: no crack",
+   "offline": "THEOREM VAULTED · Shelf I · Plate 2 of 4 · Infinitely Many Primes · Saved on this iPad · Offline ✓",
+   "stmt_html": "There is no largest prime."
+  },
+  "log": [
+   {
+    "lesson": 2,
+    "v": "v1.2",
+    "tag": "NEW FEATURE",
+    "html": "Proof by contradiction added to the toolbox. Euclid Scrubber online."
+   },
+   {
+    "lesson": 2,
+    "v": "v1.2",
+    "tag": "DEPRECATED",
+    "html": "“Euclid's number is always prime.”"
+   },
+   {
+    "lesson": 2,
+    "v": "v1.2",
+    "tag": "ROLLED BACK",
+    "html": "Ouro's “primes never run out, so there's always another” (circular; assumed the conclusion)."
+   },
+   {
+    "lesson": 2,
+    "v": "v1.2",
+    "tag": "SIDE EFFECT",
+    "html": "The Pattern-Jumper now refuses to say the number 30,031."
+   },
+   {
+    "lesson": 2,
+    "v": "v1.2",
+    "tag": "LEDGER",
+    "html": "Plates 2 · Pins 3 · First Ouro sighting logged."
+   },
+   {
+    "lesson": 2,
+    "v": "v1.2",
+    "tag": "NEXT",
+    "html": "A square, its diagonal, and a 2,500-year-old secret."
+   }
+  ],
+  "margin": [
+   {
+    "id": "ch1f2-mn1",
+    "lesson": 2,
+    "tag": "MYTH BUSTED",
+    "title": "Euclid didn't write a big contradiction",
+    "title_raw": "Euclid didn't write a big contradiction",
+    "html": "Euclid's Book IX proof shows that from any given primes you can find another; only the step “the new factor isn't on the list” is argued by contradiction. The all-contradiction version is a later retelling.",
+    "unlock_text": "After toy M3",
+    "req": {
+     "lesson": 2,
+     "kind": "toy",
+     "mission": "M3"
+    }
+   },
+   {
+    "id": "ch1f2-mn2",
+    "lesson": 2,
+    "tag": "COLD CASE",
+    "title": "Remainder 1, everywhere",
+    "title_raw": "Remainder 1, everywhere",
+    "html": "<span data-tex=\"N\">N</span> leaves remainder 1 for every listed prime. Remainders become a whole machine (and a secret code) in Ch VII (Clock Codes).",
+    "unlock_text": "After Forge Job",
+    "req": {
+     "lesson": 2,
+     "kind": "field"
+    }
+   }
+  ],
+  "codex": [
+   "ch1-f2-c1",
+   "ch1-f2-c2",
+   "ch1-f2-c3"
+  ]
+ },
+ {
+  "num": 3,
+  "code": "I.3",
+  "title": "The Drowned Number",
+  "hook": "The Pythagoreans' creed of whole-number ratios meets the diagonal of a unit square.",
+  "core": "Core 1: familiar square roots and even/odd algebra (<span data-tex=\"2k\">2k</span>, <span data-tex=\"2k + 1\">2k + 1</span>) as a proof tool. Core 2: irrationality by contradiction.",
+  "panels": [
+   {
+    "id": "ch1/f3/p1",
+    "n": 1,
+    "sheet": "HISTORICAL-ONLY",
+    "alt": "Robed Pythagoreans gather on a starlit terrace around a one-string instrument and pebble patterns.",
+    "img": "assets/art/ch1/f3/p1.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "SOUTHERN ITALY · c. 500 BCE. The Pythagoreans."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "Their creed: everything is whole numbers and their ratios. Music, stars, all of it."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f3/p2",
+    "n": 2,
+    "sheet": "HISTORICAL-ONLY",
+    "alt": "A young man kneels drawing a square and its diagonal in sand by lamplight, frowning.",
+    "img": "assets/art/ch1/f3/p2.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "A member named Hippasus studies a square and its diagonal."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "Side 1. Diagonal d, with d² = 2. Which ratio of whole numbers is d?"
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f3/p3",
+    "n": 3,
+    "sheet": "LAB",
+    "alt": "Kit holds a square brass frame with a diagonal brace and a tape measure while Avram inspects it and Iris looks on.",
+    "img": "assets/art/ch1/f3/p3.jpg",
+    "caps": [
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Diagonal's 1.414. Ish. I'll have the exact fraction by Friday."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Which Friday?"
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Try 7/5. Squared, 49/25. Just short of 2."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f3/p4",
+    "n": 4,
+    "sheet": "LAB",
+    "alt": "Kit scribbles across the chalk wall and circles one result proudly while Avram studies it.",
+    "img": "assets/art/ch1/f3/p4.jpg",
+    "caps": [
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "99/70! Squared: 9,801/4,900. That's 2!"
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "9,801 versus 9,800. Off by one. Off the post isn't a goal."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Hippasus's question: is anything equal?"
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f3/p5",
+    "n": 5,
+    "sheet": "LAB",
+    "alt": "Avram draws a fraction inside a chalk box while Iris silently hands him fresh chalk.",
+    "img": "assets/art/ch1/f3/p5.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Suppose √2 = a/b, fully reduced. a and b aren't both even."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Square it: a² = 2b². So a² is even."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "And?"
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f3/p6",
+    "n": 6,
+    "sheet": "LAB",
+    "alt": "Avram reasons aloud, tapping a rhythm on the bench beside a hockey glove; Kit nods along.",
+    "img": "assets/art/ch1/f3/p6.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Odd times odd is odd. So if a² is even, a is even: a = 2k."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Then 4k² = 2b², so b² = 2k². b is even too."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f3/p7",
+    "n": 7,
+    "sheet": "LAB",
+    "alt": "The chalk box on the wall cracks with red light as Avram celebrates, Kit gapes and Iris raises an eyebrow.",
+    "img": "assets/art/ch1/f3/p7.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Both even. But we said fully reduced."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "CONTRADICTION. Assumption √2 = a/b rejected."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "So √2 is…"
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Not any fraction. Ever."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f3/p8",
+    "n": 8,
+    "sheet": "LAB",
+    "alt": "A brass stamp slams onto an old plaque by the Scrap Heap as Kit holds his frame sheepishly and Avram pins a tag.",
+    "img": "assets/art/ch1/f3/p8.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "DEPRECATED: all lengths are whole-number ratios. PIN #4: √2 = 99/70. Killer: 9,801 ≠ 9,800."
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "My Friday plan is cancelled."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "It was cancelled 2,500 years ago."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f3/p9",
+    "n": 9,
+    "sheet": "HISTORICAL-ONLY",
+    "alt": "A small ancient ship sails a dark sea under storm clouds, one robed figure alone at the rail.",
+    "img": "assets/art/ch1/f3/p9.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "LEGEND · The story says Hippasus was drowned at sea for this."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "It was written down centuries later and can't be verified. Stamped LEGEND, not fact."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f3/p10",
+    "n": 10,
+    "sheet": "LAB",
+    "alt": "Iris swings her hammer at a third gold plate, which rings unbroken; Avram watches calmly and Kit covers his ears.",
+    "img": "assets/art/ch1/f3/p10.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "THEOREM VAULTED · √2 is irrational."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Still there."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Some numbers just refuse to be fractions."
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Relatable."
+     }
+    ],
+    "cup": false
+   }
+  ],
+  "toy": {
+   "name": "DESCENT STRIP",
+   "hook": "window.TPF_TOY_DESCENT_STRIP",
+   "archetype": "Interactive Proof Scrubber (proof-strip mode)",
+   "goal": "Assemble the even/odd proof that <span data-tex=\"\\sqrt{2}\">√2</span> is no fraction, then rerun it on other square roots and find exactly where it breaks.",
+   "controls": [
+    "<b>Strips:</b> drag 7 proof strips into a chain; a strip snaps only if every earlier fact it needs is already above it.",
+    "<b>Radicand dial:</b> choose <span data-tex=\"k \\in  \\{2, 3, 4, 5, 6, 8, 9\\}\">k ∈ {2, 3, 4, 5, 6, 8, 9}</span> for <span data-tex=\"\\sqrt{k}\">√k</span>; the strips rewrite themselves.",
+    "<b>Fraction tester:</b> number pads for <span data-tex=\"a\">a</span> and <span data-tex=\"b\">b</span>; shows <span data-tex=\"a^{2}\">a²</span> beside <span data-tex=\"k\\cdot b^{2}\">k·b²</span> and the gap.",
+    "<b>Descent viewer:</b> animates halving <span data-tex=\"a\">a</span> and <span data-tex=\"b\">b</span> together.",
+    "<b>Break One Rule</b> switch."
+   ],
+   "missions": [
+    {
+     "id": "M1",
+     "task": "Assemble the <span data-tex=\"\\sqrt{2}\">√2</span> chain within par.",
+     "target": "Lowest terms → <span data-tex=\"a^{2} = 2b^{2}\">a² = 2b²</span> → <span data-tex=\"a\">a</span> even → <span data-tex=\"a = 2k\">a = 2k</span> → <span data-tex=\"b^{2} = 2k^{2}\">b² = 2k²</span> → <span data-tex=\"b\">b</span> even → contradiction"
+    },
+    {
+     "id": "M2",
+     "task": "Set the dial to 3 and rebuild with the “multiple of 3” strips.",
+     "target": "<span data-tex=\"a^{2} = 3b^{2}\">a² = 3b²</span> → <span data-tex=\"3 \\mid a\">3 | a</span> → <span data-tex=\"a = 3k\">a = 3k</span> → <span data-tex=\"b^{2} = 3k^{2}\">b² = 3k²</span> → <span data-tex=\"3 \\mid b\">3 | b</span> → contradiction"
+    },
+    {
+     "id": "M3",
+     "task": "Set the dial to 4: find the strip that refuses to snap and give a witness fraction.",
+     "target": "“so <span data-tex=\"b\">b</span> is even” fails (<span data-tex=\"b^{2} = k^{2}\">b² = k²</span> says nothing about parity); witness <span data-tex=\"2/1\">2/1</span>"
+    },
+    {
+     "id": "M4",
+     "task": "STRETCH · BONUS: find the next near-miss after <span data-tex=\"41/29\">41/29</span> where <span data-tex=\"a^{2}\">a²</span> and <span data-tex=\"2b^{2}\">2b²</span> differ by exactly 1.",
+     "target": "<span data-tex=\"99/70\">99/70</span>: <span data-tex=\"9{,}801 - 9{,}800 = 1\">9,801 − 9,800 = 1</span>"
+    }
+   ],
+   "par": "M1 par = 7 drags; M2 par = 7; M3 par = 1 tap + 2 entries. ★ chain complete · ★★ at par · ★★★ M3 witness entered without hint.",
+   "failure": "A strip dropped too early glows red and draws a dotted line up to the missing fact it needs. In the fraction tester, a near-miss like <span data-tex=\"99/70\">99/70</span> shows the gap <span data-tex=\"1\">1</span> in gold: close, never equal.",
+   "breakrule": "<b>Drop “lowest terms.”</b> The chain no longer ends in a contradiction: the descent viewer keeps halving <span data-tex=\"a\">a</span> and <span data-tex=\"b\">b</span> forever (<span data-tex=\"a/b = 2a&#x27;/2b&#x27; = 4a&#x27;&#x27;/4b&#x27;&#x27; \\dots \">a/b = 2a′/2b′ = 4a″/4b″ …</span>). Iris: “Somebody has to stop the halving. That's what lowest terms (well-ordering) does.”",
+   "hookspec": "<code>set(&#x27;k&#x27;, int)</code>, <code>act(&#x27;place&#x27;, {strip, slot})</code>, <code>act(&#x27;test&#x27;, {a, b})</code>, <code>state().chain[]</code>, <code>state().snapped[]</code>, <code>state().gap</code>, <code>mission(&#x27;M1&#x27;..&#x27;M4&#x27;)</code>."
+  },
+  "forge": {
+   "title": "The Rink Carpenter's Brace & the √4 Test",
+   "time": "5 min",
+   "setting": "The rink's carpenter builds a square 70 cm × 70 cm frame for the team bench and wants a diagonal brace cut to an exact whole number of centimetres. Then the apprentice tries Hippasus's proof on other roots.",
+   "inputs": "Side 70 cm · candidate brace 99 cm · tape precision 0.01 cm · radicands 3 and 4.",
+   "tasks": [
+    {
+     "n": "1",
+     "q": "Exact diagonal (in terms of <span data-tex=\"\\sqrt{2}\">√2</span>) and its value to 0.01 cm.",
+     "a": "<span data-tex=\"70\\sqrt{2} \\approx  98.99 \\,\\text{cm}\">70√2 ≈ 98.99 cm</span>"
+    },
+    {
+     "n": "2",
+     "q": "Is 99 cm exact? Compare <span data-tex=\"99^{2}\">99²</span> with <span data-tex=\"2 \\cdot  70^{2}\">2 · 70²</span>.",
+     "a": "<span data-tex=\"9{,}801\">9,801</span> vs <span data-tex=\"9{,}800\">9,800</span>: no; it overshoots by about <span data-tex=\"0.005 \\,\\text{cm}\">0.005 cm</span>"
+    },
+    {
+     "n": "3",
+     "q": "Can any whole-number side give a whole-number diagonal for a square? One sentence.",
+     "a": "No: that would make <span data-tex=\"\\sqrt{2}\">√2</span> a fraction, which Plate I.3 forbids."
+    },
+    {
+     "n": "4",
+     "q": "Run the proof on <span data-tex=\"\\sqrt{3}\">√3</span>: what replaces “even”?",
+     "a": "“multiple of 3”; <span data-tex=\"a = 3k\">a = 3k</span> gives <span data-tex=\"b^{2} = 3k^{2}\">b² = 3k²</span>, contradiction"
+    },
+    {
+     "n": "5",
+     "q": "Run it on <span data-tex=\"\\sqrt{4}\">√4</span>: tap the exact line that fails.",
+     "a": "“so <span data-tex=\"b\">b</span> is even”: from <span data-tex=\"b^{2} = k^{2}\">b² = k²</span> nothing follows (<span data-tex=\"\\sqrt{4} = 2/1\">√4 = 2/1</span>, <span data-tex=\"b = 1\">b = 1</span> odd)"
+    }
+   ],
+   "scoring": "★ tasks 1–2 · ★★ plus task 3 · ★★★ plus tasks 4–5.",
+   "verify": "<span data-tex=\"70\\sqrt{2} = 98.9949\\dots \">70√2 = 98.9949…</span>; <span data-tex=\"99^{2} - 2\\cdot 70^{2} = 1\">99² − 2·70² = 1</span>; <span data-tex=\"99 - 70\\sqrt{2} \\approx  0.0051\">99 − 70√2 ≈ 0.0051</span>; <span data-tex=\"(3k)^{2} = 3b^{2} \\Rightarrow  b^{2} = 3k^{2}\">(3k)² = 3b² ⇒ b² = 3k²</span>; <span data-tex=\"\\sqrt{4} = 2\">√4 = 2</span>."
+  },
+  "plate": {
+   "title": "√2 Is Irrational",
+   "stmt": "No fraction of whole numbers squares to exactly 2.",
+   "online": "THEOREM VAULTED · Shelf I · Plate 3 of 4 · √2 Is Irrational · Break-It Hammer: no crack",
+   "offline": "THEOREM VAULTED · Shelf I · Plate 3 of 4 · √2 Is Irrational · Saved on this iPad · Offline ✓",
+   "stmt_html": "No fraction of whole numbers squares to exactly 2."
+  },
+  "log": [
+   {
+    "lesson": 3,
+    "v": "v1.3",
+    "tag": "NEW FEATURE",
+    "html": "Parity Lemma (<span data-tex=\"2k\">2k</span>, <span data-tex=\"2k + 1\">2k + 1</span>) and the Descent Strip."
+   },
+   {
+    "lesson": 3,
+    "v": "v1.3",
+    "tag": "DEPRECATED",
+    "html": "“All lengths are whole-number ratios.”"
+   },
+   {
+    "lesson": 3,
+    "v": "v1.3",
+    "tag": "ROLLED BACK",
+    "html": "Kit's “exact fraction by Friday” (<span data-tex=\"99/70\">99/70</span>, off by <span data-tex=\"1/4{,}900\">1/4,900</span> when squared)."
+   },
+   {
+    "lesson": 3,
+    "v": "v1.3",
+    "tag": "SIDE EFFECT",
+    "html": "Hippasus file stamped LEGEND; Kit's tape measure demoted to ‘estimating device’."
+   },
+   {
+    "lesson": 3,
+    "v": "v1.3",
+    "tag": "LEDGER",
+    "html": "Plates 3 · Pins 4."
+   },
+   {
+    "lesson": 3,
+    "v": "v1.3",
+    "tag": "NEXT",
+    "html": "31 dominoes, 62 squares, one very confident intern."
+   }
+  ],
+  "margin": [
+   {
+    "id": "ch1f3-mn1",
+    "lesson": 3,
+    "tag": "MYTH BUSTED",
+    "title": "Hippasus drowned at sea = LEGEND",
+    "title_raw": "Hippasus drowned at sea = LEGEND",
+    "html": "The drowning story comes from writers centuries later who disagree on the details. Stamped LEGEND. The proof is real; the murder mystery isn't settled.",
+    "unlock_text": "On reaching `ch1/f3/p9`",
+    "req": {
+     "lesson": 3,
+     "kind": "lesson"
+    }
+   },
+   {
+    "id": "ch1f3-mn2",
+    "lesson": 3,
+    "tag": "RIVALRY FILE",
+    "title": "Brotherhood vs member",
+    "title_raw": "Brotherhood vs member",
+    "html": "Ratio-loving Pythagoreans vs the member who broke the creed. Even who first found the proof is disputed, so the file stays open.",
+    "unlock_text": "After toy M1",
+    "req": {
+     "lesson": 3,
+     "kind": "toy",
+     "mission": "M1"
+    }
+   },
+   {
+    "id": "ch1f3-mn3",
+    "lesson": 3,
+    "tag": "COLD CASE",
+    "title": "More irrationals than fractions?",
+    "title_raw": "More irrationals than fractions?",
+    "html": "Both lists are endless. Are they the same size? Payoff in Ch IX (Cantor's diagonal).",
+    "unlock_text": "After Forge Job",
+    "req": {
+     "lesson": 3,
+     "kind": "field"
+    }
+   }
+  ],
+  "codex": [
+   "ch1-f3-c1",
+   "ch1-f3-c2",
+   "ch1-f3-c3",
+   "ch1-f3-c4",
+   "ch1-f3-c5",
+   "ch1-f3-c6"
+  ]
+ },
+ {
+  "num": 4,
+  "code": "I.4",
+  "title": "The Mutilated Chessboard",
+  "hook": "Kit has 31 dominoes and a board missing two opposite corners.",
+  "core": "Core 2: invariants and parity colouring; pigeonhole counting. Core 1: legal algebra moves preserve truth; dividing by zero does not (the Zero-Divider's <span data-tex=\"1 = 2\">1 = 2</span>).",
+  "panels": [
+   {
+    "id": "ch1/f4/p1",
+    "n": 1,
+    "sheet": "LAB",
+    "alt": "Kit carries in a checkered board with two opposite corners cut off and a crate of dominoes; Iris watches from a bench.",
+    "img": "assets/art/ch1/f4/p1.jpg",
+    "caps": [
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Board minus two corners: 62 squares. I've got 31 dominoes. Each covers 2."
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "31 × 2 = 62. Done before dinner."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Whose dinner?"
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f4/p2",
+    "n": 2,
+    "sheet": "LAB",
+    "alt": "Kit kneels among scattered dominoes in failed layouts while the Pattern-Jumper cheers from a domino stack.",
+    "img": "assets/art/ch1/f4/p2.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "ATTEMPT 1: two squares left. ATTEMPT 2: two squares left. ATTEMPT 47: …"
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "I just need to try harder."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Or count."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f4/p3",
+    "n": 3,
+    "sheet": "LAB",
+    "alt": "Avram crouches by the board holding one domino over a dark and a light square.",
+    "img": "assets/art/ch1/f4/p3.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Every domino covers one dark square and one light one. Always."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Like a line change: one off, one on. The count on the ice never budges."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f4/p4",
+    "n": 4,
+    "sheet": "LAB",
+    "alt": "Avram counts the board's squares with a stylus as dark squares glow gold; Iris leans in.",
+    "img": "assets/art/ch1/f4/p4.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Both missing corners are dark. So 30 dark, 32 light."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "31 dominoes need 31 dark squares. There are only 30."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f4/p5",
+    "n": 5,
+    "sheet": "LAB",
+    "alt": "A brass balance scale tips beside the glowing board as Kit sits down hard, stunned.",
+    "img": "assets/art/ch1/f4/p5.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "INVARIANT: each domino covers 1 dark + 1 light. The 2-square gap can never close."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "So how many more attempts, Kit?"
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "…Zero?"
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f4/p6",
+    "n": 6,
+    "sheet": "LAB",
+    "alt": "The Pattern-Jumper presents a clattering domino-shuffling machine; Avram waves it off.",
+    "img": "assets/art/ch1/f4/p6.jpg",
+    "caps": [
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "What if the machine tries a million layouts?"
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "A million tries can't beat one count."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "DEPRECATED: try harder and it'll fit."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f4/p7",
+    "n": 7,
+    "sheet": "LAB",
+    "alt": "The Zero-Divider pushes in a chalkboard of neat working, leaving cracks behind him; Kit leans in.",
+    "img": "assets/art/ch1/f4/p7.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "THE ZERO-DIVIDER submits: proof that 1 = 2."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "Let a = b. Then a² − b² = ab − b², so (a + b)(a − b) = b(a − b)…"
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "Every line looks legal!"
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f4/p8",
+    "n": 8,
+    "sheet": "LAB",
+    "alt": "Avram points at one line on the chalkboard as the Zero-Divider shrinks back and Iris readies her hammer.",
+    "img": "assets/art/ch1/f4/p8.jpg",
+    "caps": [
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "You divided both sides by a − b. But a = b. That's dividing by zero."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Legal moves keep true things true. That one didn't."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "ILLEGAL STEP · ÷ 0."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f4/p9",
+    "n": 9,
+    "sheet": "LAB",
+    "alt": "Avram and Kit pin a scroll and a crumpled note to the crowded Scrap Heap wall, grinning.",
+    "img": "assets/art/ch1/f4/p9.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "PIN #5: try harder. PIN #6: 1 = 2. Killer: ÷ (a − b) = ÷ 0."
+     },
+     {
+      "s": "f",
+      "who": "Kit",
+      "t": "I pinned my own note. For honesty."
+     },
+     {
+      "s": "a",
+      "who": "Avram",
+      "t": "Growth."
+     }
+    ],
+    "cup": false
+   },
+   {
+    "id": "ch1/f4/p10",
+    "n": 10,
+    "sheet": "LAB",
+    "alt": "Four gold plates glow on the first shelf; Iris gives a rare half-smile beside Avram and Kit.",
+    "img": "assets/art/ch1/f4/p10.jpg",
+    "caps": [
+     {
+      "s": "n",
+      "who": "console",
+      "t": "THEOREM VAULTED · The mutilated board can't be tiled by dominoes."
+     },
+     {
+      "s": "n",
+      "who": "console",
+      "t": "SHELF I: 4 plates. IRIS ASKS unlocked."
+     },
+     {
+      "s": "v",
+      "who": "Iris",
+      "t": "Not bad. For a workshop full of liars."
+     }
+    ],
+    "cup": false
+   }
+  ],
+  "toy": {
+   "name": "BREAK-IT SANDBOX · Tiling mode",
+   "hook": "window.TPF_TOY_BREAKIT_TILES",
+   "archetype": "Drag-to-Break Counterexample Sandbox + Break One Axiom",
+   "goal": "Tile damaged boards with dominoes, discover when it is impossible, and prove impossibility with a colour count instead of more attempts.",
+   "controls": [
+    "<b>Board size</b> stepper <span data-tex=\"2\\times 2\">2×2</span> to <span data-tex=\"8\\times 8\">8×8</span>, plus presets (mutilated <span data-tex=\"8\\times 8\">8×8</span>, <span data-tex=\"6\\times 6\">6×6</span> floor).",
+    "<b>Tap a square</b> to remove or restore it; <b>drag</b> a domino to snap it over two neighbouring squares.",
+    "<b>Colour toggle</b> (off at start): reveals dark/light and a live dark–light counter.",
+    "<b>PROVE IMPOSSIBLE</b> button: asks for the two counts and one sentence-builder reason.",
+    "<b>AUTO-TRY ×1000</b> button (spends no fuel; reports only “no tiling found”, never a proof).",
+    "<b>Break One Rule</b> switch."
+   ],
+   "missions": [
+    {
+     "id": "M1",
+     "task": "Tile a <span data-tex=\"4\\times 4\">4×4</span> board missing one dark corner and one light square.",
+     "target": "7 dominoes; e.g. remove <span data-tex=\"(1,1)\">(1,1)</span> and <span data-tex=\"(4,3)\">(4,3)</span>"
+    },
+    {
+     "id": "M2",
+     "task": "Try the mutilated <span data-tex=\"8\\times 8\">8×8</span>; when stuck, switch colours on and prove it impossible.",
+     "target": "30 dark vs 32 light; 31 dominoes need 31 of each"
+    },
+    {
+     "id": "M3",
+     "task": "Remove 4 squares from a <span data-tex=\"6\\times 6\">6×6</span> (2 dark, 2 light) so colours balance but no tiling exists.",
+     "target": "e.g. remove <span data-tex=\"(1,2)\">(1,2)</span>, <span data-tex=\"(2,1)\">(2,1)</span>, <span data-tex=\"(5,5)\">(5,5)</span>, <span data-tex=\"(6,6)\">(6,6)</span>: corner <span data-tex=\"(1,1)\">(1,1)</span> is trapped"
+    },
+    {
+     "id": "M4",
+     "task": "STRETCH · BONUS: remove any one dark and one light square of the <span data-tex=\"8\\times 8\">8×8</span>; tile it with the Gomory snake overlay.",
+     "target": "Always possible (Gomory's theorem)"
+    }
+   ],
+   "par": "M1 par = 7 drags; M2 par = 3 taps after colours on; M3 par = 4 taps. ★ mission done · ★★ at par · ★★★ M2 proved without pressing AUTO-TRY.",
+   "failure": "After 3 failed full layouts on the mutilated board, the two leftover squares pulse; both are always light. That is the hint, not a scolding. In M3, a balanced-but-impossible board shows the trapped square boxed: balance is necessary, not sufficient.",
+   "breakrule": "<b>Allow diagonal dominoes.</b> A domino may now cover two squares touching at a corner (always the same colour). The dark–light counter stops being invariant, and the toy finds a full 31-domino tiling of the mutilated board in seconds. Iris: “The proof was only as strong as the rule it counted.”",
+   "hookspec": "<code>set(&#x27;size&#x27;, n)</code>, <code>act(&#x27;remove&#x27;, {r, c})</code>, <code>act(&#x27;place&#x27;, {r1, c1, r2, c2})</code>, <code>set(&#x27;colours&#x27;, bool)</code>, <code>act(&#x27;autotry&#x27;, 1000)</code>, <code>act(&#x27;prove&#x27;, {dark, light, reason})</code>, <code>state().counts</code>, <code>state().tiles[]</code>, <code>mission(&#x27;M1&#x27;..&#x27;M4&#x27;)</code>."
+  },
+  "forge": {
+   "title": "The Damaged Bathroom Floor",
+   "time": "5 min",
+   "setting": "A <span data-tex=\"6\\times 6\">6×6</span> bathroom floor of alternating dark and light tiles (the owner's kid calls it the ‘rink floor’). Damaged tiles are cut out; the fitter only stocks <span data-tex=\"1\\times 2\">1×2</span> replacement panels that each cover two neighbouring tiles, at $14 a panel. Three damage maps arrive.",
+   "inputs": "Map A: two opposite corners · Map B: two corners on the same side · Map C: tiles <span data-tex=\"(1,2)\">(1,2)</span>, <span data-tex=\"(2,1)\">(2,1)</span>, <span data-tex=\"(5,5)\">(5,5)</span>, <span data-tex=\"(6,6)\">(6,6)</span> · price $14 per panel.",
+   "tasks": [
+    {
+     "n": "1",
+     "q": "Map A: dark and light counts, and verdict.",
+     "a": "16 dark, 18 light: impossible"
+    },
+    {
+     "n": "2",
+     "q": "Map B: verdict, panels needed and cost.",
+     "a": "Possible: 17 panels, $238"
+    },
+    {
+     "n": "3",
+     "q": "Map C: counts and verdict.",
+     "a": "16 dark, 16 light, still impossible: corner <span data-tex=\"(1,1)\">(1,1)</span> is cut off from every neighbour"
+    },
+    {
+     "n": "4",
+     "q": "Sentence builder: what does colour balance prove, and what doesn't it?",
+     "a": "Unbalanced colours prove a tiling is impossible; balanced colours don't prove one exists."
+    }
+   ],
+   "scoring": "★ Maps A and B verdicts · ★★ plus counts and the $238 cost · ★★★ plus Map C and the sentence.",
+   "verify": "Bipartite matching (networkx Hopcroft–Karp): A max 16 panels (needs 17); B perfect 17; C balanced, max 15. <span data-tex=\"17 \\times  14 = 238\">17 × 14 = 238</span>."
+  },
+  "plate": {
+   "title": "The Mutilated Board Cannot Be Tiled",
+   "stmt": "An `8×8` board missing two opposite corners cannot be covered by 31 dominoes.",
+   "online": "THEOREM VAULTED · Shelf I · Plate 4 of 4 · The Mutilated Board Cannot Be Tiled · Break-It Hammer: no crack",
+   "offline": "THEOREM VAULTED · Shelf I · Plate 4 of 4 · The Mutilated Board Cannot Be Tiled · Saved on this iPad · Offline ✓",
+   "stmt_html": "An <span data-tex=\"8\\times 8\">8×8</span> board missing two opposite corners cannot be covered by 31 dominoes."
+  },
+  "log": [
+   {
+    "lesson": 4,
+    "v": "v1.4",
+    "tag": "NEW FEATURE",
+    "html": "Invariants and the colour toggle. PROVE IMPOSSIBLE button online."
+   },
+   {
+    "lesson": 4,
+    "v": "v1.4",
+    "tag": "DEPRECATED",
+    "html": "“Try harder and it'll fit.” · “Cancel whatever matches.”"
+   },
+   {
+    "lesson": 4,
+    "v": "v1.4",
+    "tag": "ROLLED BACK",
+    "html": "The Zero-Divider's <span data-tex=\"1 = 2\">1 = 2</span> (illegal <span data-tex=\"\\div  (a - b)\">÷ (a − b)</span> with <span data-tex=\"a = b\">a = b</span>)."
+   },
+   {
+    "lesson": 4,
+    "v": "v1.4",
+    "tag": "SIDE EFFECT",
+    "html": "Kit's 47 failed layouts donated to the Scrap Heap as a mosaic."
+   },
+   {
+    "lesson": 4,
+    "v": "v1.4",
+    "tag": "LEDGER",
+    "html": "Plates 4 of 4 · Pins 6 · Shelf I awaiting checkride."
+   },
+   {
+    "lesson": 4,
+    "v": "v1.4",
+    "tag": "NEXT",
+    "html": "IRIS ASKS · Shelf I checkride. Bring a pencil. Iris brings the hammer."
+   }
+  ],
+  "margin": [
+   {
+    "id": "ch1f4-mn1",
+    "lesson": 4,
+    "tag": "BONUS:",
+    "title": "Gomory's theorem",
+    "title_raw": "Gomory's theorem",
+    "html": "Remove one dark and one light square anywhere on an <span data-tex=\"8\\times 8\">8×8</span> and a domino tiling always exists (Ralph Gomory). A closed snake path through all 64 squares does the proof.",
+    "unlock_text": "After toy M4",
+    "req": {
+     "lesson": 4,
+     "kind": "toy",
+     "mission": "M4"
+    }
+   },
+   {
+    "id": "ch1f4-mn2",
+    "lesson": 4,
+    "tag": "COLD CASE",
+    "title": "Parity on the bridges",
+    "title_raw": "Parity on the bridges",
+    "html": "Odd and even return in Ch VIII: Euler's Königsberg bridges fail for the same kind of parity reason.",
+    "unlock_text": "After Forge Job",
+    "req": {
+     "lesson": 4,
+     "kind": "field"
+    }
+   },
+   {
+    "id": "ch1f4-mn3",
+    "lesson": 4,
+    "tag": "COLD CASE",
+    "title": "Bank shots off the boards",
+    "title_raw": "Bank shots off the boards",
+    "html": "A puck banked off the boards leaves at the angle it arrived. Why that is the shortest path is a one-line reflection proof in Ch IV (One Clever Line).",
+    "unlock_text": "After toy M2",
+    "req": {
+     "lesson": 4,
+     "kind": "toy",
+     "mission": "M2"
+    }
+   }
+  ],
+  "codex": [
+   "ch1-f4-c1",
+   "ch1-f4-c2",
+   "ch1-f4-c3",
+   "ch1-f4-c4",
+   "ch1-f4-c5"
+  ]
+ }
+]

@@ -1,0 +1,70 @@
+{
+ "pins": [
+  {
+   "n": 1,
+   "lesson": 1,
+   "claim": "n² + n + 41 is always prime",
+   "killer": "n = 40 → 1,681 = 41²",
+   "tex_claim": "n^2+n+41\\ \\text{always prime}",
+   "tex_killer": "n=40:\\ 1{,}681=41^2"
+  },
+  {
+   "n": 2,
+   "lesson": 1,
+   "claim": "Circle regions double",
+   "killer": "6 pins → 31, not 32",
+   "tex_claim": "1,2,4,8,16,\\dots",
+   "tex_killer": "6\\ \\text{pins}\\to 31"
+  },
+  {
+   "n": 3,
+   "lesson": 2,
+   "claim": "Euclid's number is always prime",
+   "killer": "30,031 = 59 × 509",
+   "tex_claim": "p_1\\cdots p_k+1\\ \\text{prime?}",
+   "tex_killer": "30{,}031=59\\times 509"
+  },
+  {
+   "n": 4,
+   "lesson": 3,
+   "claim": "√2 = 99/70",
+   "killer": "9,801 ≠ 9,800",
+   "tex_claim": "\\sqrt{2}=\\tfrac{99}{70}",
+   "tex_killer": "9{,}801\\ne 9{,}800"
+  },
+  {
+   "n": 5,
+   "lesson": 4,
+   "claim": "Try harder and it'll fit",
+   "killer": "30 dark vs 32 light",
+   "tex_claim": "\\text{31 dominoes, 62 squares}",
+   "tex_killer": "30\\ \\text{dark}\\ne 32\\ \\text{light}"
+  },
+  {
+   "n": 6,
+   "lesson": 4,
+   "claim": "1 = 2",
+   "killer": "÷ (a − b) = ÷ 0",
+   "tex_claim": "1=2",
+   "tex_killer": "\\div(a-b)=\\div 0"
+  }
+ ],
+ "plates": [
+  {
+   "lesson": 1,
+   "title": "The Machine Is Mortal"
+  },
+  {
+   "lesson": 2,
+   "title": "Infinitely Many Primes"
+  },
+  {
+   "lesson": 3,
+   "title": "√2 Is Irrational"
+  },
+  {
+   "lesson": 4,
+   "title": "The Mutilated Board Cannot Be Tiled"
+  }
+ ]
+}

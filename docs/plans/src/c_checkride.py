@@ -1,0 +1,48 @@
+# -*- coding: utf-8 -*-
+# Item: (id, fmt, core, nc, flag, flagnote, plan, answer, verify)
+TIERS=[
+ dict(key="T1",name="Sketch",zone="Sketch loft",pool=8,draw=5,passn=4,splash=1,unlock="After I.1–I.4 lessons are complete",cert="Sketch stamp"),
+ dict(key="T2",name="Workbench",zone="Workbench floor",pool=8,draw=4,passn=3,splash=3,unlock="After Sketch",cert="Workbench stamp"),
+ dict(key="T3",name="Theorem",zone="Theorem kiln",pool=8,draw=3,passn=2,splash=5,unlock="After Workbench",cert="Shelf I `UNBREAKABLE ✓ (VAULT CERTIFIED)`"),
+ dict(key="T4",name="The Book (CLOAKED)",zone="Sealed Book vault · Uncle Paul",pool=6,draw=3,passn=2,splash=7,unlock="Uncloaked only by a perfect Theorem run (3/3, no hints)",cert="“Straight from The Book” seal from Uncle Paul"),
+]
+ITEMS={
+"T1":[
+ ("S1","break","Core 1","N","","","The Prime Machine `n² + n + 41`: enter the smallest `n ≥ 0` that breaks “always prime”.","`n = 40` (`1,681 = 41²`)","sympy: prime for `n = 0..39`; `f(40) = 41²`."),
+ ("S2","commit","Core 1","N","","","Commit the machine's output at `n = 41` and its factorisation before the reveal.","`1,763 = 41 × 43`","`41² + 41 + 41 = 41 · 43`."),
+ ("S3","mc","Core 1","N","","","Six pins on a circle in general position, every pair joined: how many regions? **4 traps:** Pattern-Jumper `32` (keeps doubling) · Diagram-Faker `30` (secretly evenly spaced pins, 3 chords meet at the centre) · Ouro `16` (“the count must stay a power of two, so it's still 16”: assumes the conclusion) · Zero-Divider `15` (counts only the `C(6,4)` crossings, dividing away the chords and the starting region).","`31`","`1 + C(6,2) + C(6,4) = 31`; exact-geometry checks: generic 31, regular hexagon 30; traps `32, 30, 16, 15` all distinct and wrong."),
+ ("S4","commit","Core 2","N","","","List `{2, 3, 5, 7, 11, 13}`: build Euclid's `N` and commit its smallest prime factor.","`N = 30,031`; smallest factor `59`","`30,031 = 59 × 509`; `min factor = 59`; `30,031 mod 17 = 9`."),
+ ("S5","bug","Core 1","N","","","Kit's 3-line proof that an odd number squared is odd writes `(2k + 1)² = 4k² + 2k + 1`. Tap the broken line and enter the correct middle coefficient.","Line 2; coefficient `4` (`4k² + 4k + 1`)","sympy `expand((2k + 1)²)`."),
+ ("S6","commit","Core 2","N","","","Mutilated `8×8` (opposite corners removed): commit the dark and light counts.","30 dark, 32 light","Counted on the board model (both corners dark)."),
+ ("S7","tools","Core 2","C","","","Pick exactly the tools that prove the mutilated board can't be tiled from: colouring · counting (pigeonhole) · 1,000 random attempts · dividing by the number of dominoes · symmetry of the board · a calculator.","Colouring + counting","Matches Plate I.4 proof; decoys each map to a Ch I DEPRECATED card."),
+ ("S8","plan","Core 1","C","","","A goalie has stopped 40 straight shootout attempts and a fan calls him unbeatable. Order the 5 steps: state the claim · test cases · look for a counterexample · prove or pin · vault or Scrap Heap.","claim → test → hunt counterexample → prove (or pin the killer) → vault (or Scrap Heap)","Mirrors the I.1 workflow; ordering checked as a strict sequence."),
+],
+"T2":[
+ ("W1","break","Core 1","N","","","Pattern-Jumper: “`2ᵖ − 1` is prime whenever `p` is prime” (true for 2, 3, 5, 7). Enter the smallest prime `p` that breaks it.","`p = 11`: `2,047 = 23 × 89`","`2ᵖ − 1` prime for `p = 2, 3, 5, 7`; `2¹¹ − 1 = 23 · 89`."),
+ ("W2","commit","Core 2","N","","","List `{3, 5, 7}`: commit `N` and the smallest prime missing from the list that divides it.","`N = 106`; `2`","`106 = 2 × 53`."),
+ ("W3","bug","Core 2","N","","","Kit runs the `√2` proof on `√4` and ‘proves’ `√4` irrational. Tap the false line and enter a witness fraction `a/b` with `b` odd.","“so `b` is even”; witness `2/1`","`a = 2k` gives `b² = k²`: no parity conclusion; `√4 = 2`."),
+ ("W4","illegal","Core 1","N","","","Zero-Divider's `1 = 2` with `a = b = 5`: tap the illegal step and enter the value it divides by.","Dividing by `a − b`; value `0`","Lines before the division verified as identities; `a − b = 0`."),
+ ("W5","proof_strip","Core 2","C","","","Drag 6 strips into Euclid's proof (assume finite list · build `N` · remainder 1 · `N` has a prime factor · factor not listed · contradiction); reject 2 decoys (Ouro: “primes never run out”; Pattern-Jumper: “`N` is prime”).","Correct 6-strip order; both decoys rejected","Matches CODEX `ch1-f2-c2` DEEP proof."),
+ ("W6","commit","Core 1","N","","","The rink carpenter's `70 cm` square bench frame: commit `99² − 2 · 70²`.","`1`","`9,801 − 9,800 = 1`."),
+ ("W7","plan","Core 2","C","","","Order the plan for `√2` irrational: lowest terms · square both sides · `a` even · substitute `a = 2k` · `b` even · contradiction.","As listed","Matches Plate I.3; Parity Lemma cited at step 3."),
+ ("W8","commit","Core 2","N","","","Locker-room floor, `6×6` rubber tiles in two colours, two opposite corners cut out for drains: commit the colour imbalance.","`2` (16 vs 18)","Board model count; matching max 16 < 17."),
+],
+"T3":[
+ ("H1","proof_strip","Core 2","C","adv:1","Uses lowest terms / well-ordering to stop the descent.","Full `√2` chain from 9 strips (7 valid), rejecting a circular decoy (“since `√2` is irrational, `a/b` can't equal it”) and an illegal one (“divide both sides by `a − 2k`”).","7-strip valid chain","Matches CODEX `ch1-f3-c3`; decoys tagged Ouro and Zero-Divider."),
+ ("H2","commit","Core 1","N","heavy:1","Concurrent chords: combinatorial geometry beyond the Algebra I baseline.","The architect evenly spaces the 6 pins of the arena window. Commit the region count.","`30`","Exact sympy geometry: three long diagonals meet at the centre; `31 − 1 = 30`."),
+ ("H3","commit","Core 2","N","","","Run the proof on `√3`: from `a² = 3b²` and `a = 3k`, commit `b²` in terms of `k`.","`b² = 3k²`","sympy solve; squares mod 3 are 0 or 1."),
+ ("H4","bug","Core 2","N","","","Kit's write-up says Euclid's `N` for `{2, 3, 5, 7, 11, 13}` is the missing prime. Tap the false line and enter the factor pair.","`30,031 = 59 × 509`","factorint."),
+ ("H5","commit","Core 2","N","adv:1","Balance is necessary, not sufficient: needs a structural (trapped-square) argument.","Lobby floor `6×6` with tiles `(1,2)`, `(2,1)`, `(5,5)`, `(6,6)` removed (balanced 16/16): commit the most `1×2` panels that fit.","`15`","Hopcroft–Karp max matching = 15; `(1,1)` has degree 0."),
+ ("H6","break","Core 1","N","","","Pattern-Jumper: “`n² − n + 41` is prime for every `n ≥ 1`.” Enter the smallest breaking `n`.","`n = 41` (`1,681 = 41²`)","Prime for `n = 1..40`; `41² − 41 + 41 = 41²`."),
+ ("H7","illegal","Core 1","N","","","Start `x = 3`; `x² = 3x`; `x² − 9 = 3x − 9`; `(x − 3)(x + 3) = 3(x − 3)`; `x + 3 = 3`; so `3 = 0`. Tap the illegal step and enter the value divided by.","Dividing by `x − 3`; value `0`","`(x − 3)(x + 3) = x² − 9` identity; `x − 3 = 0` at `x = 3`."),
+ ("H8","argue","Core 2","C","adv:1","Gomory's theorem is BONUS: material; colour counting alone cannot prove existence.","Kit: “Remove one dark and one light square from an `8×8`; colours balance, so the colour count proves a tiling exists.” Pick the true claim and its best reason.","False as reasoned: balance is necessary, not sufficient (the trapped-corner `6×6` shows it); for `8×8` a tiling does exist, but by Gomory's snake path, not by counting.","All 1,024 dark/light removals tiled by matching; `6×6` counterexample max 15."),
+],
+"T4":[
+ ("B1","argue","Core 2","C","","","**Pushback round.** Avram's proof says “`N = p₁⋯pₖ + 1` is a new prime.” Iris pushes back with `30,031`. Choose the claim that rescues the proof, then defend it against her second pushback (“but what if `N`'s factor is smaller than every listed prime?”).","`N` need not be prime; its smallest prime factor is unlisted because every listed prime leaves remainder 1. Size doesn't matter: `{3, 5, 7}` gives `2`.","`30,031 = 59 × 509`; `106 = 2 × 53`."),
+ ("B2","illegal","Core 2","C","","","**Spot the Illegal Step.** Ouro's 5-line proof that there is no largest prime contains one line that quietly assumes the conclusion (“and the next prime after `pₖ` exists, so…”). Tap it.","The line asserting a next prime exists","Circularity check: that line is equivalent to the theorem."),
+ ("B3","proof_strip","Core 2","C","heavy:1 · adv:1","4-colour invariant and an unequal count: a two-layer impossibility proof.","Order the strips proving a `10×10` board can't be tiled by straight `1×4` tiles: colour `(row + column) mod 4` · each tile covers one of each colour · so each colour needs 25 · count the colours · unequal · contradiction.","Correct order; counts `25, 26, 25, 24`","Python count of `(i + j) mod 4` on `10×10`: `[25, 26, 25, 24]`."),
+ ("B4","commit","Core 2","N","heavy:1","Irrational approximation (near-misses of `√2`).","The rink carpenter wants a square frame whose diagonal is within `0.01 cm` of a whole number. Commit the smallest whole-number side in cm.","`70` (diagonal `98.995…`)","Python scan `n = 1..199`: first `n` with `|n√2 − round| < 0.01` is 70."),
+ ("B5","argue","Core 2","C","adv:1","Closure argument by contradiction on sums and products of irrationals.","Iris: “Irrational times irrational is always irrational. Vault it.” Pick the true claim and reason; then answer her pushback about `√2 + (a fraction)`.","False: `√2 · √2 = 2`. But `√2 + q` is always irrational for rational `q` (else `√2` would be rational).","sympy `sqrt(2)·sqrt(2) = 2`; closure of rationals under subtraction."),
+ ("B6","break","Core 1","N","","","Euler's cousin machine `n² + n + 17`: enter the first `n` that breaks it, then pick the one-line reason it had to fail exactly there.","`n = 16` (`289 = 17²`); `(p − 1)² + (p − 1) + p = p²`","Prime for `n = 0..15`; sympy identity."),
+],
+}

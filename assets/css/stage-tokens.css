@@ -1,0 +1,33 @@
+/* The Proof Foundry · Chalk & Brass stage tokens (M1).
+   Sizes are logical px on a stage that is at least 1180x820. The smallest supported
+   screen (1024x768) scales it by 0.868, so the floors below stay >= 16px text and
+   >= 44px targets ON SCREEN, not only in the stylesheet. */
+:root{
+  /* navy and slate surfaces */
+  --tpf-void:#040818; --tpf-navy:#070c22; --tpf-panel:#0c1534; --tpf-card:#101b40; --tpf-raised:#182758;
+  --tpf-hair:#263566; --tpf-line:#46599a;
+  /* chalk ink (all AA or better on navy and card) */
+  --tpf-chalk:#eef1fb; --tpf-dim:#aeb9da;
+  /* one job each */
+  --tpf-brass:#e8b84b;      /* primary action, NEXT, CLOSE */
+  --tpf-brass-hi:#f7d78c; --tpf-on-brass:#171103;
+  --tpf-iris:#56d6e8;       /* Iris only */
+  --tpf-rust:#e06c5c;       /* Scrap Heap and warnings */
+  --tpf-emerald:#4ec98b;    /* Vaulted and completed */
+  /* brushed brass: frames, rules and plates */
+  --tpf-brass-mid:#c9982b; --tpf-brass-deep:#7d5f22; --tpf-brass-line:#9a7a34;
+  --tpf-metal:linear-gradient(180deg,#fbe7ab 0%,#edc25a 32%,#d9a63a 66%,#f2cf74 100%);
+  --tpf-grain:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3px,rgba(96,66,12,.12) 3px 4px,transparent 4px 7px);
+  --tpf-frame:linear-gradient(135deg,#f7d78c 0%,#b98c2c 22%,#7d5f22 40%,#e8b84b 62%,#fbe7ab 74%,#9a7a34 100%);
+  --tpf-rule:linear-gradient(90deg,#7d5f22,#f7d78c 18%,#c9982b 38%,#fbe7ab 60%,#b98c2c 82%,#7d5f22);
+  --tpf-rivet:radial-gradient(circle at 36% 34%,#fff1c4 0 1px,#dcab43 1.8px,#8a6a2a 3px,#2c2008 3.6px,transparent 4.2px);
+  /* other voices */
+  --tpf-kit:#c3adff; --tpf-player:#8fbcff;
+  /* type */
+  --tpf-sans:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --tpf-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --tpf-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --tpf-stencil:"Allerta Stencil","Barlow Semi Condensed",sans-serif;
+  --tpf-t-min:19px; --tpf-t-ui:20px; --tpf-t-body:22px; --tpf-t-h2:28px;
+  --tpf-hit:52px; --tpf-bar:64px; --tpf-r:10px;
+}

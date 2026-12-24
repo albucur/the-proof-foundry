@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" width="34" height="34" role="img" aria-label="Go">
+  <circle cx="17" cy="17" r="16" fill="none" stroke="#e8b84b" stroke-width="2" opacity=".45"/>
+  <circle cx="17" cy="17" r="12.5" fill="#e8b84b"/>
+  <path d="M13.5 11 L23.5 17 L13.5 23 Z" fill="#070c22"/>
+</svg>

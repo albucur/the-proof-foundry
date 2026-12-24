@@ -12,9 +12,10 @@
 - M1–M2: fixed zero-scroll stage and non-scrolling Vault Hub.
 - M3: Chapter I lesson stage (story, toys, Bench Demos, Forge Jobs, opening and closing).
 - M4: **The Assay** (`#/assay/1`, four tiers, 30 items), cutover to `index.html`, rebuilt offline service worker, living docs.
+- M5: art regeneration complete. All 40 Chapter I story panels (I.1–I.4) and the Shelf I opening and closing plates regenerated individually at 4:3 (1152×864) and Lanczos-downscaled to 960×720, zero cropping, no sheets. Prompts and raw outputs under `production/art/ch1/`; second copies in the art backup on the bot's computer.
 
 ## Next
-1. **M5: art regeneration** under the direct-size, no-crop rules (opening and closing plates, thumbnails).
+1. M5 done (Chapter I story panels and Shelf I plates). Still open from the art standards: chapter landing thumbnails and the later chapters' opening/closing art.
 2. Not yet moved to the stage: the **Proof Log**; the admin console and archive pages still use the old styling.
 3. Professor mode still needs a real passcode (placeholder hash).
 4. Chapters II–IX, Shelf 0, the Finale and The Master Stamp: planned, not built.

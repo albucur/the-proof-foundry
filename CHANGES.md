@@ -1,6 +1,7 @@
 # CHANGES
 
 ## v2.0.0-alpha — Chalk & Brass stage cutover (2026-12-24; not yet published)
+- **M5 art regeneration:** all 40 Chapter I story panels (I.1–I.4) and the Shelf I opening and closing plates regenerated directly at 4:3, 1152×864, and Lanczos-downscaled to 960×720 JPG, zero cropping and no 2×2 sheets (replacing the old 576×432 cropped panels). Rerolls only for clear rule violations (stray lettering, wrong or duplicated characters, scribble text).
 - **The stage is now `index.html`.** `stage.html` redirects and keeps the `#/…` address. Old checkride, lesson, toy and deck pages redirect to their stage screens.
 - **The Assay** replaces the old checkride: four tiers (Conceptual Check, Straightforward Application, Multi-Theorem / Recursive Synthesis, Creative Construct), tiers in order, hints, instant explanations, per-tier results, review, retake, shelf stamp. Opens from the Vault drawer, the Shelf I plate and the end of I.4.
 - **Item bank re-sorted** into the new tiers (8/8/8/6); new or rewritten items: what 40 checks miss, the exact negation of a "for every" claim, √6 by parity, the 1-to-10 difference invariant.

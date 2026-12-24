@@ -79,8 +79,8 @@ def run(br, base, w, h, shots):
     for i in SHELF_IDS:
         act(pg, 'shelf-' + i)
         ok('shelf %s: detail swaps in place' % i, pg.get_attribute('.vplate', 'data-shelf') == i and pg.evaluate('location.hash') == '#/home' and pg.locator('[data-act="back"]').is_hidden())
-        # M6b: Shelf II shows its painted hero; M7b: Shelf 0 shows its painted opening hero; M8a: Shelf III shows its coded hero. All keep a live call to action.
-        ok('shelf %s: art or exact diagram' % i, (pg.locator('img.vhero').count() == 1) if i == '1' else (pg.locator('img.vhero').count() == 1 and board_mode(pg) == 'action') if i == '2' else (pg.locator('img.vhero').count() == 1 and board_mode(pg) == 'action') if i == '0' else (pg.locator('.vhero.coded svg').count() == 1 and board_mode(pg) == 'action') if i == '3' else pg.locator('.vdiagram svg').count() == 1 and board_mode(pg) == 'hint')
+        # M6b: Shelf II shows its painted hero; M7b: Shelf 0 shows its painted opening hero; M8b: Shelf III shows its painted opening hero. All keep a live call to action.
+        ok('shelf %s: art or exact diagram' % i, (pg.locator('img.vhero').count() == 1) if i == '1' else (pg.locator('img.vhero').count() == 1 and board_mode(pg) == 'action') if i == '2' else (pg.locator('img.vhero').count() == 1 and board_mode(pg) == 'action') if i == '0' else (pg.locator('img.vhero').count() == 1 and board_mode(pg) == 'action') if i == '3' else pg.locator('.vdiagram svg').count() == 1 and board_mode(pg) == 'hint')
         check(pg, 'shelf ' + i)
         if i == '2': shot('2-shelf2')
     act(pg, 'shelf-2'); act(pg, 'shelf-F'); act(pg, 'shelf-1'); ok('II, Finale, back to I', pg.get_attribute('.vplate', 'data-shelf') == '1' and board_mode(pg) == 'action')

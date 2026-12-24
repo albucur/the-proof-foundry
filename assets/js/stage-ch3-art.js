@@ -1,6 +1,6 @@
 /* The Proof Foundry · Shelf III coded plates and figures (M8a): exact Chalk & Brass SVG only. No figures of people, no cartoons.
    TPF_CH3_ART.fig holds pure figure builders (shared by plates, toys, pop-ups and Bench Demos).
-   .plate(id, alt) -> 680x510 svg; .thumb(k, size) -> 4:3 fingerprint without text; .hero(alt). M8b adds painted pictures. */
+   .plate(id, alt) -> 680x510 svg; .thumb(k, size) -> 4:3 fingerprint without text; .hero(alt). M8b: the shelf opening, the closing and each lesson's p1 (also the Hub thumbnail) are painted 960x720 plates; these coded plates serve every other picture slot. */
 (function (g) {
   'use strict';
   function n2(v) { return Math.round(v * 100) / 100; }

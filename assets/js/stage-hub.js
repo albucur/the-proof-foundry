@@ -56,7 +56,7 @@
   function lessonsOf(id) { return id === '1' ? LESSONS : BUILT[id].lessons; }
   var HERO = { img: 'assets/art/ch1/ch1-opening.jpg', alt: '{{PLAYER}} enters the forge-observatory where the empty vault waits; Iris leans by the door.' };
   /* painted shelf opening plates (4:3); a built shelf without one shows its first lesson's exact coded fingerprint */
-  var HEROES = { '0': { img: 'assets/art/ch0/ch0-opening.jpg', alt: 'The bright calibration bench of the Foundry: Iris checks a brass balance, {{PLAYER}} sights along a brass ruler, Kit holds dividers.' }, '1': HERO, '2': { img: 'assets/art/ch2/ch2-opening.jpg', alt: 'The bright Algebra bay of the Foundry: {{PLAYER}} sets a brass tile into the inlaid workbench beside a brass balance, Kit puzzled, Iris watching.' } };
+  var HEROES = { '0': { img: 'assets/art/ch0/ch0-opening.jpg', alt: 'The bright calibration bench of the Foundry: Iris checks a brass balance, {{PLAYER}} sights along a brass ruler, Kit holds dividers.' }, '1': HERO, '2': { img: 'assets/art/ch2/ch2-opening.jpg', alt: 'The bright Algebra bay of the Foundry: {{PLAYER}} sets a brass tile into the inlaid workbench beside a brass balance, Kit puzzled, Iris watching.' }, '3': { img: 'assets/art/ch3/ch3-opening.jpg', alt: 'The bright Coordinate bay of the Foundry: Kit holds a brass compass, {{PLAYER}} rests a hand on a brass rail that crosses an upright brass ring, Iris watches with folded arms.' } };
 
   function status(k, id) {
     var d = store.lesson(k, id), toy = d.toy || {};

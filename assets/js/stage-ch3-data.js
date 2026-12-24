@@ -1,5 +1,6 @@
 /* The Proof Foundry · Shelf III stage data (M8a): Line Meets Circle. Script: docs/CHAPTER-PLAN.md, Shelf III.
-   {{PLAYER}} is filled in at render time. M8a: every picture slot is a coded Chalk & Brass plate from stage-ch3-art.js; painted plates arrive in M8b. */
+   {{PLAYER}} is filled in at render time. M8b: painted 960x720 plates for the shelf opening, the closing and each lesson's first story panel (p1, also the Hub thumbnail);
+   every other picture slot stays a coded Chalk & Brass plate from stage-ch3-art.js. */
 (function (g) {
   'use strict';
   function T(t) { return '<span data-tex="' + t.replace(/"/g, '&quot;') + '"></span>'; }
@@ -7,7 +8,7 @@
     V = function (s) { return ['console', '', s]; }, A = function (s) { return ['archie', 'Archie', s]; };
   function panel(k, tag, alt, lines, cup) { return { id: 'ch3/f' + k + '/' + tag, svg: tag === 'h' ? 'h' + k : 'f' + k + tag, alt: alt, cup: !!cup, lines: lines }; }
   var opening = {
-    id: 'ch3/opening', svg: 'opening', alt: 'A diagram: a gold line crosses a chalk circle at two lit points beside the same two equations written in letters.', cup: false,
+    id: 'ch3/opening', img: 'assets/art/ch3/ch3-opening.jpg', alt: 'The bright Coordinate bay of the Foundry: Kit holds a brass compass, {{PLAYER}} rests a hand on a brass rail that crosses an upright brass ring, Iris watches with folded arms.', cup: false,
     kicker: 'Chapter III opens', title: 'Line Meets Circle', claim: 'Every system is a picture.',
     lines: [
       V('SHELF III · LINE MEETS CIRCLE.'),
@@ -19,7 +20,7 @@
     ]
   };
   var closing = {
-    svg: 'closing', alt: 'A diagram: a gold line meets a chalk circle, with both meeting points marked and counted.',
+    img: 'assets/art/ch3/ch3-closing.jpg', alt: 'The Coordinate bay in warm light: Iris, {{PLAYER}} and Kit at the bench beside a brass ring crossed by a brass rail and a sand tray with a circle drawn in it.',
     kicker: 'Chapter III closes', title: 'Which one saw it first?',
     lines: [
       V('SHELF III · Four plates. One picture, two languages.'),
@@ -43,11 +44,11 @@
         stmt: 'A pair ' + T('(x,y)') + ' solves a system exactly when it lies on every graph of the system.',
         proof: 'A graph is by definition the set of pairs that satisfy its equation. For ' + T('x+y=7,\\;x^2+y^2=25') + ': ' + T('(x+y)^2=x^2+y^2+2xy') + ' gives ' + T('xy=12') + ', so x and y are the roots of ' + T('t^2-7t+12') + '. Only (3, 4) and (4, 3).' },
       panels: [opening,
-        panel(1, 'p1', 'Two boards side by side: one holds the equations in chalk, the other a line crossing a circle.', [
+        Object.assign(panel(1, 'p1', 'Two boards side by side, one chalk and one brass, each showing a circle crossed by a line; Kit points, {{PLAYER}} compares, Iris watches dryly.', [
           V('x + y = 7 and x² + y² = 25.'),
           K('I can see it. It’s 3 and 4!'),
           I('Seeing is one answer. How many are there?'),
-          Me('Kit is right. I’m not sure he’s done.')]),
+          Me('Kit is right. I’m not sure he’s done.')]), { img: 'assets/art/ch3/f1-thumb.jpg' }),
         panel(1, 'p2', 'Two pucks marked (3, 4) and (4, 3) on a coordinate grid with dashed guide lines.', [
           V('Two skaters, tracked by two brass lenses. Each gets a pair of numbers.'),
           K('So a place is just… two numbers?'),
@@ -87,11 +88,11 @@
         stmt: 'In a right triangle ' + T('a^2+b^2=c^2') + '. Between two points ' + T('d^2=(\\Delta x)^2+(\\Delta y)^2') + '.',
         proof: 'Four copies of the triangle in a square of side ' + T('a+b') + ' leave either ' + T('c^2') + ' or ' + T('a^2+b^2') + ': same frame, same triangles, same leftover. The tilted hole is a square because the two acute angles add to 90° (IOU: the angle sum, repaid in IV.1). BONUS: the converse also holds: if ' + T('a^2+b^2=c^2') + ', the angle opposite c is right.' },
       panels: [
-        panel(2, 'p1', 'A sand tray with a right triangle and three squares drawn in it.', [
+        Object.assign(panel(2, 'p1', 'Brass square frames on a sliding track beside a brass triangle and a sand tray; Iris watches, {{PLAYER}} slides a square, Kit draws in the sand.', [
           A('…and so with a long enough lever one might… Ah. A guest. Hello, {{PLAYER}}.'),
           K('Who’s the man with the sandbox?'),
           I('Archie. He was mid-sentence before you were born.'),
-          A('Three squares on a right triangle. Move two into one. No stretching.')]),
+          A('Three squares on a right triangle. Move two into one. No stretching.')]), { img: 'assets/art/ch3/f2-thumb.jpg' }),
         panel(2, 'p2', 'Two squares partway through a shear toward the big square below.', [
           Me('I push the top edge along its track. The shape leans.'),
           I('Did the area change?'),
@@ -131,11 +132,11 @@
         stmt: T('x^2+y^2=r^2') + ' is the circle of radius r. The line ' + T('x+y=s') + ' touches it exactly once exactly when ' + T('s=\\pm r\\sqrt2') + '.',
         proof: T('x^2+y^2=r^2') + ' is Pythagoras said about every point. Substituting ' + T('y=s-x') + ' gives ' + T('2x^2-2sx+s^2-r^2=0') + ' with discriminant ' + T('4(2r^2-s^2)') + ': zero means one double root.' },
       panels: [
-        panel(3, 'p1', 'A sliding gold line crossing a face-off circle at two points.', [
+        Object.assign(panel(3, 'p1', 'A brass lamp throws a beam of light across a face-off circle on the ice; {{PLAYER}} works the lamp, Kit looks on puzzled, Iris watches with folded arms.', [
           V('A beam of light slides toward the face-off circle.'),
           K('Two touches. Two. Two.'),
           V('Then none.'),
-          Me('Is there a moment with exactly one?')]),
+          Me('Is there a moment with exactly one?')]), { img: 'assets/art/ch3/f3-thumb.jpg' }),
         panel(3, 'p2', 'The two crossing points merged into one bright point.', [
           Me('The dots walk toward each other… and become one.'),
           K('One dot ate the other.'),
@@ -175,11 +176,11 @@
         stmt: 'For ' + T('a\\ne 0') + ': ' + T('ax^2+bx+c=a(x-h)^2+k') + ' with ' + T('h=-\\dfrac{b}{2a}') + '.',
         proof: 'Fill the missing corner (II.2 again): ' + T('a(x-h)^2+c-ah^2') + '. And ' + T('y=f(x-h)+k') + ' moves the graph of f right h and up k, because the new machine does at x what f did at ' + T('x-h') + '.' },
       panels: [
-        panel(4, 'p1', 'Three parabolic puck trails from the same starting point.', [
+        Object.assign(panel(4, 'p1', 'A brass graph press with a parabolic arch; {{PLAYER}} turns the crank, Kit gestures, Iris thinks, and a video wall behind shows three glowing parabolic puck trails.', [
           V('Three slap-shot arcs on the video wall.'),
           A('They are the same parabola wearing different coats.'),
           K('Different sizes. Different places. Different!'),
-          I('Undress one, then argue.')]),
+          I('Undress one, then argue.')]), { img: 'assets/art/ch3/f4-thumb.jpg' }),
         panel(4, 'p2', 'A function machine beside a parabola shifted right and down.', [
           Me('I crank h and the whole curve walks sideways.'),
           V('x goes in. Subtract h. Square. Stretch by a. Add k.'),
@@ -259,10 +260,10 @@
   ];
 
   var meta = [
-    { k: 1, title: 'Two Pictures, One Problem', toy: 'DUAL PANE · Letters and Picture', job: 'Two Skaters' },
-    { k: 2, title: 'Squares That Slide', toy: 'SHEAR LAB', job: 'The Camera on the Rail' },
-    { k: 3, title: 'The Kissing Point', toy: 'DUAL PANE · Slider and Root Counter', job: 'The Face-off Circle' },
-    { k: 4, title: 'The Graph Press', toy: 'GRAPH PRESS', job: 'Match the Arcs' }
+    { k: 1, title: 'Two Pictures, One Problem', img: 'assets/art/ch3/f1-thumb.jpg', toy: 'DUAL PANE · Letters and Picture', job: 'Two Skaters' },
+    { k: 2, title: 'Squares That Slide', img: 'assets/art/ch3/f2-thumb.jpg', toy: 'SHEAR LAB', job: 'The Camera on the Rail' },
+    { k: 3, title: 'The Kissing Point', img: 'assets/art/ch3/f3-thumb.jpg', toy: 'DUAL PANE · Slider and Root Counter', job: 'The Face-off Circle' },
+    { k: 4, title: 'The Graph Press', img: 'assets/art/ch3/f4-thumb.jpg', toy: 'GRAPH PRESS', job: 'Match the Arcs' }
   ];
   g.TPF_STAGE_CH3 = { opening: opening, closing: closing, lessons: lessons, meta: meta, cards: cards, records: records, pins: pins };
 })(window);

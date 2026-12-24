@@ -1,0 +1,6 @@
+/* The Proof Foundry · Shelf III (M8a): Archie's voice colour, the four-tab mission row and roomy hub fingerprints. */
+.line.archie{border-left:3px solid var(--tpf-brass);padding-left:10px}
+.line.archie .who{color:var(--tpf-brass-hi)}
+.mrow.four{gap:6px}
+.mrow.four button{padding-left:4px;padding-right:4px;white-space:nowrap}
+.tctl .one .fld{width:100%}

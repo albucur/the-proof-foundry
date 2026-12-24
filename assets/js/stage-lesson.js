@@ -46,7 +46,8 @@
     if (part.type === 'tiles') return (v || []).join() === part.answer.join();
     if (part.type === 'tap' || part.type === 'pick') return v === part.answer;
     if (part.expr) return exact(v) === part.answer || exact(v) === '√9800';
-    var n = K.num(minus(v).replace(/\$/g, ''));
+    var raw = minus(v).replace(/\$/g, ''), f = part.frac ? raw.replace(/\s/g, '').split('/') : [raw];
+    var n = f.length === 2 ? K.num(f[0]) / K.num(f[1]) : K.num(raw);
     return (Array.isArray(part.answer) ? part.answer : [part.answer]).some(function (a) { return Math.abs(n - a) <= (part.tol || 1e-9); });
   }
   function grade(F, vals) {

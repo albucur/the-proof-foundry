@@ -184,7 +184,7 @@
       var sh = BUILT[s.id], one = shelfState(s.id), list = lessonsOf(s.id);
       kids = [h('div', { 'class': 'vhead' }, [head, btn('open-assay', g.TPFStageAssay.stamped(s.id) ? 'ASSAY ✓ STAMPED' : 'THE ASSAY ▸', function () { S.go('#/assay/' + s.id); }, { 'class': 'vassay' })])];
       kids.push(h('div', { 'class': 'vtop' }, [
-        HEROES[s.id] ? h('img', { 'class': 'vhero', src: HEROES[s.id].img, alt: disp(HEROES[s.id].alt) }) : h('div', { 'class': 'vhero coded', html: sh.hero ? sh.hero(disp('Nine brass gauges on the bench')) : sh.thumb(1, 336) }),
+        HEROES[s.id] ? h('img', { 'class': 'vhero', src: HEROES[s.id].img, alt: disp(HEROES[s.id].alt) }) : h('div', { 'class': 'vhero coded', html: sh.hero ? sh.hero(disp(sh.heroAlt || 'Nine brass gauges on the bench')) : sh.thumb(1, 336) }),
         h('div', { 'class': 'vinfo' }, [T('p', 'vclaim', s.claim),
           T('p', 'vmeta', '{{PLAYER}}’s shelf: ' + one.done + ' of ' + one.total + ' plates vaulted, ' + list.filter(function (l) { return store.fieldStars(l.k, s.id) > 0; }).length + ' of ' + one.total + ' Forge Jobs done. ' + store.pins(s.id).length + ' of ' + sh.pins.length + ' pins on the Scrap Heap.'),
           btn('open-shelf', one.cta, function () { launch(one.k, s.id); }, { 'class': 'pri vcta' })])

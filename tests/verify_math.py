@@ -525,6 +525,150 @@ check('ch0/records', len(C0['records']) == 9 and all(r['shelf'] == '0' and r['le
 check('ch0/bench tex', all(len(v) == 4 for v in C0['benchTex'].values()) and len(C0['benchTex']) == 9)
 print('assay: Shelf 0 %d items x %d seeds checked' % (len(C0['items']), D['seeds']))
 
+# ====================================================================================
+# Shelf III · Line Meets Circle (M8a): every key re-derived from the raw numbers with SymPy.
+# ====================================================================================
+C3 = D['ch3']
+check('ch3/self-grade', C3['self_grade_failures'] == 0)
+count3 = {t: sum(1 for i in C3['items'] if i['tier'] == t) for t in ('T1', 'T2', 'T3', 'T4')}
+check('ch3/pool size', len(C3['items']) == 32 and count3 == {'T1': 9, 'T2': 9, 'T3': 7, 'T4': 7})
+check('ch3/tiers', [(t['id'], t['show'], t['pass']) for t in C3['tiers']] == [('T1', 5, 4), ('T2', 5, 4), ('T3', 3, 2), ('T4', 5, 3)])
+others3 = {i['id'] for i in D['items']} | {i['id'] for i in C2['items']} | {i['id'] for i in C0['items']}
+check('ch3/ids unique', len({i['id'] for i in C3['items']}) == len(C3['items']) and not {i['id'] for i in C3['items']} & others3)
+x, y, s_, k_, t_ = sp.symbols('x y s k t', real=True)
+def sols(eqs, vs=(x, y)):
+    return [tuple(q[v] for v in vs) for q in sp.solve(eqs, list(vs), dict=True) if all(q[v].is_real for v in vs)]
+def mc3(sp_, o):
+    k = sp_['kind']
+    if k == 'miss': return len(sols([y - x - sp_['d'], x**2 + y**2 - sp_['r']**2]))
+    if k == 'count': return len(sols([x + y - sp_['s'], x**2 + y**2 - sp_['r2']]))
+    if k == 'shift': return [sp.solve((x - sp_['h'])**2, x)[0], 0]
+    if k == 'centre': return [sp_['a'], sp_['b']]
+    if k == 'howmany':
+        r = sp_['r']
+        return sorted({len(sols([y - c, x**2 + y**2 - r**2])) for c in (0, r, r + 1)})
+    raise KeyError(k)
+def commit3(q):
+    k = q['kind']
+    if k == 'dist': return [sp.Point(*q['p']).distance(sp.Point(*q['q']))]
+    if k == 'rail':
+        A, B = q['A'], q['B']
+        return sp.solve((x - A[0])**2 + (q['rail'] - A[1])**2 - (x - B[0])**2 - (q['rail'] - B[1])**2, x)
+    if k == 'circle': return [q['a'], q['b'], q['r']]
+    if k == 'linecircle': return sorted(p[0] for p in sols([x - y - q['d'], x**2 + y**2 - q['r2']]))
+    if k == 'chord':
+        r = sorted(sp.solve(x**2 + q['d']**2 - q['r']**2, x)); return [r[1] - r[0]]
+    if k == 'product': return [sp.Rational(q['s']**2 - q['q'], 2)]
+    if k == 'vertex':
+        h = sp.solve(sp.diff(x**2 + q['b'] * x + q['c'], x), x)[0]; return [h, h**2 + q['b'] * h + q['c']]
+    if k == 'zeros': return sorted(sp.solve((x - q['h'])**2 - q['m']**2, x))
+    if k == 'disc':
+        poly = sp.Poly(sp.expand(x**2 + (x + q['c'])**2 - q['r']**2), x)
+        return [sp.discriminant(poly), len(set(poly.real_roots()))]
+    if k == 'tangentk': return sorted(sp.solve(sp.discriminant(x**2 + (q['m'] * x + k_)**2 - q['r2'], x), k_))
+    if k == 'area':
+        A, B, Cc = [sp.Point(*q[n]) for n in 'ABC']
+        assert (A - B).dot(Cc - B) == 0
+        return [abs(sp.Triangle(A, B, Cc).area)]
+    if k == 'arc':
+        a = sp.Symbol('a'); av = sp.solve(a * (0 - q['h'])**2 + q['k'], a)[0]
+        f = av * (x - q['h'])**2 + q['k']
+        return [f.subs(x, q['x']), max(sp.solve(f, x))]
+    if k == 'general':
+        f = x**2 + y**2 + q['D'] * x + q['E'] * y + q['F']
+        cx = sp.solve(sp.diff(f, x), x)[0]; cy = sp.solve(sp.diff(f, y), y)[0]
+        return [cx, cy, sp.sqrt(-f.subs({x: cx, y: cy}))]
+    if k == 'graze':
+        sv = max(sp.solve(sp.discriminant(x**2 + (s_ - x)**2 - q['r2'], x), s_))
+        return [sv, sp.solve(x**2 + (sv - x)**2 - q['r2'], x)[0]]
+    if k == 'apollonius':
+        f = sp.expand((x**2 + y**2 - 4 * ((x - q['d'])**2 + y**2)) / -3)
+        cx = sp.solve(sp.diff(f, x), x)[0]; cy = sp.solve(sp.diff(f, y), y)[0]
+        return [cx, cy, sp.sqrt(-f.subs({x: cx, y: cy}))]
+    if k == 'closest':
+        xv = sp.solve(sp.diff(x**2 + (q['s'] - x)**2, x), x)[0]; return [xv, xv**2 + (q['s'] - xv)**2]
+    if k == 'leastsq':
+        yy = (q['c'] - 3 * x) / sp.Integer(4); xv = sp.solve(sp.diff(x**2 + yy**2, x), x)[0]
+        return [xv**2 + yy.subs(x, xv)**2, xv, yy.subs(x, xv)]
+    if k == 'through':
+        cx, cy = sp.symbols('cx cy'); d0 = cx**2 + cy**2
+        sol = sp.solve([d0 - ((cx - 2 * q['p'])**2 + cy**2), d0 - (cx**2 + (cy - 2 * q['q'])**2)], [cx, cy])
+        return [sol[cx], sol[cy], sol[cx]**2 + sol[cy]**2]
+    if k == 'paratangent':
+        c = sp.Symbol('c'); cv = sp.solve(sp.discriminant(x**2 - 2 * q['m'] * x - c, x), c)[0]
+        return [cv, sp.solve(x**2 - 2 * q['m'] * x - cv, x)[0]]
+    raise KeyError(k)
+for item in C3['items']:
+    for rec in item['instances']:
+        o = rec['inst']; q = o['spec']; name = 'ch3/%s/%s' % (item['id'], rec['seed']); f = o['fmt']
+        if f == 'mc':
+            if q['kind'] == 'right':
+                got = [sorted(p['v'])[0]**2 + sorted(p['v'])[1]**2 == sorted(p['v'])[2]**2 for p in o['options']]
+            else:
+                want = mc3(q, o); got = [p['v'] == want for p in o['options']]
+            check(name, sum(got) == 1 and got[o['answer']['choice']] and len({p['t'] for p in o['options']}) == 4 and all(p.get('why') for i, p in enumerate(o['options']) if i != o['answer']['choice']))
+        elif f == 'commit':
+            want = commit3(q); have = [sp.nsimplify(v) for v in o['answer']['values']]
+            check(name, len(have) == len(want) and all(sp.simplify(a - b) == 0 for a, b in zip(have, want)) and [p['answer'] for p in o['fields']] == o['answer']['values'])
+        elif f == 'tools':
+            want = [i for i, p in enumerate(o['tools']) if p['p'][0]**2 + p['p'][1]**2 == q['r2']]
+            check(name, o['answer']['set'] == want and len(want) == 3 and all(p.get('why') for p in o['tools'] if not p['ok']))
+        elif f == 'bug':
+            check(name, o['answer']['line'] == 2 and o['answer']['values'] == [sp.sqrt(q['a']**2 + q['b']**2)] and sp.sqrt(q['a']**2 + q['b']**2) != q['a'] + q['b'])
+        elif f == 'illegal':
+            check(name, o['answer'] == {'line': 1, 'values': [0]} and sorted(sp.solve(x**2 - q['k'] * x, x)) == [0, q['k']])
+        elif f == 'plan':
+            pts = sorted(sols([x + y - q['s'], x**2 + y**2 - q['q']]))
+            check(name, len(pts) == 2 and pts[0][0] * pts[0][1] == q['p'] and sorted(sp.solve(t_**2 - q['s'] * t_ + q['p'], t_)) == sorted(p[0] for p in pts) and sorted(o['answer']['order']) == list(range(5)) and len(o['steps']) == 5)
+        elif f == 'proof_strip':
+            ids = {p['id'] for p in o['bank']}
+            good = o['answer']['chain'] == ['v0', 'v1', 'v2', 'v3'] and set(o['answer']['chain']) <= ids and sum(1 for p in o['bank'] if p.get('who')) == 2
+            if q['kind'] == 'bisector':
+                a_, b_, c_ = q['a'], q['b'], q['c']
+                good = good and sp.expand((x - a_)**2 + y**2 - (x - b_)**2 - (y - c_)**2 - (2 * (b_ - a_) * x + 2 * c_ * y - (b_**2 + c_**2 - a_**2))) == 0
+            else:
+                p_, q_ = sp.symbols('p q'); good = good and sp.expand((p_ + q_)**2 - 4 * p_ * q_ / 2 - p_**2 - q_**2) == 0
+            check(name, good)
+        elif f == 'argue':
+            line = sp.solve(x**2 + y**2 - (x - 2 * q['a'])**2 - y**2, x)
+            right = o['stages'][1]['options'][o['answer']['picks'][1]]
+            check(name, line == [q['a']] and ('x=%d' % q['a']) in right and 'Let' in o['stages'][0]['options'][o['answer']['picks'][0]])
+        else:
+            check(name, False)
+F3 = C3['forge']
+def forge3(k, want):
+    got = {p['id']: p['answer'] for t in F3['f%d' % k]['tasks'] for p in t['parts']}
+    check('ch3/forge%d/all parts' % k, set(got) == set(want) and sorted(sum(F3['f%d' % k]['stars'], [])) == sorted(want))
+    for pid, v in want.items():
+        if isinstance(v, list): check('ch3/forge%d/%s' % (k, pid), got.get(pid) == v)
+        else: check('ch3/forge%d/%s' % (k, pid), abs(float(got.get(pid)) - float(v)) <= 0.006)
+pts = sorted(sols([x + y - 17, x**2 + y**2 - 169]))
+forge3(1, {'prod': pts[0][0] * pts[0][1], 'lo': pts[0][0], 'hi': pts[0][1], 'why': ['a', 'b', 'c']})
+cx_ = sp.solve((x - 2)**2 + (1 - 3)**2 - (x - 10)**2 - (1 - 7)**2, x)[0]
+forge3(2, {'cx': cx_, 'd': sp.sqrt((cx_ - 2)**2 + 4), 'why': ['a', 'b', 'c', 'e']})
+ch = sorted(sp.solve(x**2 + 81 - 225, x))
+forge3(3, {'chord': ch[1] - ch[0], 's': max(sp.solve(sp.discriminant(x**2 + (s_ - x)**2 - 225, x), s_)), 'why': ['a', 'b', 'c', 'e']})
+def arc(h, k):
+    a = sp.Symbol('a'); av = sp.solve(a * h**2 + k, a)[0]
+    f = av * (x - h)**2 + k
+    return av, f, max(sp.solve(f, x))
+A_, B_, Cc_ = arc(6, 3), arc(4, 4), arc(5, sp.Rational(5, 2))
+forge3(4, {'aa': A_[0], 'ya': A_[1].subs(x, 10), 'ab': B_[0], 'lb': B_[2], 'ac': Cc_[0], 'lc': Cc_[2]})
+check('ch3/bench', sorted(sols([x - y - 1, x**2 + y**2 - 25])) == [(-3, -4), (4, 3)] and sp.Point(0, 0).distance(sp.Point(4, 2))**2 == 20 and (sp.Point(0, 0) - sp.Point(4, 2)).dot(sp.Point(3, 4) - sp.Point(4, 2)) == 0
+      and sorted(sp.solve(sp.discriminant(x**2 + (x + k_)**2 - 8, x), k_)) == [-4, 4] and sp.expand((x - 3)**2 - 4 - (x**2 - 6 * x + 5)) == 0 and sorted(sp.solve(x**2 - 6 * x + 5, x)) == [1, 5])
+check('ch3/toys', sorted(sols([x + y - 7, x**2 + y**2 - 25])) == [(3, 4), (4, 3)] and len(sols([x + y - 9, x**2 + y**2 - 25])) == 0 and sols([x + y - 4, x**2 + y**2 - 8]) == [(2, 2)] and sols([x + y + 4, x**2 + y**2 - 8]) == [(-2, -2)]
+      and sp.discriminant(x**2 + (5 - x)**2 - 8, x) == -36 and arc(4, 4)[0] == -sp.Rational(1, 4) and arc(4, 4)[2] == 8 and sp.Rational(9, 5) * 5 == 9 and sp.Rational(16, 5) * 5 == 16)
+# taxicab circle: a square on its corner; its taxicab length over its diameter is 4
+rr = sp.Symbol('r', positive=True)
+corn = [(rr, 0), (0, rr), (-rr, 0), (0, -rr)]
+check('ch3/taxicab', sp.simplify(sum(sp.Abs(corn[i][0] - corn[i - 1][0]) + sp.Abs(corn[i][1] - corn[i - 1][1]) for i in range(4)) / (2 * rr)) == 4)
+check('ch3/identities', sp.expand(x**2 - 7 * x + 12 - (x - 3) * (x - 4)) == 0 and sp.expand((x + y)**2 - x**2 - y**2 - 2 * x * y) == 0 and sp.discriminant(x**2 + (x + 10)**2 - 25, x) == -200)
+check('ch3/pins', len(C3['pins']) == 6 and sorted(p['n'] for p in C3['pins']) == list(range(22, 28)) and sp.sqrt(3**2 + 4**2) == 5 != 7)
+check('ch3/cards', len({c['id'] for c in C3['cards']}) == len(C3['cards']) and all(c['shelf'] == '3' and 1 <= c['sub'] <= 4 for c in C3['cards']))
+check('ch3/records', len(C3['records']) == 5 and all(r['shelf'] == '3' and r['lesson'] == r['req']['lesson'] for r in C3['records']))
+check('ch3/bench tex', all(len(v) == 4 for v in C3['benchTex'].values()) and len(C3['benchTex']) == 4)
+print('assay: Shelf III %d items x %d seeds checked' % (len(C3['items']), D['seeds']))
+
 print('verify_math: %d passed, %d failed' % (passed, len(failed)))
 seen = set()
 for f in failed:

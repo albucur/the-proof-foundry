@@ -1,6 +1,7 @@
 # CHANGES
 
 ## v2.0.0-alpha — Chalk & Brass stage cutover (2026-12-24; not yet published)
+- **M8a, Shelf III (Line Meets Circle):** four lessons (III.1 to III.4) with story, toys, explanation pop-ups, Bench Demos, Forge Jobs, 14 CODEX cards, 6 pins, 5 margin notes and a 32-item Assay (#/assay/3); the taxicab BONUS: sits inside III.3. Coded SVG plates only (painted art to follow). Forge answers may now be typed as fractions where marked. New tools/test_stage_m8a.py; verify_math covers Shelf III.
 - **M7b, Shelf 0 painted art:** 11 painted 960x720 plates (opening, closing, and one thumbnail/first-story plate for each of 0.1-0.9). The Vault Hub shows Shelf 0's painted hero and 9 painted thumbnails; lessons show the painted opening, first-story and closing panels. sw.js precaches all 11.
 - **M7a, Shelf 0 (Bench Check):** optional warm-up shelf with nine lessons (story, toy, explanation pop-up, Bench Demo, Forge Job), CODEX cards, Scrap Heap pins, margin notes and a 32-item Assay, in coded SVG plates (painted art to follow). The hub opens it any time; NEXT still points at Shelf I, then II. SymPy checks and `tools/test_stage_m7a.py` cover it.
 - **M6a, Shelf II (Algebra You Can See):** five lessons with toys, explanation pop-ups, Bench Demos, Forge Jobs, CODEX cards, Scrap Heap pins and a 32-item Assay; coded SVG plates (painted art to follow). Lesson, Assay, hub and save code now work per shelf; Chapter I saves are unchanged. SymPy checks and a new `tools/test_stage_m6a.py` cover it.

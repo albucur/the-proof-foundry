@@ -45,6 +45,7 @@
   function right(part, v) {
     if (part.type === 'tiles') return (v || []).join() === part.answer.join();
     if (part.type === 'tap' || part.type === 'pick') return v === part.answer;
+    if (part.exact) return minus(v).replace(/[,\s]/g, '') === part.answer; /* integers too long for floating point */
     if (part.expr) return exact(v) === part.answer || exact(v) === '√9800';
     var raw = minus(v).replace(/\$/g, ''), f = part.frac ? raw.replace(/\s/g, '').split('/') : [raw];
     var n = f.length === 2 ? K.num(f[0]) / K.num(f[1]) : K.num(raw);

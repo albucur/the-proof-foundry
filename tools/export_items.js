@@ -153,6 +153,27 @@ load(c5, 'assets/js/stage-ch5-bench.js');
 ch5.benchTex = JSON.parse(JSON.stringify(c5.TPF_BENCH['5'].tex));
 ch5.self_grade_failures = fails5;
 out.ch5 = ch5;
+const c6 = sandbox();
+load(c6, 'chapters/ch1/ride-data.js'); load(c6, 'chapters/ch6/ride-data.js'); load(c6, 'assets/js/stage-ch6-data.js');
+const D6 = c6.TPF_ASSAYS['6'], CH6 = c6.TPF_STAGE_CH6;
+let fails6 = 0;
+const ch6 = { tiers: JSON.parse(JSON.stringify(D6.TIERS)), items: [], forge: {}, cards: JSON.parse(JSON.stringify(CH6.cards)), records: JSON.parse(JSON.stringify(CH6.records)), pins: CH6.pins.map((x) => ({ n: x.n, lesson: x.lesson, claim: x.claim, tex_killer: x.tex_killer })) };
+for (const it of D6.ITEMS) {
+  const rec = { id: it.id, tier: it.tier, fmt: it.fmt, instances: [] };
+  for (let s = 0; s < SEEDS; s++) {
+    const o = D6.inst(it, s);
+    const g = D6.grade(o, JSON.parse(JSON.stringify(o.answer)));
+    if (!g.ok) fails6++;
+    rec.instances.push({ seed: s, self_ok: !!g.ok, inst: JSON.parse(JSON.stringify(o)) });
+  }
+  ch6.items.push(rec);
+}
+for (let k = 1; k <= 5; k++) ch6.forge['f' + k] = JSON.parse(JSON.stringify(CH6.lessons[k].forge));
+c6.TPFStage = stub(); c6.TPF_CH6_KIT = stub(); c6.TPF_CH6_ART = stub(); c6.TPF_BENCH = {}; c6.TPF_SHELVES = {};
+load(c6, 'assets/js/stage-ch6-bench.js');
+ch6.benchTex = JSON.parse(JSON.stringify(c6.TPF_BENCH['6'].tex));
+ch6.self_grade_failures = fails6;
+out.ch6 = ch6;
 fails += fails5;
 const file = process.argv[2] || path.join(ROOT, 'tools', 'items.json');
 fs.writeFileSync(file, JSON.stringify(out));
@@ -184,6 +205,11 @@ const strings5 = [];
 for (const str of strings5) for (const m of str.matchAll(/data-tex="(.*?)"/g)) tex.add(m[1].replace(/&quot;/g, '"'));
 for (const list of Object.values(ch5.benchTex)) list.forEach((t) => tex.add(t));
 ch5.pins.forEach((x) => tex.add(x.tex_killer));
+const strings6 = [];
+(function walk(v) { if (typeof v === 'string') strings6.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); })([ch6.items, ch6.cards, ch6.records, CH6.lessons, CH6.opening, CH6.closing]);
+for (const str of strings6) for (const m of str.matchAll(/data-tex="(.*?)"/g)) tex.add(m[1].replace(/&quot;/g, '"'));
+for (const list of Object.values(ch6.benchTex)) list.forEach((t) => tex.add(t));
+ch6.pins.forEach((x) => tex.add(x.tex_killer));
 fs.writeFileSync(path.join(ROOT, 'tools', 'tex-assay.json'), JSON.stringify([...tex]));
 console.log('export_items: ' + out.items.length + ' items x ' + SEEDS + ' seeds = ' + out.items.length * SEEDS + ' instances; self-grade failures ' + fails + '; fields ' + Object.keys(out.fields).length + '; toys ' + Object.values(out.toys).filter(Boolean).length);
 console.log('export_items: Shelf II ' + ch2.items.length + ' items x ' + SEEDS + ' seeds = ' + ch2.items.length * SEEDS + ' instances; self-grade failures ' + fails2 + '; forge ' + Object.keys(ch2.forge).length + '; TeX strings ' + tex.size);
@@ -191,4 +217,5 @@ console.log('export_items: Shelf 0 ' + ch0.items.length + ' items x ' + SEEDS + 
 console.log('export_items: Shelf III ' + ch3.items.length + ' items x ' + SEEDS + ' seeds = ' + ch3.items.length * SEEDS + ' instances; self-grade failures ' + fails3 + '; forge ' + Object.keys(ch3.forge).length + '; TeX strings (all shelves) ' + tex.size);
 console.log('export_items: Shelf IV ' + ch4.items.length + ' items x ' + SEEDS + ' seeds = ' + ch4.items.length * SEEDS + ' instances; self-grade failures ' + fails4 + '; forge ' + Object.keys(ch4.forge).length + '; TeX strings (all shelves) ' + tex.size);
 console.log('export_items: Shelf V ' + ch5.items.length + ' items x ' + SEEDS + ' seeds = ' + ch5.items.length * SEEDS + ' instances; self-grade failures ' + fails5 + '; forge ' + Object.keys(ch5.forge).length + '; TeX strings (all shelves) ' + tex.size);
+console.log('export_items: Shelf VI ' + ch6.items.length + ' items x ' + SEEDS + ' seeds = ' + ch6.items.length * SEEDS + ' instances; self-grade failures ' + fails6 + '; forge ' + Object.keys(ch6.forge).length + '; TeX strings (all shelves) ' + tex.size);
 process.exit(fails ? 1 : 0);

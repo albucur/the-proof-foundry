@@ -1,0 +1,24 @@
+/* The Proof Foundry · Shelf VI (M11a): chessboard, grains, dominoes, log rules and the y = x mirror. */
+.geo .sq{fill:var(--tpf-panel);stroke:var(--tpf-line);stroke-width:1}
+.geo .sq.dk{fill:var(--tpf-navy);stroke:var(--tpf-line)}
+.geo .sq.full{fill:#3a3320;stroke:var(--tpf-brass-line)}
+.geo .sq.now{fill:#5b468f;stroke:var(--tpf-brass-hi);stroke-width:3}
+.geo .grain{fill:#efe6c8}
+.geo .ftile{stroke:var(--tpf-brass-hi);stroke-width:2;fill:#3a3320}
+.geo .ftile.down{fill:#12414a;stroke:var(--tpf-iris)}
+.geo .ftile.sum{fill:#2c2a3e}
+.geo .strike{stroke:var(--tpf-rust);stroke-width:4;fill:none}
+.geo .dom{fill:var(--tpf-panel);stroke:var(--tpf-chalk);stroke-width:2}
+.geo .dom.down{fill:#3a3320;stroke:var(--tpf-brass-hi)}
+.geo .dom.first{fill:var(--tpf-brass-hi);stroke:var(--tpf-brass-deep)}
+.geo .link{stroke:var(--tpf-brass-hi);stroke-width:2.5;fill:none}
+.geo .rule{fill:var(--tpf-panel);stroke:var(--tpf-brass-line);stroke-width:2}
+.geo .rule.top{fill:#2c2a3e}
+.geo .tick{stroke:var(--tpf-chalk);stroke-width:2}
+.geo .cursor{stroke:var(--tpf-rust);stroke-width:3;fill:none}
+.geo .mline{stroke:var(--tpf-chalk);stroke-width:2;stroke-dasharray:10 7;fill:none}
+.geo .twin{stroke:var(--tpf-iris);stroke-width:4;fill:none}
+.geo .twin.warn{stroke:var(--tpf-rust);stroke-dasharray:9 6}
+.geo .puck.gold2{fill:#6b5316}
+.geo .puck.ice{fill:#12414a}
+.geo circle.grab.handle{fill:transparent;stroke:var(--tpf-brass-hi);stroke-width:2;stroke-dasharray:5 5}

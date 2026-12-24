@@ -24,6 +24,7 @@
 - M9b: Shelf IV painted art (opening, closing, 5 lesson thumbnails).
 - M10a: Shelf V, The Spinning Circle (#/shelf/5/1 to 5, #/assay/5), coded plates at first; painted art added in M10b. Not published.
 - M10b: painted Shelf V opening, closing and 5 lesson thumbnail plates (7 direct-size 4:3 plates, 1152x864 then Lanczos to 960x720, zero cropping, no sheets). Shelf V on the Vault Hub shows the painted opening hero and 5 painted thumbnails; each lesson's first story panel, the shelf opening and the closing show the painted plates, while the other story beats and the math diagrams stay crisp coded SVG. Prompts and raw outputs under production/art/ch5/; second copies in the art backup. Contact sheet: tools/shots/m10b-ch5-art-contact.png. Scenes use only Avi, Iris and Kit; Archie, the goalie and Shelf V's historical figures have no approved model sheets yet and are not shown. Not published.
+- M11a: **Shelf VI, The Undo Machine** (VI.1 to VI.5, #/shelf/6/1 to 5, #/assay/6): story, toys (including the y = x mirror), explanation pop-ups, Bench Demos, Forge Jobs, 16 CODEX cards, 6 pins, 5 margin notes and a 32-item Assay. Coded SVG plates only; painted art is M11b. Tests: tools/test_stage_m11a.py. Not published.
 
 ## Next
 1. M5 done (Chapter I story panels and Shelf I plates). Still open from the art standards: chapter landing thumbnails and the later chapters' opening/closing art.

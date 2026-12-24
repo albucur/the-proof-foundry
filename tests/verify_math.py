@@ -987,6 +987,131 @@ for gap in (30, 60, 90, 170):
     check('ch5/globe area %d' % gap, same(sp.integrate(sp.integrate(sp.cos(th_), (th_, 0, sp.pi / 2)), (ph_, 0, dg(gap))), dg(90 + 90 + gap - 180)))
 print('assay: Shelf V %d items x %d seeds checked' % (len(C5['items']), D['seeds']))
 
+C6 = D['ch6']
+check('ch6/self-grade', C6['self_grade_failures'] == 0)
+count6 = {t: sum(1 for i in C6['items'] if i['tier'] == t) for t in ('T1', 'T2', 'T3', 'T4')}
+check('ch6/pool size', len(C6['items']) == 32 and count6 == {'T1': 9, 'T2': 9, 'T3': 7, 'T4': 7})
+check('ch6/tiers', [(t['id'], t['show'], t['pass']) for t in C6['tiers']] == [('T1', 5, 4), ('T2', 5, 4), ('T3', 3, 2), ('T4', 5, 3)])
+others6 = {i['id'] for bank_ in (D, C2, C0, C3, C4, C5) for i in bank_['items']}
+check('ch6/ids unique', len({i['id'] for i in C6['items']}) == 32 == len({i['id'] for i in C6['items']} - others6))
+def first_lead(c, g_, s_):
+    d_ = sp.Integer(0)
+    while s_ * 2**d_ <= c + g_ * d_: d_ += 1
+    return d_
+def vals6(o_): return [sp.Integer(v) for v in o_['answer']['values']]
+x6 = sp.Symbol('x6', real=True); k6 = sp.Symbol('k6', integer=True, positive=True)
+for it in C6['items']:
+    for inst in it['instances']:
+        o, seed = inst['inst'], inst['seed']; s_ = o['spec']; k = s_['kind']; name = 'ch6/%s/s%d' % (it['id'], seed)
+        if o.get('options'):
+            check(name + '/options distinct', len({json.dumps(z['v']) for z in o['options']}) == len(o['options']) == len({z['t'] for z in o['options']}))
+        pick_ = o['options'][o['answer']['choice']]['v'] if o['fmt'] == 'mc' else None
+        def seq_(): return [o['steps'][j] for j in o['answer']['order']]
+        def chain_(n_): return o['answer']['chain'] == ['v%d' % j for j in range(n_)] and len(o['bank']) == n_ + 2
+        if k == 'pucks':
+            # the two k-groups of k+1 pucks overlap in k-1 pucks; find the first k with no overlap
+            bad_ = [m_ for m_ in range(1, s_['n']) if not (set(range(1, m_ + 1)) & set(range(2, m_ + 2)))]
+            check(name, bad_ == [1] and pick_ == bad_[0])
+        elif k == 'nobase':
+            c_ = s_['c']; check(name, sp.simplify((2**k6 + c_) + 2**k6 - (2**(k6 + 1) + c_)) == 0)
+            check(name + '/base', sp.Integer(1) != 2 + c_ and pick_ == 'base' and all(sum(2**j for j in range(n_)) != 2**n_ + c_ for n_ in range(1, 12)))
+        elif k == 'zero': check(name, sp.solve(sp.Eq(sp.Integer(s_['a'])**s_['n'] * x6, sp.Integer(s_['a'])**s_['n']), x6) == [1] and pick_ == 'law')
+        elif k == 'invertible':
+            def inj(v_):
+                if v_[0] == 'sq': f_ = lambda z: z * z + v_[1]
+                elif v_[0] == 'shift': f_ = lambda z: (z - v_[1])**2
+                elif v_[0] == 'flat': f_ = lambda z: v_[1]
+                else: f_ = lambda z: v_[0] * z + v_[1]
+                return len({f_(z) for z in range(-30, 31)}) == 61
+            check(name, [i for i, z in enumerate(o['options']) if inj(z['v'])] == [o['answer']['choice']])
+        elif k == 'swap': check(name, pick_ == [s_['b'], s_['a']])
+        elif k == 'base1': check(name, {1**n_ for n_ in range(-20, 21)} == {1} and s_['y'] != 1 and pick_ == 'ones')
+        elif k == 'logsum':
+            v_ = sp.log(2**s_['k'] + 2**s_['k'], 2); check(name, o['bad'] == 1 and o['answer']['line'] == 1 and sp.simplify(v_ - vals6(o)[0]) == 0 and vals6(o)[0] != 2 * s_['k'])
+        elif k == 'expbug': check(name, o['bad'] == 2 and o['answer']['line'] == 2 and sp.Integer(2)**s_['m'] * 2**s_['n'] == 2**vals6(o)[0])
+        elif k == 'eventual':
+            d_ = 40; other = [s_['c'] + s_['g'] * d_, 10 * s_['g'] * d_, 10 * s_['c']]
+            check(name, pick_ == 'dbl' and 2**d_ > max(other) and sp.limit((s_['c'] + s_['g'] * x6) / 2**x6, x6, sp.oo) == 0)
+        elif k == 'solve': check(name, sp.Integer(s_['c']) * 2**vals6(o)[0] == s_['v'])
+        elif k == 'neg': check(name, sp.Integer(2)**s_['m'] * sp.Rational(1, 2**s_['n']) == vals6(o)[0])
+        elif k == 'square':
+            g_ = 1
+            for _ in range(s_['n'] - 1): g_ *= 2
+            check(name, vals6(o) == [g_])
+        elif k == 'chess': check(name, vals6(o) == [sp.summation(2**k6, (k6, 0, s_['n'] - 1))])
+        elif k == 'odds': check(name, vals6(o) == [sum(range(1, 2 * s_['n'], 2))])
+        elif k == 'geo': check(name, vals6(o) == [sum(s_['r']**j for j in range(s_['n']))])
+        elif k == 'logadd': check(name, sp.Integer(2)**vals6(o)[0] == s_['x'] * s_['y'])
+        elif k == 'undo': check(name, sp.solve(sp.Eq(s_['a'] * x6 - s_['b'], s_['v']), x6) == vals6(o))
+        elif k == 'race':
+            d_ = first_lead(s_['c'], s_['g'], s_['s']); w_ = [d_] if len(vals6(o)) == 1 else [d_, s_['s'] * 2**d_]
+            check(name, vals6(o) == w_ and all(s_['s'] * 2**j <= s_['c'] + s_['g'] * j for j in range(int(d_))) and all(s_['s'] * 2**j > s_['c'] + s_['g'] * j for j in range(int(d_), int(d_) + 20)))
+        elif k == 'hanoi':
+            t_ = 1; seen = [1]
+            for _ in range(2, s_['n'] + 1): t_ = 2 * t_ + 1; seen.append(t_)
+            check(name, vals6(o) == [seen[3], seen[-1]])
+        elif k == 'recur':
+            st_ = o['stages']; got = [st_[j]['options'][o['answer']['picks'][j]] for j in range(2)]
+            check(name, ('%d\\cdot 2^{n-1}' % s_['c']) in got[0] and got[1].startswith('If it holds at k') and sp.rsolve(sp.Function('a')(k6 + 1) - 2 * sp.Function('a')(k6), sp.Function('a')(k6), {sp.Function('a')(1): s_['c']}).subs(k6, 5) == s_['c'] * 16)
+        elif k == 'logeq':
+            sol = [z for z in sp.solve(sp.Eq(s_['m'] * x6**2, 2**s_['rhs']), x6) if z > 0]; check(name, sol == vals6(o))
+        elif k == 'halflife': check(name, vals6(o) == [s_['N'] * sp.Rational(1, 2)**sp.Rational(s_['t'], s_['h']), s_['h'] * sp.log(16, 2)])
+        elif k == 'logundo': check(name, sp.simplify(sp.log(vals6(o)[0] - s_['c'], 2) - s_['k']) == 0)
+        elif k == 'sumproof':
+            q_ = seq_(); check(name, q_[0].startswith('Claim') and q_[1].startswith('Base') and q_[2].startswith('Assume') and q_[4].startswith('By induction') and sum(2**j for j in range(s_['n'])) == 2**s_['n'] - 1)
+        elif k == 'geoproof':
+            r_ = s_['r']; q_ = seq_(); lhs = (r_**k6 - 1) / sp.Integer(r_ - 1) + r_**k6
+            check(name, q_[0].startswith('Base') and q_[4].startswith('This equals') and sp.simplify(lhs - (r_**(k6 + 1) - 1) / sp.Integer(r_ - 1)) == 0)
+        elif k == 'bernoulli':
+            q_ = seq_(); check(name, q_[0].startswith('Base') and q_[2].startswith('Double') and all(2**j >= j + 1 for j in range(1, s_['n'] + 1)))
+        elif k == 'oddproof':
+            q_ = seq_(); check(name, q_[0].startswith('Claim') and q_[4].startswith('By induction') and sp.expand(k6**2 + 2 * k6 + 1 - (k6 + 1)**2) == 0 and sum(range(1, 2 * s_['n'], 2)) == s_['n']**2)
+        elif k == 'tromino':
+            def tile(n_, hole):
+                size = 2**n_; grid = [[0] * size for _ in range(size)]; grid[hole[0]][hole[1]] = -1; num_ = [0]
+                def go(r0, c0, w, hr, hc):
+                    if w == 1: return
+                    h_ = w // 2; num_[0] += 1; t_ = num_[0]; subs = []
+                    for dr, dc in ((0, 0), (0, 1), (1, 0), (1, 1)):
+                        rr, cc = r0 + dr * h_, c0 + dc * h_
+                        if rr <= hr < rr + h_ and cc <= hc < cc + h_: subs.append((rr, cc, hr, hc))
+                        else:
+                            a_, b_ = r0 + h_ - 1 + dr, c0 + h_ - 1 + dc; grid[a_][b_] = t_; subs.append((rr, cc, a_, b_))
+                    for q in subs: go(q[0], q[1], h_, q[2], q[3])
+                go(0, 0, size, *hole)
+                cells = [v for row in grid for v in row]
+                return cells.count(-1) == 1 and cells.count(0) == 0 and all(cells.count(t_) == 3 for t_ in range(1, num_[0] + 1))
+            check(name, chain_(5) and all(tile(n_, (r_, c_)) for n_ in (1, 2, 3) for r_ in range(2**n_) for c_ in range(2**n_)) if seed == 0 else chain_(5))
+        elif k == 'logproof': m_, n_ = sp.symbols('m n', real=True); check(name, chain_(4) and sp.simplify(sp.expand_log(sp.log(sp.Integer(s_['b'])**m_ * sp.Integer(s_['b'])**n_, s_['b']), force=True) - (m_ + n_)) == 0)
+        elif k == 'mirrorproof':
+            a_, b_ = s_['a'], s_['b']; line_ = sp.Line(sp.Point(0, 0), sp.Point(1, 1))
+            check(name, chain_(4) and sp.Point(a_, b_).reflect(line_) == sp.Point(b_, a_))
+        elif k == 'divides':
+            b_, d_ = s_['b'], s_['d']; check(name, chain_(4) and d_ == b_ - 1 and all((b_**j - 1) % d_ == 0 for j in range(1, 20)) and sp.expand(b_ * (b_**k6 - 1) + d_ - (b_**(k6 + 1) - 1)) == 0)
+        else: check(name + '/unknown kind', False)
+
+F6 = C6['forge']
+def forge6(k, want):
+    got = {p['id']: p['answer'] for t in F6['f%d' % k]['tasks'] for p in t['parts']}
+    check('ch6/forge%d/all parts' % k, set(got) == set(want) and sorted(sum(F6['f%d' % k]['stars'], [])) == sorted(want))
+    for pid, v in want.items():
+        if isinstance(v, (list, str)): check('ch6/forge%d/%s' % (k, pid), got.get(pid) == v)
+        else: check('ch6/forge%d/%s' % (k, pid), abs(float(got.get(pid)) - float(v)) <= 0.03 if pid == 'est' else got.get(pid) == int(v))
+forge6(1, {'s33': 2**32, 'first32': sum(2**j for j in range(32)), 'why': ['a', 'b', 'c']})
+forge6(2, {'all64': str(sum(2**j for j in range(64))), 'games': sum(16 >> j for j in range(1, 5)), 'why': 'b'})
+forge6(3, {'exact': 2048 * 4096, 'est': sp.Rational(3217 * 4689, 10**6), 'why': 'b'})
+forge6(4, {'lin': 'b', 'ten6': sp.solve(sp.Eq(2 * x6 + 6, 10), x6)[0], 'sq': 'a', 'ten': 'c', 'why': 'b'})
+v6 = lambda d_: (50000 + 1000 * d_, 100 * 2**d_)
+forge6(5, {'d9s': v6(9)[0], 'd9v': v6(9)[1], 'd10s': v6(10)[0], 'd10v': v6(10)[1], 'day': first_lead(50000, 1000, 100)})
+check('ch6/forge3/logs', abs(math.log10(3217) - 3.5075) < 5e-5 and abs(math.log10(4689) - 3.6711) < 5e-5 and abs(10**7.1786 / 1e7 - 1.509) < 1e-3)
+check('ch6/bench', 2**10 * sp.Rational(1, 8) == 128 and (2**5)**2 == 1024 and sp.log(8, 2) + sp.log(32, 2) == 8 == sp.log(256, 2) and 3 * 5 - 4 == 11 and sp.Rational(11 + 4, 3) == 5 and (100 + 400, 5 * 3**4) == (500, 405) and (100 + 500, 5 * 3**5) == (600, 1215))
+check('ch6/toys', 2**10 == 1024 and 2**10 - 1 == 1023 and min(n_ for n_ in range(1, 65) if 2**(n_ - 1) > 10**6) == 21 and 500 + 100 * 5 - 10 * 2**5 == 680 and first_lead(500, 100, 10) == 7 and first_lead(500, 300, 10) == 9)
+check('ch6/pins', len(C6['pins']) == 6 and sorted(p['n'] for p in C6['pins']) == list(range(40, 46)) and sp.log(16, 2) != sp.log(8, 2) + sp.log(8, 2) and 100 * 2**10 > 60000)
+check('ch6/cards', len({c['id'] for c in C6['cards']}) == len(C6['cards']) == 16 and all(c['shelf'] == '6' and 1 <= c['sub'] <= 5 for c in C6['cards']))
+check('ch6/records', len(C6['records']) == 5 and all(r['shelf'] == '6' and r['lesson'] == r['req']['lesson'] for r in C6['records']))
+check('ch6/bench tex', all(len(v) == 4 for v in C6['benchTex'].values()) and len(C6['benchTex']) == 5)
+check('ch6/party fold', 0.1e-3 * 2**42 > 384400e3)
+print('assay: Shelf VI %d items x %d seeds checked' % (len(C6['items']), D['seeds']))
 print('verify_math: %d passed, %d failed' % (passed, len(failed)))
 seen = set()
 for f in failed:

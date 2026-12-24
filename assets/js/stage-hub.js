@@ -29,7 +29,7 @@
     { id: '5', num: 'Shelf V', title: 'The Spinning Circle', claim: 'Trig is a spinning vector.', codes: 'V',
       lessons: ['Shadows of a Spinning Stick', 'Unrolling the Wave', 'The Bent Pythagoras', 'Triangles That Break 180°', 'BONUS: Numbers That Turn'] },
     { id: '6', num: 'Shelf VI', title: 'The Undo Machine', claim: 'Doubling gets out of hand. Something has to undo it.', codes: 'VI',
-      lessons: ['Doubling Gets Out of Hand', 'Dominoes That Knock Each Other Down', 'Napier’s Machine', 'Mirror Across y = x', 'When Viral Overtakes Steady'] },
+      lessons: ['Doubling Gets Out of Hand', 'Dominoes That Actually Knock Each Other Down', 'Napier’s Machine', 'Mirror Across y = x', 'When Viral Overtakes Steady'] },
     { id: '7', num: 'Shelf VII', title: 'Clock Codes', claim: 'Remainders keep secrets.', codes: 'VII',
       lessons: ['Clock Arithmetic', 'Divisibility Tricks, Proved', 'Fermat’s Repeating Clock', 'A Secret Message for Iris'] },
     { id: '8', num: 'Shelf VIII', title: 'Networks & Chance', claim: 'Intuition is not evidence.', codes: 'VIII',

@@ -1,5 +1,6 @@
 /* The Proof Foundry · Shelf VIII stage data (M13a): Networks & Chance. Script: docs/CHAPTER-PLAN.md, Shelf VIII.
-   {{PLAYER}} is filled in at render time. No painted art yet (M13b): every picture slot is a coded Chalk & Brass plate from stage-ch8-art.js. */
+   {{PLAYER}} is filled in at render time. M13b: painted 960x720 plates for the shelf opening, the closing and each lesson's first story panel (p1, also the Hub thumbnail);
+   every other picture slot stays a coded Chalk & Brass plate from stage-ch8-art.js. */
 (function (g) {
   'use strict';
   function T(t) { return '<span data-tex="' + t.replace(/"/g, '&quot;') + '"></span>'; }
@@ -7,7 +8,7 @@
     V = function (s) { return ['console', '', s]; }, A = function (s) { return ['archie', 'Archie', s]; };
   function panel(k, tag, alt, lines, cup) { return { id: 'ch8/f' + k + '/' + tag, svg: tag === 'h' ? 'h' + k : 'f' + k + tag, alt: alt, cup: !!cup, lines: lines }; }
   var opening = {
-    id: 'ch8/opening', svg: 'open', alt: 'A coded Chalk and Brass plate: the seven bridges as a network beside three brass doors.', cup: false,
+    id: 'ch8/opening', img: 'assets/art/ch8/ch8-opening.jpg', alt: 'The bright Network Hall of the Foundry: a river-city bridge model on the table, brass regular solids on the shelves, three tall brass doors at the back; {{PLAYER}} leans over the bridge model, Kit throws up his arms, Iris stands with folded arms beside the doors.', cup: false,
     kicker: 'Chapter VIII opens', title: 'Networks & Chance', claim: 'Intuition is not evidence.',
     lines: [
       V('SHELF VIII · NETWORKS & CHANCE.'),
@@ -18,7 +19,7 @@
     ]
   };
   var closing = {
-    svg: 'close', alt: 'A coded plate: the five regular solids above the first rows of Pascal’s triangle.',
+    img: 'assets/art/ch8/ch8-closing.jpg', alt: 'A Foundry bench at the close of Shelf VIII: a glowing golden triangular pegboard, polished brass regular solids, and a brass traffic model with gears; {{PLAYER}} stands with folded arms, thoughtful, Kit proudly holds up a brass medal, Iris rests a hand on the pegboard.',
     kicker: 'Chapter VIII closes', title: 'What else is fooling you?',
     lines: [
       V('SHELF VIII · Walks, choices, solids, wagers, doors and a jam.'),
@@ -39,10 +40,10 @@
       plate: { title: 'Handshake Lemma and Euler Walks', stmt: 'The degrees of a network add to twice its edges. A connected network has a walk using every edge exactly once when it has ' + T('0') + ' or ' + T('2') + ' odd places, and only then.',
         proof: 'Each edge has two ends, so it adds 2 to the sum of degrees. Only then: a walk enters and leaves every place it passes through, using edges in pairs, so only its start and finish can be odd. When: with no odd place, walk on unused edges until stuck; you can only be stuck where you began. If edges remain, one touches your loop (the network is connected); walk a second loop from there and splice it in. Repeat. With two odd places, add one imaginary edge between them, take the round trip, then cut it out.' },
       panels: [opening,
-        panel(1, 'p1', 'Seven bridges joining four pieces of land.', [
+        Object.assign(panel(1, 'p1', 'The bright bridge model on a Foundry bench: an old river city of four pieces of land joined by seven arched stone bridges; {{PLAYER}} counts the bridges by pointing, Kit scratches his head, exasperated, Iris watches with folded arms.', [
           K('I have been walking since breakfast. One bridge always sneaks away.'),
           Me('Or you always need one bridge twice.'),
-          I('Unlucky, or impossible? Decide which you can prove.')]),
+          I('Unlucky, or impossible? Decide which you can prove.')]), { img: 'assets/art/ch8/f1-thumb.jpg' }),
         panel(1, 'p2', 'The same network with each land labelled by its number of bridges.', [
           Me('Stop drawing the river. Only who joins whom matters.'),
           I('Then what does a walker need each time he passes through?'),
@@ -76,10 +77,10 @@
       plate: { title: 'Choosing: ' + 'C(n, k)', stmt: T('C(n,k)=\\dfrac{n!}{k!\\,(n-k)!}') + ', ' + T('C(n,k)=C(n,n-k)') + ' and ' + T('C(n,k)=C(n-1,k-1)+C(n-1,k)') + '.',
         proof: 'Multiplication principle: independent choices multiply, so picking k in order gives n(n − 1)…(n − k + 1) = n!/(n − k)! lists. Each group of k appears once for each of its k! orders, so divide. Symmetry: naming who plays also names who sits. Pascal’s rule: fix one skater, the captain; a group either includes the captain (choose k − 1 more from n − 1) or does not (choose k from n − 1).' },
       panels: [
-        panel(2, 'p1', 'Eight skater tokens and an empty line sheet.', [
+        Object.assign(panel(2, 'p1', 'The bright pick board on a Foundry bench: eight small hockey-player tokens in plain coloured jerseys; {{PLAYER}} holds one token over three chosen skaters, Kit leans over a long blank scroll, Iris watches with folded arms.', [
           I('How many different forward lines can a coach send out?'),
           K('1, 2, 3. 1, 2, 4. 1, 2, 5. Ask me on Saturday.'),
-          Me('Do not list them. Count how lists are made.')]),
+          Me('Do not list them. Count how lists are made.')]), { img: 'assets/art/ch8/f2-thumb.jpg' }),
         panel(2, 'p2', 'One line of three skaters written in six different orders.', [
           Me('Pick in order: 6, then 5, then 4.'),
           K('Then Ana, Ben, Cy and Cy, Ben, Ana are two lines?'),
@@ -113,10 +114,10 @@
       plate: { title: 'Euler’s Formula and the Five Solids', stmt: 'A connected drawing with no crossings has ' + T('V-E+F=2') + ' (outside face counted). Hence only five regular solids exist.',
         proof: 'Induction on edges. One point: 1 − 0 + 1 = 2. Add an edge to a new point: V and E both rise by 1. Add an edge between old points: it splits a face, so E and F both rise by 1. Neither changes V − E + F. A convex solid flattens to such a drawing. Now let faces have p sides, q at each corner: pF = 2E = qV. Substituting gives 1/p + 1/q = 1/2 + 1/E, so 1/p + 1/q > 1/2 with p, q ≥ 3: only (3,3), (4,3), (3,4), (5,3), (3,5).' },
       panels: [
-        panel(3, 'p1', 'Five regular solids drawn as brass wireframes, with 4, 6, 8, 12 and 20 faces.', [
+        Object.assign(panel(3, 'p1', 'A brass display shelf of polished regular solids with blank faces; {{PLAYER}} examines a brass solid, Iris gestures toward the shelf, Kit holds up a lopsided lump of brass.', [
           I('Why can nobody forge a fair seven-faced regular die?'),
           K('Because nobody has tried hard enough.'),
-          Me('There are five solids here. Where is the sixth?')]),
+          Me('There are five solids here. Where is the sixth?')]), { img: 'assets/art/ch8/f3-thumb.jpg' }),
         panel(3, 'p2', 'Hexagon panels sharing a seam.', [
           Me('I am stitching a panel ball: 12 pentagons, 20 hexagons.'),
           I('How many seams?'),
@@ -150,10 +151,10 @@
       plate: { title: 'Fair Split', stmt: 'Share the prize in proportion to each side’s chance of winning had play continued, ' + T('assuming') + ' independent games with equal chances.',
         proof: 'If the leader needs a wins and the trailer b, at most n = a + b − 1 more games settle it. Play all n on paper, even the dead ones: 2ⁿ equally likely records. The trailer takes the series in exactly those with at least b trailer wins, so the share is the sum of C(n, j) for j from b to n, over 2ⁿ. Real teams are not coins: the split is only as fair as that assumption.' },
       panels: [
-        panel(4, 'p1', 'A dark scoreboard showing a series stopped at three games to two.', [
+        Object.assign(panel(4, 'p1', 'A brass pegboard on a Foundry bench with glowing branching paths of light and a heap of glowing brass dust at its foot, a hockey stick beside it; {{PLAYER}} watches, chin on hand, Kit holds a small prize chest, Iris watches with folded arms.', [
           V('Best of 7. The ice plant dies at 3–2.'),
           K('Leader takes it all. Or split 3 to 2. Easy.'),
-          I('Paid for games won, or for games still to come?')]),
+          I('Paid for games won, or for games still to come?')]), { img: 'assets/art/ch8/f4-thumb.jpg' }),
         panel(4, 'p2', 'A branching tree of two unplayed games with gold and indigo leaves.', [
           Me('I will draw the games that never happened, on the glass.'),
           I('Even the one nobody would need?'),
@@ -187,10 +188,10 @@
       plate: { title: 'Switch Wins Two Thirds', stmt: 'Given that the host knows, always opens an empty unchosen door and always offers the switch, switching wins with chance ' + T('\\tfrac{2}{3}') + '.',
         proof: 'Your first pick holds the puck in 1 case of 3, and then switching loses. In the other 2 cases the puck is behind one of the two doors you did not pick; the host must open the empty one, so the door left is the winner. Switching wins exactly when the first pick was wrong. With n doors and n − 2 opened, that is (n − 1)/n. Change what the host knows and the answer changes.' },
       panels: [
-        panel(5, 'p1', 'Three brass doors with the first one picked.', [
+        Object.assign(panel(5, 'p1', 'Three tall brass doors in the Foundry wall, the middle one swung open onto an empty alcove; {{PLAYER}} rests a hand on the left door, Kit points at the open middle door, Iris stands with folded arms, one eyebrow raised.', [
           I('Three doors, one gold puck. Pick.'),
           Me('Door 1.'),
-          V('The host knows where the puck is.')]),
+          V('The host knows where the puck is.')]), { img: 'assets/art/ch8/f5-thumb.jpg' }),
         panel(5, 'p2', 'Door three swung open and empty; doors one and two still shut.', [
           V('He opens door 3. Empty. Stay or switch?'),
           Me('Two doors. Feels like a coin.'),
@@ -225,10 +226,10 @@
       plate: { title: 'The Braess Example', stmt: '4,000 drivers, two roads of ' + T('x/100') + ' minutes and two of 45. Without the tunnel each drive takes 65 minutes; add a free tunnel and it takes 80.',
         proof: 'Shut: the two routes are alike, so they balance at 2,000 cars each: 20 + 45 = 65. Open: a jammed road never costs more than 40, which beats 45, so every driver takes road, tunnel, road: 40 + 0 + 40 = 80. Leaving alone would cost 40 + 45 = 85, so nobody moves. That is a Nash equilibrium: each choice is a best reply to the others, yet all would gain if the tunnel closed.' },
       panels: [
-        panel(6, 'p1', 'Two equal routes from home to the rink.', [
+        Object.assign(panel(6, 'p1', 'A brass traffic-planning model between a small town and a model rink, with tiny brass cars on curving roads and turning brass gears; {{PLAYER}} leans over the map, puzzled, Kit spreads his hands, baffled, Iris holds a small brass lever.', [
           V('4,000 cars, two routes to the arena. Each takes 65 minutes.'),
           Me('2,000 each way. Nobody gains by swapping.'),
-          I('Orderly. Suspiciously orderly.')]),
+          I('Orderly. Suspiciously orderly.')]), { img: 'assets/art/ch8/f6-thumb.jpg' }),
         panel(6, 'p2', 'The same map with a free tunnel between the two routes.', [
           K('A free tunnel! Zero minutes! We will arrive yesterday.'),
           I('Predict first, {{PLAYER}}. Faster for everyone?'),
@@ -319,12 +320,12 @@
   ];
 
   var meta = [
-    { k: 1, title: 'Seven Bridges', toy: 'BRIDGE WALKER', job: 'One More Bridge' },
-    { k: 2, title: 'Count Without Counting', toy: 'PICK BOARD', job: 'Roll the Lines' },
-    { k: 3, title: 'Only Five Perfect Dice', toy: 'POLYHEDRON PRESS', job: 'The Stitched Ball' },
-    { k: 4, title: 'The Interrupted Series', toy: 'PASCAL TREE', job: 'Split the Pot' },
-    { k: 5, title: 'The Door That Fooled Erdős', toy: 'DOOR SIM', job: 'The Hundred Doors' },
-    { k: 6, title: 'BONUS: The Road That Slowed Everyone', toy: 'TRAFFIC NETWORK', job: 'Close the Tunnel' }
+    { k: 1, img: 'assets/art/ch8/f1-thumb.jpg', title: 'Seven Bridges', toy: 'BRIDGE WALKER', job: 'One More Bridge' },
+    { k: 2, img: 'assets/art/ch8/f2-thumb.jpg', title: 'Count Without Counting', toy: 'PICK BOARD', job: 'Roll the Lines' },
+    { k: 3, img: 'assets/art/ch8/f3-thumb.jpg', title: 'Only Five Perfect Dice', toy: 'POLYHEDRON PRESS', job: 'The Stitched Ball' },
+    { k: 4, img: 'assets/art/ch8/f4-thumb.jpg', title: 'The Interrupted Series', toy: 'PASCAL TREE', job: 'Split the Pot' },
+    { k: 5, img: 'assets/art/ch8/f5-thumb.jpg', title: 'The Door That Fooled Erdős', toy: 'DOOR SIM', job: 'The Hundred Doors' },
+    { k: 6, img: 'assets/art/ch8/f6-thumb.jpg', title: 'BONUS: The Road That Slowed Everyone', toy: 'TRAFFIC NETWORK', job: 'Close the Tunnel' }
   ];
   g.TPF_STAGE_CH8 = { opening: opening, closing: closing, lessons: lessons, meta: meta, cards: cards, records: records, pins: pins };
 })(window);

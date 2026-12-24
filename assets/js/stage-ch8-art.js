@@ -1,6 +1,6 @@
 /* The Proof Foundry · Shelf VIII coded plates and figures (M13a): Networks & Chance. Exact Chalk & Brass SVG only: no figures of people, no cartoons.
    Every degree, count, share, projection and travel time is computed. TPF_CH8_ART.fig holds the pure builders (shared by plates, toys,
-   pop-ups, Bench Demos and Forge figures). Painted plates arrive in M13b. */
+   pop-ups, Bench Demos and Forge figures). M13b: the shelf opening, the closing and each lesson's p1 (also the Hub thumbnail) are painted 960x720 plates; these coded plates serve every other picture slot. */
 (function (g) {
   'use strict';
   var F = g.TPF_CH3_ART.fig, R = F.R, L = F.L, C = F.C, P = F.P, Tx = F.Tx, svg = F.svg, fx = F.fx;

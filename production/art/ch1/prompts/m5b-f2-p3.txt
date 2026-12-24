@@ -1,0 +1,11 @@
+PANEL: f2-p3
+SLOT: Story scene ch1/f2/p3, assets/art/ch1/f2/p3.jpg — ship 960x720 JPG 4:3
+OUTPUT: assets/art/ch1/f2/p3.jpg
+GENERATE: one image per call, aspect_ratio 4:3, direct size, NO crop, NO sheet
+TYPE: HISTORICAL-ONLY
+REFS:
+production/art/ch1/model-sheets/model-sheet-historical-ch1.jpg
+production/art/swatch/tpf-style-swatch-v2.jpg
+
+PROMPT:
+Single full-frame 4:3 landscape illustration (ONE scene only, not a sheet, no grid, no gutters, no borders, no panel frames), historical-only scene in the ancient Mediterranean, painted in the same bright, clean painted anime / game-cinematic style as the style swatch reference. Faces large and readable; keep the lower third calm and uncluttered. NO modern people, NO teenagers, NO hoodies, NO modern glasses or electronics; only the ancient adult figures from the historical model sheet reference, in ancient robes and tunics, no modern clothing. Scene: Alexandria, about 300 BCE: Euclid, a dignified older bearded scholar in a simple off-white himation, at a sunlit table in a stone colonnade, unrolling a blank scroll beside a blank wax tablet; two adult students in ancient tunics listen. Warm Mediterranean light, the harbour glimpsed beyond the columns. Cast: EUCLID calm and wise; two adult students listening attentively. Figures must match their looks on the historical model sheet. Style: match the reference style swatch's bright, crisp painted anime / game-cinematic look with warm golden Mediterranean light, high-key, crisp and clear, never dark, murky or muddy; every scroll and tablet blank. Teen-appropriate. NO modern people, NO teenagers, NO hoodies, NO modern glasses or electronics. NO text, NO letters, NO words, NO numbers, NO symbols, NO labels, NO logos, NO speech bubbles anywhere in the image.

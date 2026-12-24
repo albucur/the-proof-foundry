@@ -1,0 +1,11 @@
+PANEL: f3-p1
+SLOT: Story scene ch1/f3/p1, assets/art/ch1/f3/p1.jpg — ship 960x720 JPG 4:3
+OUTPUT: assets/art/ch1/f3/p1.jpg
+GENERATE: one image per call, aspect_ratio 4:3, direct size, NO crop, NO sheet
+TYPE: HISTORICAL-ONLY
+REFS:
+production/art/ch1/model-sheets/model-sheet-historical-ch1.jpg
+production/art/swatch/tpf-style-swatch-v2.jpg
+
+PROMPT:
+Single full-frame 4:3 landscape illustration (ONE scene only, not a sheet, no grid, no gutters, no borders, no panel frames), historical-only scene in the ancient Mediterranean, painted in the same bright, clean painted anime / game-cinematic style as the style swatch reference. Faces large and readable; keep the lower third calm and uncluttered. NO modern people, NO teenagers, NO hoodies, NO modern glasses or electronics; only the ancient adult figures from the historical model sheet reference, in ancient robes and tunics, no modern clothing. Scene: Southern Italy, about 500 BCE, at night but softly lit and clear: a gathering of the Pythagorean brotherhood, adult men and women in plain white robes, on a stone terrace with columns. One adult kneels arranging small pebbles in a neat triangular pattern; another plucks a single-string monochord. Starry sky, calm reverent mood, warm lamplight so the scene stays bright and readable. Cast: Pythagorean adults, calm and reverent. Figures must match their looks on the historical model sheet. Style: match the reference style swatch's bright, crisp painted anime / game-cinematic look with warm golden Mediterranean light, high-key, crisp and clear, never dark, murky or muddy; every scroll and tablet blank. Teen-appropriate. NO modern people, NO teenagers, NO hoodies, NO modern glasses or electronics. NO text, NO letters, NO words, NO numbers, NO symbols, NO labels, NO logos, NO speech bubbles anywhere in the image.

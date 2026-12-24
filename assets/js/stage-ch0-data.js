@@ -1,13 +1,14 @@
 /* The Proof Foundry · Shelf 0 stage data (M7a): Bench Check, the optional warm-up. Script: docs/CHAPTER-PLAN.md, Shelf 0,
-   and docs/CHAPTER-0-BENCH-CHECK.md. {{PLAYER}} is filled in at render time. Picture slots are coded plates until M7b. */
+   and docs/CHAPTER-0-BENCH-CHECK.md. {{PLAYER}} is filled in at render time. M7b: painted 960x720 plates for the shelf opening, the closing and each lesson's first story panel (p1, also the Hub thumbnail);
+   every other picture slot stays a coded Chalk & Brass plate from stage-ch0-art.js. */
 (function (g) {
   'use strict';
   function T(t) { return '<span data-tex="' + t.replace(/"/g, '&quot;') + '"></span>'; }
   var I = function (s) { return ['iris', 'Iris', s]; }, K = function (s) { return ['kit', 'Kit', s]; }, Me = function (s) { return ['player', '{{PLAYER}}', s]; }, V = function (s) { return ['console', '', s]; };
   function panel(k, tag, svg, alt, lines) { return { id: 'ch0/f' + k + '/' + tag, svg: svg, alt: alt, lines: lines }; }
-  var opening = { id: 'ch0/opening', svg: 'opening', alt: 'Nine brass gauges laid out on the bench, needles resting at different angles.', kicker: 'Shelf 0 · optional warm-up', title: 'Bench Check', claim: 'Are your instruments true?',
+  var opening = { id: 'ch0/opening', img: 'assets/art/ch0/ch0-opening.jpg', alt: 'The bright calibration bench of the Foundry: Iris checks a brass balance, {{PLAYER}} sights along a brass ruler, Kit holds dividers.', kicker: 'Shelf 0 · optional warm-up', title: 'Bench Check', claim: 'Are your instruments true?',
     lines: [V('SHELF 0 · BENCH CHECK. Optional. Nothing here gates anything.'), I('Not a test. A test can fail you. This only tells you which ruler is bent.'), K('Mine’s bent. I bent it myself. Custom.'), Me('So we find the bent ones before we build on them?'), I('Unless you prefer to find them on the roof.')] };
-  var closing = { svg: 'closing', alt: 'The nine brass gauges, every needle settled and every lamp lit.', kicker: 'Bench Check closes', title: 'Which ruler was bent?',
+  var closing = { img: 'assets/art/ch0/ch0-closing.jpg', alt: 'A warm workbench: Iris, {{PLAYER}} and Kit beside a brass rack of nine blank gauges, neatly racked and ready.', kicker: 'Bench Check closes', title: 'Which ruler was bent?',
     lines: [V('NINE INSTRUMENTS READ.'), I('Which one surprised you?'), Me('The ones I was sure about.'), K('Mine’s still bent.'), I('Good. Now you know which way.'), V('Next: a machine that tells the truth forty times, {{PLAYER}}. Then what?')] };
 
   function lesson(k, o) {
@@ -15,7 +16,7 @@
     return {
       k: k, code: '0.' + k, title: o.title, plate: o.plate,
       panels: (k === 1 ? [opening] : []).concat([
-        panel(k, 'p1', n + 'p1', 'A brass gauge above the check: ' + o.title + '.', o.hook),
+        Object.assign(panel(k, 'p1', n + 'p1', P1ALT[k], o.hook), { img: P1IMG[k] }),
         panel(k, 'p2', n + 'p2', o.picture, o.story),
         panel(k, 'h', 'h' + k, 'A history plate: ' + o.title + '.', o.history)
       ]),
@@ -27,6 +28,20 @@
   function tiles(id, label, bank, answer) { return { id: id, type: 'tiles', label: label, bank: bank, answer: answer }; }
   function forge(title, brief, hint, stars, tasks) { return { title: title, brief: brief, hint: hint, stars: stars, tasks: tasks.map(function (t) { return { q: t[0], parts: t[1] }; }) }; }
 
+  /* M7b: alt text for each lesson's painted first-story plate (p1) */
+  var P1ALT = {
+    1: 'Two small brass tabletop machines side by side; Kit holds a ball between them, {{PLAYER}} crouches at the chutes, Iris watches.',
+    2: '{{PLAYER}} at the drum kit beside a brass clockwork drum machine; Iris watches the loop wheels, Kit sorts brass discs on a tray.',
+    3: '{{PLAYER}} turns a large brass dial beside a staircase of blocks that doubles at every step; Kit amazed, Iris watching.',
+    4: 'A brass balance beam and a long brass rod on the bench; {{PLAYER}} slides a test token, Iris watches the beam, Kit holds a weight.',
+    5: 'A brass-grid board with a slope triangle and brass straightedges; {{PLAYER}} sights along a brass level, Iris and Kit beside him.',
+    6: 'A small clay puck beside a much larger one, a brass cube and a block of small brass cubes; {{PLAYER}} with a brush, Kit holding clay, Iris watching.',
+    7: 'A card triangle with its three corners torn off and laid along a brass ruler; {{PLAYER}} arranges them, Iris watching, Kit sheepish.',
+    8: 'A rectangular card template with a corner notch and brass edging around its outline; {{PLAYER}} traces it, Iris watching, Kit holds the cut piece.',
+    9: 'Kit tips two dice over a square grid tray beside a brass seesaw; {{PLAYER}} counts the compartments, Iris watching.'
+  };
+  var P1IMG = { 1: 'assets/art/ch0/f1-thumb.jpg', 2: 'assets/art/ch0/f2-thumb.jpg', 3: 'assets/art/ch0/f3-thumb.jpg', 4: 'assets/art/ch0/f4-thumb.jpg', 5: 'assets/art/ch0/f5-thumb.jpg',
+    6: 'assets/art/ch0/f6-thumb.jpg', 7: 'assets/art/ch0/f7-thumb.jpg', 8: 'assets/art/ch0/f8-thumb.jpg', 9: 'assets/art/ch0/f9-thumb.jpg' };
   var lessons = {
     1: lesson(1, {
       title: 'Sign Gauge', picture: 'Parabolas above and below the axis: (−x) squared and minus x squared.',
@@ -196,6 +211,6 @@
 
   var NAMES = ['Sign Gauge', 'Prime Sieve', 'Power Dial', 'Balance Beam', 'Slope Level', 'Scale Press', 'Angle Square', 'Cutting Template', 'Odds Meter'];
   var TOYNAMES = ['TWO MACHINES', 'BEAT SIEVE', 'DOUBLING DIAL', 'MIRROR BEAM', 'SLOPE TRIANGLE', 'SCALE PRESS', 'TORN CORNERS', 'NOTCH PUSHER', 'ODDS GRID & SEESAW'];
-  var meta = NAMES.map(function (t, i) { return { k: i + 1, title: t, toy: TOYNAMES[i], job: lessons[i + 1].forge.title }; });
+  var meta = NAMES.map(function (t, i) { return { k: i + 1, title: t, img: P1IMG[i + 1], toy: TOYNAMES[i], job: lessons[i + 1].forge.title }; });
   g.TPF_STAGE_CH0 = { opening: opening, closing: closing, lessons: lessons, meta: meta, cards: cards, records: records, pins: pins };
 })(window);

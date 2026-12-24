@@ -102,8 +102,13 @@ def run(br, base, w, h, shots):
     ok(L + ': fresh hub keeps NEXT on Shelf I', pg.locator('.chip-next').count() == 1 and pg.locator('[data-act="shelf-1"] .chip-next').count() == 1 and pg.get_attribute('.vplate', 'data-shelf') == '1')
     ok(L + ': optional badge on the Shelf 0 tile', 'OPTIONAL WARM-UP' in pg.inner_text('[data-act="shelf-0"]'))
     act(pg, 'shelf-0')
-    ok(L + ': Shelf 0 open, never locked', pg.locator('.vlessons button').count() == 9 and pg.locator('.vlock').count() == 0 and pg.locator('.vhero.coded svg').count() == 1 and pg.locator('[data-act="open-shelf"]').is_enabled())
-    ok(L + ': 0 of 9, no painted pictures yet', '0 of 9' in pg.inner_text('.vplate') and pg.locator('.vplate img').count() == 0)
+    ok(L + ': Shelf 0 open, never locked', pg.locator('.vlessons button').count() == 9 and pg.locator('.vlock').count() == 0 and pg.locator('img.vhero').count() == 1 and pg.locator('[data-act="open-shelf"]').is_enabled())
+    ok(L + ': 0 of 9 to start', '0 of 9' in pg.inner_text('.vplate'))
+    # M7b: painted opening hero + nine painted 4:3 lesson thumbnails, loaded whole and uncropped
+    ok(L + ': Shelf 0 hub shows the painted opening plate and 9 painted thumbnails', pg.get_attribute('img.vhero', 'src').endswith('assets/art/ch0/ch0-opening.jpg')
+       and pg.evaluate("[...document.querySelectorAll('.vlessons img')].map(i => i.getAttribute('src'))") == ['assets/art/ch0/f%d-thumb.jpg' % j for j in range(1, 10)]
+       and pg.locator('.vlessons svg').count() == 0 and pg.locator('.vhero.coded').count() == 0
+       and pg.evaluate("[...document.querySelectorAll('#stage img.vhero,#stage .vlessons img')].every(i => i.complete && i.naturalWidth === 960 && i.naturalHeight === 720 && Math.abs((i.clientWidth - parseFloat(getComputedStyle(i).paddingLeft) * 2) / (i.clientHeight - parseFloat(getComputedStyle(i).paddingTop) * 2) - 4 / 3) < 0.02)"))
     subs = pg.locator('.drawer .d-sub').all_inner_texts()
     ok(L + ': drawers follow Shelf 0', subs[:5] == ['18 cards', '9 pins', 'None yet', '9 benches', '32 items ready'], subs)
     check(pg, L + ' hub fresh'); shot('1-hub')
@@ -121,7 +126,15 @@ def run(br, base, w, h, shots):
         if k == 1: act(pg, 'sec-story'); ok(L + ': shelf opening first', m3.kind(pg) == 'opening')
         seen = 0
         while m3.kind(pg) in ('opening', 'story'):
-            seen += 1; check(pg, L + ' 0.%d plate %d' % (k, seen)); act(pg, 'beat-next')
+            seen += 1; check(pg, L + ' 0.%d plate %d' % (k, seen))
+            painted = 'ch0-opening.jpg' if (k == 1 and seen == 1) else 'f%d-thumb.jpg' % k if seen == (2 if k == 1 else 1) else None
+            if painted:  # M7b: shelf opening and each lesson's first story panel are painted 960x720 plates
+                ok(L + ' 0.%d plate %d is the painted plate %s' % (k, seen, painted), pg.locator('.lview img.lart').count() == 1 and pg.locator('.lplate').count() == 0
+                   and pg.evaluate("document.querySelector('.lview img.lart').getAttribute('src')") == 'assets/art/ch0/' + painted
+                   and pg.evaluate("(() => { const i = document.querySelector('.lview img.lart'); return i.complete && i.naturalWidth === 960 && i.naturalHeight === 720; })()"))
+            else:
+                ok(L + ' 0.%d plate %d is a coded SVG, no raster' % (k, seen), pg.locator('.lplate svg').count() == 1 and pg.locator('.lview img').count() == 0)
+            act(pg, 'beat-next')
         ok(L + ' 0.%d: story beats then toy' % k, seen == (4 if k == 1 else 3) and m3.kind(pg) == 'toy')
         ok(L + ' 0.%d: player name defaults to Avi' % k, pg.evaluate("document.getElementById('stage').innerHTML.indexOf('{{PLAYER}}') < 0"))
         check(pg, L + ' 0.%d toy open' % k)
@@ -141,6 +154,7 @@ def run(br, base, w, h, shots):
         forge(pg, k, L)
         if k == 9:
             act(pg, 'beat-next'); ok(L + ': shelf closing', m3.kind(pg) == 'closing' and '9 of 9' in pg.inner_text('.lsn')); check(pg, L + ' closing')
+            ok(L + ': shelf closing shows the painted closing plate', pg.evaluate("(() => { const i = document.querySelector('.lview img.lart'); return !!i && i.getAttribute('src') === 'assets/art/ch0/ch0-closing.jpg' && i.complete && i.naturalWidth === 960 && i.naturalHeight === 720; })()") and pg.locator('.lplate').count() == 0)
 
     # ---- persisted, vault drawers ----
     pg.reload(); pg.wait_for_selector('.lsn'); pg.evaluate("TPFStage.go('#/home')"); pg.wait_for_selector('.vhub')

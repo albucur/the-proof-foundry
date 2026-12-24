@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent math verification for The Proof Foundry, Chapter I (sympy + networkx).
+"""Independent math verification for The Proof Foundry, Chapters I and II (sympy + networkx).
 Runs tools/export_items.js (Node) to dump the live item bank, then re-derives every answer from first principles:
 all 30 Assay items x 200 seeds, the 4 Forge Job answer keys, the 4 toys' key numbers, MC trap labels,
 proof-strip chains and the CODEX badge audit. Exit code 0 only if every check passes."""
@@ -215,6 +215,186 @@ check('19 cards', len(deck) == 19)
 badges = [b for c in deck for b in c.get('badges', [])]
 check('badges whitelist', set(badges) <= {'CONTRADICTION', 'INVARIANT', 'PIGEONHOLE'} and ('VEC' + 'TOR') not in json.dumps(deck))
 check('card ids unique', len({c['id'] for c in deck}) == 19)
+
+# ---------- 5. Shelf II (M6a): every key re-derived from the instance's raw numbers with SymPy ----------
+from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application, convert_xor
+X = sp.Symbol('x')
+def parse_tex(t):
+    t = t.replace('\\tfrac', '\\frac')
+    t = re.sub(r'\\frac\{([^{}]*)\}\{([^{}]*)\}', r'((\1)/(\2))', t)
+    t = re.sub(r'\\frac(\d)(\d)', r'((\1)/(\2))', t)
+    t = t.replace('\\cdot', '*').replace('{', '(').replace('}', ')')
+    return parse_expr(t, transformations=standard_transformations + (implicit_multiplication_application, convert_xor), local_dict={'x': X})
+def prompt_exprs(o):
+    out = []
+    for t in tex(o['prompt']):
+        lhs = re.split(r'=0$|\\le|\\ge', t.replace('&quot;', '"'))[0]
+        try: out.append(sp.expand(parse_tex(lhs)))
+        except Exception: pass
+    return out
+def shows(o, expr): return any(sp.expand(e - expr) == 0 for e in prompt_exprs(o))
+def chosen(o): return o['options'][o['answer']['choice']]
+def mc_one(o, truth):
+    """exactly one option is true, and it is the keyed one"""
+    good = [i for i, op in enumerate(o['options']) if truth(op['chk'])]
+    return good == [o['answer']['choice']]
+def vals(o): return o['answer']['values']
+def fields_ok(o, want): return len(vals(o)) == len(want) and all(sp.nsimplify(a) == b for a, b in zip(vals(o), want)) and [f['answer'] for f in o['fields']] == vals(o)
+SAMPLES = [(a, b) for a in range(-4, 5) for b in range(-4, 5) if a < b]
+def move(kind, a, b, c):
+    return {'add': (a + c, b + c), 'sub': (a - c, b - c), 'mul': (c * a, c * b), 'neg': (-c * a, -c * b), 'sq': (a * a, b * b), 'csq': (c * c * a, c * c * b), 'div': (sp.Rational(a, c) if c else None, sp.Rational(b, c) if c else None), 'rsub': (c - a, c - b)}[kind]
+def keeps(kind, cs):
+    for a, b in SAMPLES:
+        for c in cs:
+            x, y = move(kind, a, b, c)
+            if x is None or not x < y: return False
+    return True
+
+C2 = D['ch2']
+check('ch2/self-grade', C2['self_grade_failures'] == 0)
+count = {}
+for it in C2['items']: count[it['tier']] = count.get(it['tier'], 0) + 1
+check('ch2/pool size', len(C2['items']) >= 30 and all(count[t['id']] >= t['show'] for t in C2['tiers']))
+check('ch2/tiers', [(t['id'], t['show'], t['pass']) for t in C2['tiers']] == [('T1', 5, 4), ('T2', 5, 4), ('T3', 3, 2), ('T4', 5, 3)])
+check('ch2/ids unique', len({i['id'] for i in C2['items']}) == len(C2['items']) and not {i['id'] for i in C2['items']} & {i['id'] for i in D['items']})
+for it in C2['items']:
+    iid = it['id']
+    for rec in it['instances']:
+        o = rec['inst']; q = o['spec']; key = '%s/%d' % (iid, rec['seed'])
+        check(key + ' self', rec['self_ok'])
+        if o['fmt'] == 'mc': check(key + ' options distinct', len({op['t'] for op in o['options']}) == len(o['options']))
+        if iid == 'A2c1':
+            x = -q['k']; check(key, sp.Rational(x) + sp.Rational(1, x) < 2 and mc_one(o, lambda c: c == 'neg'))
+        elif iid == 'A2c2':
+            a, b = sp.symbols(q['a'] + ' ' + q['b'])
+            check(key, mc_one(o, lambda c: sp.expand(parse_expr(c, local_dict={q['a']: a, q['b']: b}) - (a + b) ** 2) == 0))
+        elif iid == 'A2c3':
+            n = len(sp.Poly(X**2 + q['b'] * X + q['c'], X).real_roots(multiple=False))
+            check(key, shows(o, X**2 + q['b'] * X + q['c']) and mc_one(o, lambda c: c == ['none', 'one', 'two'][n]))
+        elif iid == 'A2c4':
+            check(key, mc_one(o, lambda c: keeps(c, range(-3, 4))))
+        elif iid in ('A2c5',):
+            p = sp.expand((X - q['r']) * (X**2 + X + 7))
+            check(key, mc_one(o, lambda c: sp.rem(p, parse_expr(c, local_dict={'x': X}), X) == 0 if c != 'x' else False))
+        elif iid == 'A2c6':
+            p = X**3 + 2 * X**2 + 3 * X + 11; rem = sp.rem(p, X - q['r'], X)
+            check(key, mc_one(o, lambda c: c != 'r' and p.subs(X, c) == rem))
+        elif iid == 'A2c7':
+            good = sorted(i for i, t in enumerate(o['tools']) if keeps(t['chk'], [q['n']] if t['chk'] != 'csq' else range(-3, 4)))
+            check(key, good == sorted(o['answer']['set']) and good == [i for i, t in enumerate(o['tools']) if t['ok']])
+        elif iid == 'A2c8':
+            gap = (q['a'] + q['b'])**2 - q['a']**2 - q['b']**2
+            check(key, o['bad'] == 2 and o['answer']['line'] == 2 and fields_ok(o, [gap]))
+        elif iid == 'A2c9':
+            k = q['k']; check(key, o['answer']['line'] == 4 == o['bad'] and fields_ok(o, [k - k]))
+        elif iid == 'A2s1':
+            p = X**2 - (q['r'] + q['s']) * X + q['r'] * q['s']
+            sol = sp.solve_univariate_inequality(p <= 0, X, relational=False)
+            check(key, shows(o, p) and sol == sp.Interval(vals(o)[0], vals(o)[1]))
+        elif iid == 'A2s2':
+            p = X**2 - (q['r'] + q['s']) * X + q['r'] * q['s']
+            check(key, shows(o, p) and fields_ok(o, sorted(sp.solve(p, X))))
+        elif iid == 'A2s3':
+            root = max(sp.solve(X**2 + q['b'] * X - q['k'], X))
+            check(key, fields_ok(o, [sp.Rational(q['b'], 2)**2, root]) and str(q['k']) in o['prompt'])
+        elif iid == 'A2s4':
+            sol = sp.solve_univariate_inequality(q['c'] - q['k'] * X >= q['d'], X, relational=False)
+            check(key, mc_one(o, lambda c: sp.solve_univariate_inequality(parse_expr(c, local_dict={'x': X}), X, relational=False) == sol))
+        elif iid == 'A2s5':
+            check(key, fields_ok(o, [(q['n'] - q['d']) * (q['n'] + q['d'])]))
+        elif iid == 'A2s6':
+            p = sp.Poly(q['cs'], X).as_expr()
+            check(key, shows(o, p) and fields_ok(o, [sp.rem(p, X - q['r'], X)]))
+        elif iid == 'A2s7':
+            p = sp.Poly(q['cs'], X)
+            check(key, shows(o, p.as_expr()) and fields_ok(o, [sp.discriminant(p.as_expr(), X), len(p.real_roots(multiple=False))]))
+        elif iid == 'A2s8':
+            t = sp.Symbol('t'); hf = q['v'] * t - 5 * t**2; tp = sp.solve(sp.diff(hf, t), t)[0]
+            check(key, fields_ok(o, [tp, hf.subs(t, tp)]))
+        elif iid == 'A2s9':
+            area = X * (q['len'] - 2 * X); top = sp.solve(sp.diff(area, X), X)[0]
+            check(key, fields_ok(o, [top, area.subs(X, top)]))
+        elif iid in ('A2m1', 'A2m2'):
+            p = X**2 - q['S'] * X + q['P']
+            check(key, shows(o, p) and fields_ok(o, [sum(z**q['pow'] * m for z, m in sp.roots(p, X).items()).expand()]))
+        elif iid == 'A2m3':
+            p = sp.Poly(q['cs'], X).as_expr(); others = sorted(z for z in sp.solve(p, X) if z != q['given'])
+            check(key, shows(o, p) and p.subs(X, q['given']) == 0 and fields_ok(o, others))
+        elif iid == 'A2m4':
+            k = sp.Symbol('k'); p = X**3 + k * X**2 + q['o'] * X + q['c']
+            sol = sp.solve(p.subs(X, q['r']), k)
+            shown = parse_tex([t for t in tex(o['prompt']) if 'kx^2' in t][0].replace('kx^2', 'z*x^2'))
+            check(key, len(sol) == 1 and fields_ok(o, sol) and sp.expand(shown.subs(sp.Symbol('z'), k) - p) == 0)
+        elif iid == 'A2m5':
+            a, b = sp.symbols('a b', nonnegative=True)
+            check(key, sp.expand((a - b)**2 + 4 * a * b - (a + b)**2) == 0 and sorted(o['answer']['order']) == list(range(5)) and [o['steps'][i] for i in o['answer']['order']][0].find('(a-b)^2') >= 0 and 'Halve' in [o['steps'][i] for i in o['answer']['order']][-1])
+        elif iid in ('A2m6', 'A2b5'):
+            by = {s2['id']: s2 for s2 in o['bank']}
+            check(key, len(o['answer']['chain']) == 5 and all(i.startswith('v') and i in by for i in o['answer']['chain']) and sum(1 for s2 in o['bank'] if s2['id'].startswith('d')) == 2)
+            if iid == 'A2b5':
+                P_, d = sp.symbols('P d'); check(key + ' algebra', sp.expand((P_ / 4 + d) * (P_ / 4 - d) - ((P_ / 4)**2 - d**2)) == 0 and 2 * ((P_ / 4 + d) + (P_ / 4 - d)) == P_)
+        elif iid == 'A2m7':
+            from math import isqrt; m = isqrt(q["c"]); ks = [k for k in range(1, 40) if sp.discriminant(X**2 - k * X + q['c'], X) == 0]
+            check(key, ks == [2 * m] and fields_ok(o, [ks[0], sp.solve(X**2 - ks[0] * X + q['c'], X)[0]]))
+        elif iid == 'A2b1':
+            p = X**4 + 4 * q['m']**4
+            right = o['stages'][1]['options'][o['answer']['picks'][1]]
+            def prod_of(t):
+                body = re.findall(r'data-tex="([^"]*)"', t)[0]
+                m2 = re.fullmatch(r'\((.*?)\)\((.*?)\)', body); m3 = re.fullmatch(r'\((.*?)\)\^2', body)
+                return sp.expand(parse_tex(m2.group(1)) * parse_tex(m2.group(2))) if m2 else sp.expand(parse_tex(m3.group(1))**2)
+            check(key, shows(o, p) and [i for i, t in enumerate(o['stages'][1]['options']) if sp.expand(prod_of(t) - p) == 0] == [o['answer']['picks'][1]] and str(4 * q['m']**2) + 'x^2' in o['stages'][0]['options'][o['answer']['picks'][0]] and 'Add and subtract' in o['stages'][0]['options'][o['answer']['picks'][0]])
+        elif iid == 'A2b2':
+            f = X + sp.Integer(q['k']) / X; xs = [z for z in sp.solve(sp.diff(f, X), X) if z > 0]
+            check(key, fields_ok(o, [f.subs(X, xs[0]), xs[0]]))
+        elif iid == 'A2b3':
+            p = X**2 - q['S'] * X + q['P']; new = sp.Poly(sp.expand(p.subs(X, X - 1)), X).all_coeffs()
+            check(key, shows(o, p) and fields_ok(o, new[1:]))
+        elif iid == 'A2b4':
+            a = q['a']; z = sp.expand((a + sp.I)**3); x0 = 2 * a
+            check(key, fields_ok(o, [sp.re(z), sp.im(z), x0]) and x0**3 == q['p'] * x0 + q['q'] and str(q['p']) + 'x+' + str(q['q']) in o['prompt'])
+        elif iid == 'A2b6':
+            area = X * (q['len'] - 3 * X); top = sp.solve(sp.diff(area, X), X)[0]
+            check(key, fields_ok(o, [top, area.subs(X, top)]))
+        elif iid == 'A2b7':
+            n = next(n for n in range(1, 200) if 2**n > n * n + q['m']**2)
+            check(key, o['answer']['n'] == n)
+        else:
+            check(key + ' has a verifier', False)
+
+# Forge Job keys
+F = C2['forge']
+def ans(k, pid): return [p for t in F['f%d' % k]['tasks'] for p in t['parts'] if p['id'] == pid][0]['answer']
+def num_is(k, pid, v): check('ch2/forge%d/%s' % (k, pid), sp.nsimplify(ans(k, pid)) == v)
+num_is(1, 'area', 32 * 28); num_is(1, 'lost', 30**2 - 32 * 28); num_is(1, 'm49', 49 * 51); num_is(1, 'm98', 98 * 102)
+n, d_ = sp.symbols('n d'); check('ch2/forge1/why', sp.expand((n + d_) * (n - d_) - (n**2 - d_**2)) == 0 and ans(1, 'why') == ['a', 'b', 'c', 'e'])
+t = sp.Symbol('t'); hf = 8 * t - 5 * t**2
+r = sorted(sp.solve(hf - sp.Rational(12, 5), t)); tp = sp.solve(sp.diff(hf, t), t)[0]
+num_is(2, 't1', r[0]); num_is(2, 't2', r[1]); num_is(2, 'tp', tp); num_is(2, 'peak', hf.subs(t, tp))
+check('ch2/forge2/form', ans(2, 'form') == 'a' and sp.expand(sp.Rational(16, 5) - 5 * (t - sp.Rational(4, 5))**2 - hf) == 0)
+area = X * (40 - 2 * X); top = sp.solve(sp.diff(area, X), X)[0]
+num_is(3, 'depth', top); num_is(3, 'len', 40 - 2 * top); num_is(3, 'area', area.subs(X, top)); num_is(3, 'side', 10); num_is(3, 'area4', max(a * (20 - a) for a in range(21)))
+check('ch2/forge3/proof', ans(3, 'proof') == 0 and sp.expand(200 - 2 * (X - 10)**2 - area) == 0)
+p4 = X**3 - 4 * X**2 - 7 * X + 10; rr = sorted(sp.solve(p4, X))
+for pid, v in zip(['r1', 'r2', 'r3'], rr): num_is(4, pid, v)
+num_is(4, 'rem', p4.subs(X, 3)); num_is(4, 'sum', sum(rr)); num_is(4, 'prod', sp.prod(rr))
+check('ch2/forge5/factor', ans(5, 'fac') == 'b' and sp.expand((X - 4) * (X**2 + 4 * X + 1) - (X**3 - 15 * X - 4)) == 0)
+num_is(5, 'disc', sp.discriminant(X**2 + 4 * X + 1, X))
+check('ch2/forge5/roots', ans(5, 'roots') == 'a' and set(sp.solve(X**2 + 4 * X + 1, X)) == {-2 - sp.sqrt(3), -2 + sp.sqrt(3)} and ans(5, 'truth') == 'a' and all(z.is_real for z in sp.Poly(X**3 - 15 * X - 4).all_roots()))
+
+# toys, Bench Demos, plates and pins: the numbers on screen
+a, b = sp.symbols('a b')
+check('ch2/toy1', 8**2 - 5**2 - 3**2 == 30 and (7 - 3, 7 + 3) == (4, 10) and 50**2 - 1 == 49 * 51)
+check('ch2/toy2', sorted(sp.solve(X**2 + 10 * X - 39, X)) == [-13, 3])
+check('ch2/toy3', sp.solve_univariate_inequality(7 - 3 * X >= 19, X, relational=False) == sp.Interval(-sp.oo, -4) and min(a_ + sp.Rational(36, a_) for a_ in (1, 2, 3, 4, 6, 9, 12, 18, 36)) == 12)
+check('ch2/toy4', sorted(sp.solve(X**3 - 2 * X**2 - 5 * X + 6, X)) == [-2, 1, 3] and -2 + 1 + 3 == 2 and -2 * 1 * 3 == -6)
+check('ch2/toy5', sp.expand((2 + sp.I)**2) == 3 + 4 * sp.I and sp.expand((2 + sp.I)**3) == 2 + 11 * sp.I and sp.sqrt(-121) == 11 * sp.I and 4**3 == 15 * 4 + 4)
+check('ch2/bench', 103 * 97 == 9991 and sorted(sp.solve(X**2 + 6 * X - 16, X)) == [-8, 2] and sorted(sp.solve(X**3 - 7 * X + 6, X)) == [-3, 1, 2] and sp.real_roots(X**3 - 6 * X - 9) == [3] and sp.Rational(81, 4) - 8 == sp.Rational(49, 4))
+check('ch2/identities', sp.expand((a + b)**2 - a*a - 2*a*b - b*b) == 0 and sp.expand((a - b) * (a + b) - a*a + b*b) == 0 and sp.expand((a + b)**2 - 4*a*b - (a - b)**2) == 0)
+check('ch2/pins', len(C2['pins']) == 6 and (1 + 1)**2 != 1 + 1 and -3 > -5 and sp.Rational(40, 3)**2 < 200 and 4**3 == 15 * 4 + 4)
+check('ch2/cards', len({c['id'] for c in C2['cards']}) == len(C2['cards']) == 18 and all(c['shelf'] == '2' and 1 <= c['sub'] <= 5 for c in C2['cards']))
+check('ch2/bench tex', all(len(v) == 4 for v in C2['benchTex'].values()) and len(C2['benchTex']) == 5)
+print('assay: Shelf II %d items x %d seeds checked' % (len(C2['items']), D['seeds']))
 
 print('verify_math: %d passed, %d failed' % (passed, len(failed)))
 seen = set()

@@ -20,21 +20,33 @@
   /* Merge keeps the best of both saves (never loses progress). */
   function merge(a, b) {
     a = TPF.normSave(a); b = TPF.normSave(b); var o = TPF.normSave(JSON.parse(JSON.stringify(a)));
-    ['f1', 'f2', 'f3', 'f4'].forEach(function (f) {
-      var A = a.ch1[f], B = b.ch1[f], O = o.ch1[f];
-      O.story = Math.max(A.story || 0, B.story || 0); O.field = Math.max(A.field || 0, B.field || 0);
-      var ids = {}; Object.keys(A.toy).concat(Object.keys(B.toy)).forEach(function (k) { ids[k] = 1; });
-      Object.keys(ids).forEach(function (id) {
-        var x = A.toy[id] || {}, y = B.toy[id] || {}, z = {};
-        z.done = !!(x.done || y.done); z.stars = Math.max(x.stars || 0, y.stars || 0);
-        var mv = [x.moves, y.moves].filter(function (v) { return v != null; }); if (mv.length) z.moves = Math.min.apply(null, mv);
-        O.toy[id] = z;
+    function lessons(A0, B0, O0) {
+      var fs = {}; Object.keys(A0).concat(Object.keys(B0)).forEach(function (k) { if (/^f[0-9]+$/.test(k)) fs[k] = 1; });
+      Object.keys(fs).forEach(function (f) {
+        var A = A0[f] || { toy: {} }, B = B0[f] || { toy: {} }, O = O0[f] = O0[f] || { toy: {} };
+        O.story = Math.max(A.story || 0, B.story || 0); O.field = Math.max(A.field || 0, B.field || 0);
+        var ids = {}; Object.keys(A.toy || {}).concat(Object.keys(B.toy || {})).forEach(function (k) { ids[k] = 1; });
+        Object.keys(ids).forEach(function (id) {
+          var x = (A.toy || {})[id] || {}, y = (B.toy || {})[id] || {}, z = {};
+          z.done = !!(x.done || y.done); z.stars = Math.max(x.stars || 0, y.stars || 0);
+          var mv = [x.moves, y.moves].filter(function (v) { return v != null; }); if (mv.length) z.moves = Math.min.apply(null, mv);
+          O.toy[id] = z;
+        });
       });
-    });
-    var rk = {}; Object.keys(a.ride).concat(Object.keys(b.ride)).forEach(function (k) { rk[k] = 1; });
-    Object.keys(rk).forEach(function (t) {
-      var x = a.ride[t] || {}, y = b.ride[t] || {};
-      o.ride[t] = { passed: !!(x.passed || y.passed), perfect: !!(x.perfect || y.perfect), best: Math.max(x.best || 0, y.best || 0), runs: Math.max(x.runs || 0, y.runs || 0), at: Math.max(x.at || 0, y.at || 0) };
+    }
+    function rides(A0, B0, O0) {
+      var rk = {}; Object.keys(A0).concat(Object.keys(B0)).forEach(function (k) { rk[k] = 1; });
+      Object.keys(rk).forEach(function (t) {
+        var x = A0[t] || {}, y = B0[t] || {};
+        O0[t] = { passed: !!(x.passed || y.passed), perfect: !!(x.perfect || y.perfect), best: Math.max(x.best || 0, y.best || 0), runs: Math.max(x.runs || 0, y.runs || 0), at: Math.max(x.at || 0, y.at || 0) };
+      });
+    }
+    lessons(a.ch1, b.ch1, o.ch1);
+    rides(a.ride, b.ride, o.ride);
+    var shelves = {}; Object.keys(a).concat(Object.keys(b)).forEach(function (k) { if (/^ch[0-9]+$/.test(k) && k !== 'ch1') shelves[k] = 1; });
+    Object.keys(shelves).forEach(function (k) {
+      var A = a[k] || { ride: {} }, B = b[k] || { ride: {} }, O = o[k] = o[k] || { ride: {} };
+      lessons(A, B, O); O.ride = O.ride || {}; rides(A.ride || {}, B.ride || {}, O.ride);
     });
     o.cups = Array.from(new Set(a.cups.concat(b.cups)));
     o.book = !!(a.book || b.book);

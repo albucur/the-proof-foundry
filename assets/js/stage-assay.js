@@ -1,10 +1,18 @@
-/* The Proof Foundry · The Assay (M4): the 4-tier assessment on the stage, route #/assay/1.
-   Reads chapters/ch1/ride-data.js (item bank, tier table, deterministic grading) and saves through TPF.store.
-   Load after stage-shell.js and before stage-hub.js (the hub starts the stage). */
+/* The Proof Foundry · The Assay (M4, shelf-registry driven since M6a): the 4-tier assessment, route #/assay/<shelf>.
+   Reads TPF_ASSAYS[shelf] (item bank, tier table, deterministic grading) and saves through TPF.store.
+   Load after every shelf's files and before stage-hub.js (the hub starts the stage). */
 (function (S, g) {
   'use strict';
-  var h = S.h, TPF = g.TPF, store = TPF.store, D = g.TPF_RIDE_DATA, P = S.formatPlayerText;
-  var TIERS = D.TIERS, FUEL = 100, HINT_COST = 25, HINT_CAP = 0.5, STAMP = 'UNBREAKABLE ✓ (VAULT CERTIFIED)';
+  var h = S.h, TPF = g.TPF, store = TPF.store, P = S.formatPlayerText, SHELVES = g.TPF_SHELVES;
+  /* the shelf being sat; one paused sitting is kept per shelf */
+  var sid = '1', D = g.TPF_ASSAYS['1'], TIERS = D.TIERS, sittings = {};
+  function use(id) {
+    id = g.TPF_ASSAYS[id] ? id : '1'; if (id === sid) return;
+    sittings[sid] = run; sid = id; D = g.TPF_ASSAYS[id]; TIERS = D.TIERS; run = sittings[id] || null;
+  }
+  function shelf() { return SHELVES[sid]; }
+  function lessonCount() { return shelf().lessons.length; }
+  var FUEL = 100, HINT_COST = 25, HINT_CAP = 0.5, STAMP = 'UNBREAKABLE ✓ (VAULT CERTIFIED)';
   var run = null, redrawNow = function () { S.refresh(); };
 
   /* ---------- tier state, read from the save ---------- */
@@ -12,18 +20,18 @@
   function meta(t) { return TIERS[num(t) - 1]; }
   function pool(t) { return D.ITEMS.filter(function (i) { return i.tier === t; }); }
   function isOpen(t) {
-    if (TPF.isOpen() || store.ridePassed(t)) return true;
-    if (t === 'T1') return store.lessonsDone() === 4;
-    if (t === 'T4') return store.ridePerfect('T3');
-    return store.ridePassed('T' + (num(t) - 1));
+    if (TPF.isOpen() || store.ridePassed(t, sid)) return true;
+    if (t === 'T1') return store.lessonsDone(sid) === lessonCount();
+    if (t === 'T4') return store.ridePerfect('T3', sid);
+    return store.ridePassed('T' + (num(t) - 1), sid);
   }
   function lockWhy(t) {
-    return t === 'T1' ? 'Vault all four Shelf I plates first' : t === 'T4' ? 'Sealed until a perfect Tier 3 run' : 'Pass Tier ' + (num(t) - 1) + ' first';
+    return t === 'T1' ? 'Vault all ' + lessonCount() + ' Shelf ' + shelf().roman + ' plates first' : t === 'T4' ? 'Sealed until a perfect Tier 3 run' : 'Pass Tier ' + (num(t) - 1) + ' first';
   }
-  function stamped() { return ['T1', 'T2', 'T3'].every(store.ridePassed); }
-  function passedCount() { return TIERS.filter(function (t) { return store.ridePassed(t.id); }).length; }
+  function stamped() { return ['T1', 'T2', 'T3'].every(function (t) { return store.ridePassed(t, sid); }); }
+  function passedCount() { return TIERS.filter(function (t) { return store.ridePassed(t.id, sid); }).length; }
   function beginAt() {
-    var next = TIERS.filter(function (t) { return !store.ridePassed(t.id); })[0];
+    var next = TIERS.filter(function (t) { return !store.ridePassed(t.id, sid); })[0];
     if (!next) return 'T1';
     return isOpen(next.id) ? next.id : isOpen('T1') ? 'T1' : null;
   }
@@ -54,9 +62,9 @@
     var next = num(run.tier) < 4 ? 'T' + (num(run.tier) + 1) : null;
     /* decide the screen before saving: the save event redraws the stage */
     run.next = null; run.phase = 'results';
-    var willOpen = next && res.passed && (TPF.isOpen() || next !== 'T4' || res.perfect || store.ridePerfect('T3'));
+    var willOpen = next && res.passed && (TPF.isOpen() || next !== 'T4' || res.perfect || store.ridePerfect('T3', sid));
     if (willOpen) { run.next = next; run.phase = 'tierdone'; }
-    store.rideResult(run.tier, { score: res.score, passed: res.passed, perfect: res.perfect });
+    store.rideResult(run.tier, { score: res.score, passed: res.passed, perfect: res.perfect }, sid);
   }
 
   /* ---------- answering ---------- */
@@ -106,7 +114,7 @@
   function inputs(x, fields) {
     return h('div', { 'class': 'fields' }, fields.map(function (f, i) {
       var vals = x.r.values || (x.r.values = []);
-      var input = h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', 'data-act': 'field-' + i, value: vals[i] || '' });
+      var input = h('input', { type: 'text', inputmode: sid === '1' ? 'numeric' : 'text', autocomplete: 'off', 'data-act': 'field-' + i, value: vals[i] || '' });
       input.value = vals[i] || ''; input.disabled = x.done;
       input.addEventListener('input', function () { vals[i] = input.value; syncSubmit(x); });
       input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
@@ -204,7 +212,7 @@
   function briefing(body) {
     var at = beginAt();
     var rows = TIERS.map(function (m) {
-      var open = isOpen(m.id), saved = store.ride(m.id), passed = !!saved.passed;
+      var open = isOpen(m.id), saved = store.ride(m.id, sid), passed = !!saved.passed;
       var state = passed ? 'PASSED' : open ? 'OPEN' : m.id === 'T4' ? 'SEALED' : 'LOCKED';
       var note = passed ? 'Best ' + score(saved.best) + ' · tap to retake' : open ? (saved.runs ? 'Best ' + score(saved.best) + ' · tap to retry' : 'Tap to sit this tier') : lockWhy(m.id);
       var b = btn('tier-' + m.id, h('span', { 'class': 'rung' }, [
@@ -219,16 +227,16 @@
       h('p', { text: 'Four tiers, climbed in order. Pass one and the next opens.' }),
       h('p', { text: 'Tank: 100 fuel per tier. A hint costs 25 and caps that question at half credit.' }),
       h('p', { text: 'Tier 4 stays sealed until a perfect Tier 3 run.' }),
-      h('p', { 'class': stamped() ? 'stampline on' : 'stampline', text: stamped() ? 'Shelf I: ' + STAMP : 'Pass Tiers 1 to 3 to stamp Shelf I.' }),
-      store.ridePassed('T4') ? h('p', { 'class': 'stampline on', text: '“Straight from The Book” seal' }) : null,
+      h('p', { 'class': stamped() ? 'stampline on' : 'stampline', text: stamped() ? 'Shelf ' + shelf().roman + ': ' + STAMP : 'Pass Tiers 1 to 3 to stamp Shelf ' + shelf().roman + '.' }),
+      store.ridePassed('T4', sid) ? h('p', { 'class': 'stampline on', text: '“Straight from The Book” seal' }) : null,
       irisNote('Nothing gets stamped on a feeling, {{PLAYER}}.')
     ].filter(Boolean);
     var foot = [];
     if (at) foot.push(btn('assay-begin', (stamped() && at === 'T1' ? 'SIT IT AGAIN ▸' : passedCount() ? 'CONTINUE: TIER ' + num(at) + ' ▸' : 'BEGIN THE ASSAY ▸'), function () { start(at); }, { 'class': 'pri' }));
-    else foot.push(btn('assay-lessons', 'GO TO SHELF I ▸', function () {
-      var k = [1, 2, 3, 4].filter(function (n) { return !store.lessonDone(n); })[0] || 1; g.TPFStageLesson.open(k, 'toy');
+    else foot.push(btn('assay-lessons', 'GO TO SHELF ' + shelf().roman + ' ▸', function () {
+      var k = store.lessonNumbers(sid).filter(function (n) { return !store.lessonDone(n, sid); })[0] || 1; g.TPFStageLesson.open(k, 'toy', sid);
     }, { 'class': 'pri' }));
-    S.board(at ? { mode: 'action', text: 'Read the ladder, then begin.' } : { mode: 'hint', text: 'The Assay opens when all four Shelf I plates are vaulted.' });
+    S.board(at ? { mode: 'action', text: 'Read the ladder, then begin.' } : { mode: 'hint', text: 'The Assay opens when all ' + lessonCount() + ' Shelf ' + shelf().roman + ' plates are vaulted.' });
     return frame(body, 'brief', [h('p', { 'class': 'asy-claim', text: 'Test the metal before it gets stamped.' }), h('div', { 'class': 'ladder' }, rows)], side, foot);
   }
 
@@ -270,7 +278,7 @@
 
   function breakdown() {
     return h('div', { 'class': 'results' }, TIERS.map(function (m) {
-      var res = run.results[m.id], saved = store.ride(m.id);
+      var res = run.results[m.id], saved = store.ride(m.id, sid);
       var state = res ? (res.passed ? 'PASSED' : 'NOT YET') : saved.passed ? 'PASSED' : isOpen(m.id) ? 'NOT TAKEN' : m.id === 'T4' ? 'SEALED' : 'LOCKED';
       var pct = res ? res.score / res.total : 0;
       return h('div', { 'class': 'rrow' + (res ? (res.passed ? ' ok' : ' no') : ''), 'data-tier': m.id }, [
@@ -297,12 +305,12 @@
   function results(body) {
     var played = TIERS.filter(function (m) { return run.results[m.id]; });
     var failed = played.filter(function (m) { return !run.results[m.id].passed; })[0];
-    var head = stamped() ? 'Shelf I: ' + STAMP : failed ? 'Not stamped yet. Tier ' + num(failed.id) + ' is still open.' : 'Saved. ' + passedCount() + ' of 4 tiers passed.';
+    var head = stamped() ? 'Shelf ' + shelf().roman + ': ' + STAMP : failed ? 'Not stamped yet. Tier ' + num(failed.id) + ' is still open.' : 'Saved. ' + passedCount() + ' of 4 tiers passed.';
     var side = [h('h2', { text: 'Results' }),
       h('p', { text: 'Your best scores and passes are in your save.' }),
       irisNote(failed ? 'A crack you can see is a crack you can fix, {{PLAYER}}.' : 'Stamp it.')];
     if (run.results.T3 && run.results.T3.passed && !run.results.T3.perfect && !isOpen('T4')) side.push(h('p', { text: 'Tier 4 opens on a perfect Tier 3 run: every question right, no hints.' }));
-    if (store.ridePassed('T4')) side.push(h('p', { 'class': 'stampline on', text: '“Straight from The Book” seal' }));
+    if (store.ridePassed('T4', sid)) side.push(h('p', { 'class': 'stampline on', text: '“Straight from The Book” seal' }));
     var last = played[played.length - 1].id;
     var foot = [
       h('div', { 'class': 'pair' }, [
@@ -315,10 +323,11 @@
     return frame(body, 'results', [h('p', { 'class': 'asy-claim' + (stamped() ? ' stamped' : ''), text: head }), breakdown()], side, foot);
   }
 
-  S.route('#/assay/1', {
-    label: 'The Assay', kicker: 'The Assay · Shelf I', title: 'Test the Metal',
+  Object.keys(g.TPF_ASSAYS).forEach(function (id) {
+  S.route('#/assay/' + id, {
+    label: 'The Assay', kicker: 'The Assay · Shelf ' + SHELVES[id].roman, title: 'Test the Metal',
     render: function (body, view, redraw) {
-      redrawNow = redraw;
+      use(id); redrawNow = redraw;
       var after;
       if (!run) after = briefing(body);
       else if (run.phase === 'item') after = itemView(body, run.items[run.i]);
@@ -331,10 +340,15 @@
       return after;
     }
   });
-  g.addEventListener('tpf:mode', function () { run = null; });
+  });
+  g.addEventListener('tpf:mode', function () { run = null; sittings = {}; });
+  /* every public call takes an optional shelf id; without one it means Shelf I for summaries and the sitting on screen otherwise */
+  function on(id, fn) { var was = sid; use(id || '1'); var out = fn(); use(was); return out; }
   g.TPFStageAssay = {
-    start: start, summary: summary, stamped: stamped,
+    start: function (t, seed, id) { if (id) use(id); return start(t, seed); },
+    summary: function (id) { return on(id, summary); }, stamped: function (id) { return on(id, stamped); },
     state: function () { return run ? { phase: run.phase, tier: run.tier, index: run.i, fuel: run.fuel } : { phase: 'brief' }; },
+    shelf: function () { return sid; },
     current: function () { return run && run.phase === 'item' ? JSON.parse(JSON.stringify(run.items[run.i].o)) : null; }
   };
 })(window.TPFStage, window);

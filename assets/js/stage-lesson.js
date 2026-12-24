@@ -1,28 +1,35 @@
-/* The Proof Foundry · Chapter I lesson stage (M3): #/shelf/1/1 to #/shelf/1/4.
-   Beats: story panels, toy, Bench Demo, Forge Job, with the chapter opening before I.1 and the closing after I.4.
-   Reads stage-ch1-data.js, stage-ch1-toys.js, stage-ch1-bench.js. Progress goes through TPF.store only.
-   Load after stage-shell.js and before stage-hub.js (the hub starts the stage). */
+/* The Proof Foundry · the lesson stage (M3, shelf-registry driven since M6a): #/shelf/<id>/<k>.
+   Beats: story panels, toy, Bench Demo, Forge Job, with the chapter opening before lesson 1 and the closing after the last.
+   Reads TPF_SHELVES, TPF_TOYS and TPF_BENCH. Progress goes through TPF.store only.
+   Load after every shelf's files and before stage-hub.js (the hub starts the stage). */
 (function (S, g) {
   'use strict';
-  var h = S.h, TPF = g.TPF, store = TPF.store, DATA = g.TPF_STAGE_CH1, TOYS = g.TPF_STAGE_TOYS, BENCH = g.TPF_STAGE_BENCH, K = g.TPF_STAGE_KIT;
+  var h = S.h, TPF = g.TPF, store = TPF.store, SHELVES = g.TPF_SHELVES, K = g.TPF_STAGE_KIT;
   var btn = K.btn, T = K.T, P = S.formatPlayerText;
   var SECTIONS = [['story', 'STORY'], ['toy', 'TOY'], ['bench', 'BENCH DEMO'], ['forge', 'FORGE JOB']];
   var pending = null, news = null;
 
-  function beats(k) {
-    var L = DATA.lessons[k], list = L.panels.map(function (p, i) { return { t: i === 0 && k === 1 ? 'opening' : 'story', p: p }; });
+  function ids() { return Object.keys(SHELVES); }
+  function beats(sh, k) {
+    var L = sh.data.lessons[k], list = L.panels.map(function (p, i) { return { t: i === 0 && k === 1 ? 'opening' : 'story', p: p }; });
     list.push({ t: 'toy' }, { t: 'bench' }, { t: 'forge' });
-    if (k === 4) list.push({ t: 'closing' });
+    if (k === sh.lessons.length) list.push({ t: 'closing' });
     return list;
   }
   function sectionOf(t) { return t === 'opening' ? 'story' : t === 'closing' ? 'forge' : t; }
+  function code(sh, k) { return sh.roman + '.' + k; }
 
   /* ---------- what a save change opened ---------- */
-  function cards() { return (g.TPF_DECK && g.TPF_DECK.cards) || g.TPF_DECK || []; }
   function snapshot() {
-    return { card: cards().filter(store.cardOpen).map(function (c) { return 'CODEX: ' + c.title; }),
-      note: (g.TPF_RECORDS || []).filter(store.recordOpen).map(function (r) { return 'Margin Note: ' + r.title; }),
-      pin: store.pins().map(function (n) { return 'Scrap Heap pin ' + n; }), plate: [1, 2, 3, 4].filter(store.lessonDone).map(function (k) { return 'Plate I.' + k + ' vaulted'; }) };
+    var got = { card: [], note: [], pin: [], plate: [] };
+    ids().forEach(function (id) {
+      var sh = SHELVES[id];
+      got.card = got.card.concat(sh.cards.filter(store.cardOpen).map(function (c) { return 'CODEX: ' + c.title; }));
+      got.note = got.note.concat(sh.records.filter(store.recordOpen).map(function (r) { return 'Margin Note: ' + r.title; }));
+      got.pin = got.pin.concat(store.pins(id).map(function (n) { return 'Scrap Heap pin ' + n; }));
+      got.plate = got.plate.concat(store.lessonNumbers(id).filter(function (k) { return store.lessonDone(k, id); }).map(function (k) { return 'Plate ' + code(sh, k) + ' vaulted'; }));
+    });
+    return got;
   }
   function record(write) {
     var before = snapshot(); write(); var after = snapshot(), got = [];
@@ -33,12 +40,13 @@
   }
 
   /* ---------- Forge Job ---------- */
+  function minus(s) { return String(s || '').replace(/[−–]/g, '-'); }
   function exact(s) { return String(s || '').toLowerCase().replace(/[\s*×·]/g, '').replace(/sqrt\(?2\)?|√\(2\)|r2$/g, '√2'); }
   function right(part, v) {
     if (part.type === 'tiles') return (v || []).join() === part.answer.join();
     if (part.type === 'tap' || part.type === 'pick') return v === part.answer;
     if (part.expr) return exact(v) === part.answer || exact(v) === '√9800';
-    var n = K.num(String(v || '').replace(/\$/g, ''));
+    var n = K.num(minus(v).replace(/\$/g, ''));
     return (Array.isArray(part.answer) ? part.answer : [part.answer]).some(function (a) { return Math.abs(n - a) <= (part.tol || 1e-9); });
   }
   function grade(F, vals) {
@@ -74,8 +82,8 @@
     s += K.txt(340, 350, 'Rows and columns count from 1, top left', 'dim');
     return h('div', { 'class': 'pic', html: K.svg(680, 380, 'Three damaged 6 by 6 floor maps, A, B and C', s) });
   }
-  function forge(k, side, st, redraw) {
-    var F = DATA.lessons[k].forge, i = Math.min(st.task || 0, F.tasks.length - 1), task = F.tasks[i];
+  function forge(sh, k, side, st, redraw) {
+    var F = sh.data.lessons[k].forge, i = Math.min(st.task || 0, F.tasks.length - 1), task = F.tasks[i];
     st.vals = st.vals || {};
     side.appendChild(h('div', { 'class': 'mrow', role: 'tablist' }, F.tasks.map(function (t, n) {
       var full = st.graded && t.parts.every(function (p) { return st.graded[p.id]; });
@@ -90,6 +98,7 @@
       var touch = function () { if (st.graded) delete st.graded[p.id]; };
       if (p.type === 'num') {
         var f = K.field(p.id, p.label + mark, st.vals[p.id], function (v) { st.vals[p.id] = v; touch(); });
+        if (sh.id !== '1') f.querySelector('input').setAttribute('inputmode', 'text'); /* iPad number pads have no minus sign */
         if (p.expr) { var input = f.querySelector('input'); input.setAttribute('inputmode', 'text'); box.appendChild(h('div', { 'class': 'row' }, [f, btn('root', '√', function () { st.vals[p.id] = (st.vals[p.id] || '') + '√2'; touch(); redraw(); }, { 'aria-label': 'Insert square root of 2' })])); }
         else box.appendChild(f);
       } else if (p.type === 'tiles') {
@@ -106,13 +115,13 @@
       (p.type === 'num' && !p.expr ? nums : side).appendChild(box);
     });
   }
-  function check(k, st) {
-    var F = DATA.lessons[k].forge, r = grade(F, st.vals || {});
+  function check(sh, k, st) {
+    var F = sh.data.lessons[k].forge, r = grade(F, st.vals || {});
     st.graded = r.ok;
     var wrong = Object.keys(r.ok).filter(function (id) { return !r.ok[id]; }).length;
     st.cls = r.stars ? 'ok' : 'no';
     st.msg = r.stars === 3 ? 'Job scored ★★★. Every answer holds, {{PLAYER}}.' : r.stars ? 'Job scored ' + starText(r.stars) + '. ' + wrong + ' answer(s) still open.' : 'No star yet. Hint: ' + F.hint;
-    if (r.stars) record(function () { store.field(k, r.stars); }); else S.refresh();
+    if (r.stars) record(function () { store.field(k, r.stars, sh.id); }); else S.refresh();
   }
 
   /* ---------- story, bench and closing text ---------- */
@@ -123,11 +132,18 @@
   function art(src, alt, extra) {
     return h('div', { 'class': 'artbox' }, [h('img', { 'class': 'lart', src: src, alt: P(alt), width: '576', height: '432' }), extra || null]);
   }
+  /* a panel is either a painted picture or a coded Chalk & Brass plate (exact SVG) */
+  function picture(sh, p, extra) {
+    if (p.img) return art(p.img, p.alt, extra);
+    var box = h('div', { 'class': 'lplate', 'data-plate': p.svg, html: sh.plate(p.svg, P(p.alt)) });
+    return h('div', { 'class': 'artbox' }, [box, extra || null]);
+  }
 
-  function render(k) {
+  function render(sh, k) {
     return function (body, view, redraw) {
-      var L = DATA.lessons[k], list = beats(k);
-      if (pending && pending.k === k) {
+      var DATA = sh.data, TOYS = g.TPF_TOYS[sh.id], BENCH = g.TPF_BENCH[sh.id], last = sh.lessons.length;
+      var L = DATA.lessons[k], list = beats(sh, k), tag = code(sh, k);
+      if (pending && pending.k === k && pending.shelf === sh.id) {
         if (pending.section) view.beat = list.map(function (b) { return b.t; }).indexOf(pending.section);
         pending = null;
       }
@@ -137,15 +153,15 @@
         return function () {
           view.beat = n; news = null;
           var seen = Math.min(n + 1, L.panels.length);
-          if ((store.lesson(k).story || 0) < seen) store.storySeen(k, seen);
+          if ((store.lesson(k, sh.id).story || 0) < seen) store.storySeen(k, seen, sh.id);
           redraw();
         };
       };
       var holder = h('div', { 'class': 'lside' });
       var api = {
         redraw: redraw,
-        done: function (m) { return store.missionDone(k, m); },
-        win: function (m, stars) { record(function () { store.mission(k, m, { stars: stars }); }); }
+        done: function (m) { return store.missionDone(k, m, sh.id); },
+        win: function (m, stars) { record(function () { store.mission(k, m, { stars: stars }, sh.id); }); }
       };
       if (beat.t === 'opening' || beat.t === 'story') {
         var p = beat.p, cup = null;
@@ -153,7 +169,7 @@
           var found = store.hasCup(p.id);
           cup = btn('cup', '☕', function () { record(function () { store.cup(p.id); }); S.toast('Coffee cup found. Margin Notes updated.'); }, { 'class': 'cup' + (found ? ' found' : ''), 'aria-label': found ? 'Coffee cup, found' : 'A tiny coffee cup on a high ledge' });
         }
-        stage.appendChild(art(p.img, p.alt, cup));
+        stage.appendChild(picture(sh, p, cup));
         if (beat.t === 'opening') head = { kicker: DATA.opening.kicker, title: DATA.opening.title, sub: DATA.opening.claim };
         else head = { kicker: 'Story · picture ' + (L.panels.indexOf(p) + 1) + ' of ' + L.panels.length, title: L.title };
         p.lines.forEach(function (l) { holder.appendChild(line(l)); });
@@ -162,7 +178,7 @@
         view.toy = view.toy || {};
         head = { kicker: 'Toy · M1 to M3 vault it', title: TOYS[k].name };
         TOYS[k].render(stage, holder, view.toy, api);
-        S.board({ mode: 'action', text: store.lessonDone(k) ? 'Plate I.' + k + ' is vaulted. Play on, or open the Bench Demo.' : 'Work the toy: missions M1, M2 and M3.' });
+        S.board({ mode: 'action', text: store.lessonDone(k, sh.id) ? 'Plate ' + tag + ' is vaulted. Play on, or open the Bench Demo.' : 'Work the toy: missions M1, M2 and M3.' });
       } else if (beat.t === 'bench') {
         view.bench = view.bench || { step: 0 };
         var b = view.bench, step = Math.min(b.step || 0, BENCH.steps - 1);
@@ -170,26 +186,26 @@
         BENCH.visual(k, stage, b, step, api);
         holder.appendChild(h('div', { 'class': 'formula' }, [h('span', { 'data-tex': BENCH.tex[k][step], 'data-display': true })]));
         BENCH.say[k][step].forEach(function (l) { holder.appendChild(line(l)); });
-        var turn = function (d) { return function () { b.step = step + d; if (k === 2) b.d = b.step >= 2 ? 3 : 2; redraw(); }; };
+        var turn = function (d) { return function () { b.step = step + d; if (BENCH.sync) BENCH.sync(k, b); redraw(); }; };
         var less = btn('bench-back', '‹ STEP', turn(-1)), more = btn('bench-next', 'NEXT STEP ›', turn(1), { 'class': 'pri' });
         less.disabled = step === 0; more.disabled = step === BENCH.steps - 1;
         side.push(h('div', { 'class': 'bsteps' }, [less, more]));
         S.board({ mode: 'hint', text: 'A worked sample, not scored. Your own Forge Job comes next.' });
       } else if (beat.t === 'forge') {
         view.forge = view.forge || {};
-        head = { kicker: 'Forge Job · best ' + starText(store.fieldStars(k)), title: L.forge.title };
-        stage.appendChild(forgeVisual(k));
+        head = { kicker: 'Forge Job · best ' + starText(store.fieldStars(k, sh.id)), title: L.forge.title };
+        stage.appendChild(sh.forgeVisual ? sh.forgeVisual(k) : forgeVisual(k));
         stage.appendChild(T('p', 'brief', L.forge.brief));
-        forge(k, holder, view.forge, redraw);
+        forge(sh, k, holder, view.forge, redraw);
         if (view.forge.msg) side.push(h('p', { 'class': 'feed ' + (view.forge.cls || ''), role: 'status', text: P(view.forge.msg) }));
-        mid = btn('forge-check', 'CHECK WORK', function () { check(k, view.forge); }, { 'class': 'pri' });
+        mid = btn('forge-check', 'CHECK WORK', function () { check(sh, k, view.forge); }, { 'class': 'pri' });
         S.board({ mode: 'action', text: 'Fill in the tasks, then CHECK MY WORK.' });
       } else {
-        var C = DATA.closing, n = store.lessonsDone();
-        stage.appendChild(art(C.img, C.alt));
-        head = { kicker: C.kicker, title: C.title, sub: n + ' of 4 plates vaulted' };
+        var C = DATA.closing, n = store.lessonsDone(sh.id);
+        stage.appendChild(picture(sh, C));
+        head = { kicker: C.kicker, title: C.title, sub: n + ' of ' + last + ' plates vaulted' };
         C.lines.forEach(function (l) { holder.appendChild(line(l)); });
-        S.board({ mode: 'hint', text: n === 4 ? 'Chapter I is on the shelf.' : 'Plates still open. The toys wait for you.' });
+        S.board({ mode: 'hint', text: n === last ? sh.closingDone : 'Plates still open. The toys wait for you.' });
       }
       if (news && beat.t !== 'story' && beat.t !== 'opening') holder.appendChild(h('div', { 'class': 'unlock', role: 'status' }, [h('b', { text: 'New in the Vault' }), h('span', { text: P(news.join(' · ')) })]));
 
@@ -197,11 +213,13 @@
       back.disabled = i === 0;
       var nb = list[i + 1], label, onNext;
       if (nb) { label = nb.t === 'toy' ? 'OPEN TOY ▸' : nb.t === 'bench' ? 'BENCH DEMO ▸' : nb.t === 'forge' ? 'FORGE JOB ▸' : 'NEXT ▸'; onNext = go(i + 1); }
-      else if (k < 4) { label = 'LESSON I.' + (k + 1) + ' ▸'; onNext = function () { news = null; open(k + 1); }; }
+      else if (k < last) { label = 'LESSON ' + code(sh, k + 1) + ' ▸'; onNext = function () { news = null; open(k + 1, undefined, sh.id); }; }
       else {
-        label = 'THE ASSAY ▸'; onNext = function () { news = null; S.go('#/assay/1'); };
+        label = 'THE ASSAY ▸'; onNext = function () { news = null; S.go('#/assay/' + sh.id); };
         mid = btn('vault-home', 'VAULT HOME', function () { news = null; S.go('#/home'); });
       }
+      var ex = sh.explain && sh.explain[k];
+      if (ex && (beat.t === 'toy' || beat.t === 'bench')) side.push(btn('explain', '◈ SEE IT MOVE', function () { S.openModal('explain-' + sh.id + '-' + k); }, { 'class': 'xbtn' }));
       controls = [back, mid, btn('beat-next', label, onNext, { 'class': mid ? '' : 'pri' })].filter(Boolean);
 
       var rail = h('div', { 'class': 'rail' }, [
@@ -212,8 +230,8 @@
         }))
       ]);
       var sc = S.scroller([holder]);
-      var plate = btn('term', 'PLATE I.' + k, function () { S.openModal('plate-' + k); }, { 'class': 'term' });
-      body.appendChild(h('section', { 'class': 'lsn', 'data-kind': beat.t, 'data-lesson': String(k) }, [
+      var plate = btn('term', 'PLATE ' + tag, function () { S.openModal(plateId(sh, k)); }, { 'class': 'term' });
+      body.appendChild(h('section', { 'class': 'lsn', 'data-kind': beat.t, 'data-lesson': String(k), 'data-shelf': sh.id }, [
         h('div', { 'class': 'lleft' }, [stage, rail]),
         h('div', { 'class': 'panel lright' }, [
           h('div', { 'class': 'panel-head' }, [h('div', {}, [T('p', 'kicker', head.kicker), T('h2', null, head.title), head.sub ? T('p', 'sub', head.sub) : null]), plate]),
@@ -233,24 +251,38 @@
     };
   }
 
-  function open(k, section) {
-    pending = { k: k, section: section };
-    var hash = '#/shelf/1/' + k, t = S.trail();
+  function plateId(sh, k) { return sh.id === '1' ? 'plate-' + k : 'plate-' + sh.id + '-' + k; }
+  function open(k, section, shelf) {
+    var id = SHELVES[shelf] ? shelf : '1';
+    pending = { k: k, section: section, shelf: id };
+    var hash = '#/shelf/' + id + '/' + k, t = S.trail();
     if (t[t.length - 1].h === hash && !t[t.length - 1].modal) S.refresh(); else S.go(hash);
   }
 
-  [1, 2, 3, 4].forEach(function (k) {
-    var L = DATA.lessons[k];
-    S.route('#/shelf/1/' + k, { label: 'Lesson I.' + k, kicker: 'Shelf I · Lesson I.' + k, title: L.title, render: render(k) });
-    S.modal('plate-' + k, {
-      label: 'Plate I.' + k, kicker: 'Plate I.' + k + ' · Shelf I', title: L.plate.title,
-      render: function (cols) {
-        var done = store.lessonDone(k);
-        cols.appendChild(h('div', {}, [h('h3', { text: 'The statement' }), h('p', { html: L.plate.stmt.replace(/\x60([^\x60]+)\x60/g, '$1') })]));
-        cols.appendChild(h('div', {}, [h('h3', { text: done ? 'Vaulted' : 'Not yet vaulted' }),
-          T('p', null, done ? 'This one held. It is on {{PLAYER}}’s shelf.' : 'Toy missions M1, M2 and M3 put it on {{PLAYER}}’s shelf. Forge Job: ' + starText(store.fieldStars(k)) + '.')]));
+  ids().forEach(function (id) {
+    var sh = SHELVES[id];
+    sh.lessons.forEach(function (meta) {
+      var k = meta.k, L = sh.data.lessons[k], tag = code(sh, k);
+      S.route('#/shelf/' + id + '/' + k, { label: 'Lesson ' + tag, kicker: 'Shelf ' + sh.roman + ' · Lesson ' + tag, title: L.title, render: render(sh, k) });
+      S.modal(plateId(sh, k), {
+        label: 'Plate ' + tag, kicker: 'Plate ' + tag + ' · Shelf ' + sh.roman, title: L.plate.title,
+        render: function (cols) {
+          var done = store.lessonDone(k, id);
+          cols.appendChild(h('div', {}, [h('h3', { text: 'The statement' }), h('p', { html: P(L.plate.stmt.replace(/`([^`]+)`/g, '$1')) }),
+            L.plate.proof ? h('h3', { text: 'Why it holds' }) : null, L.plate.proof ? h('p', { html: P(L.plate.proof) }) : null]));
+          cols.appendChild(h('div', {}, [h('h3', { text: done ? 'Vaulted' : 'Not yet vaulted' }),
+            T('p', null, done ? 'This one held. It is on {{PLAYER}}’s shelf.' : 'Toy missions M1, M2 and M3 put it on {{PLAYER}}’s shelf. Forge Job: ' + starText(store.fieldStars(k, id)) + '.'),
+            sh.thumb ? h('div', { 'class': 'fprint', html: sh.thumb(k) }) : null]));
+        }
+      });
+      if (sh.explain && sh.explain[k]) {
+        var ex = sh.explain[k];
+        S.modal('explain-' + id + '-' + k, {
+          label: 'See it move ' + tag, kicker: 'See it move · ' + tag, title: ex.title,
+          render: function (cols) { cols.classList.add('explain'); ex.render(cols); }
+        });
       }
     });
   });
-  g.TPFStageLesson = { open: open, grade: grade, data: DATA };
+  g.TPFStageLesson = { open: open, grade: grade, data: SHELVES['1'].data };
 })(window.TPFStage, window);

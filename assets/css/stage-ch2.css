@@ -1,0 +1,60 @@
+/* The Proof Foundry · Shelf II (M6a): coded plates, toy figures, hub cards and the "See it move" pop-ups. */
+.lplate{width:688px;height:518px;padding:4px;border-radius:var(--tpf-r);background:var(--tpf-grain),var(--tpf-frame);box-shadow:0 0 0 1px #3d2e0e,0 8px 22px rgba(0,0,0,.5)}
+.lplate svg{display:block;width:680px;height:510px}
+.geo .backdrop{fill:var(--tpf-navy);stroke:var(--tpf-hair);stroke-width:2}
+.geo .chalk{stroke:var(--tpf-chalk);stroke-width:3;fill:none}
+.geo .a4f{fill:var(--tpf-brass);stroke:var(--tpf-brass-deep);stroke-width:2}
+.geo .bare{fill:rgba(224,108,92,.16);stroke:var(--tpf-rust);stroke-width:3;stroke-dasharray:10 7}
+.geo .corner{fill:rgba(247,215,140,.14);stroke:var(--tpf-brass-hi);stroke-width:4;stroke-dasharray:9 6}
+.geo .corner.filled{fill:#5b468f;stroke-dasharray:none}
+.geo .brassplate{fill:var(--tpf-brass);stroke:var(--tpf-brass-hi);stroke-width:4}
+.geo .parch{fill:#d9cfae;stroke:var(--tpf-brass-deep);stroke-width:3}
+.geo .parchroll{fill:#b9ac84;stroke:var(--tpf-brass-deep);stroke-width:3}
+.geo text.ink{fill:#14100a;font:600 28px var(--tpf-serif)}
+.geo text.ink.huge{font:700 36px var(--tpf-serif)}
+.geo text.onbrass{fill:var(--tpf-on-brass);font:700 26px var(--tpf-serif)}
+.geo text.onbrass.big{font-size:34px}
+.geo text.iris{fill:var(--tpf-iris)}
+.geo .inkline{stroke:#5d4a22;stroke-width:3;fill:none}
+.geo .seal{fill:#8c2f27;stroke:var(--tpf-brass);stroke-width:2}
+.geo .rock{fill:#22336e;stroke:var(--tpf-line);stroke-width:2}
+.geo .rock.lit{fill:#3a3320;stroke:var(--tpf-brass-hi);stroke-width:4}
+.geo .fog{fill:rgba(108,92,214,.34);stroke:none}
+.geo .halo{fill:rgba(247,215,140,.28)}
+.geo .pin2{fill:var(--tpf-iris);stroke:#0d5966;stroke-width:3}
+.geo .puck{fill:#05070f;stroke:var(--tpf-chalk);stroke-width:3}
+.geo .glassline{stroke:var(--tpf-iris);stroke-width:3;stroke-dasharray:12 8;fill:none}
+.geo .curve{stroke:var(--tpf-brass-hi);stroke-width:4;fill:none}
+.geo .drop{stroke:var(--tpf-rust);stroke-width:4;fill:none;stroke-dasharray:7 5}
+.geo .grid{stroke:var(--tpf-hair);stroke-width:1;fill:none}
+.geo .envelope{cursor:pointer}
+.geo .handle{fill:var(--tpf-brass-hi);stroke:var(--tpf-brass-deep);stroke-width:4;cursor:grab}
+.geo .hit{fill:transparent;cursor:grab}
+.plateart text.huge{font-size:44px}
+.fprint{display:flex;justify-content:center}
+.fprint svg{display:block}
+.vlessons.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.vlessons.five svg{display:block;width:120px;height:90px}
+.vlessons.five .lt{font-size:19px;min-height:64px}
+.vhero.coded{width:344px;height:260px;padding:4px;border-radius:var(--tpf-r);background:var(--tpf-grain),var(--tpf-frame)}
+.vhero.coded svg{display:block;width:336px;height:252px}
+.shelftabs{margin-bottom:2px}
+.lrow{display:flex;gap:8px;width:100%;flex:none;align-items:center;justify-content:center}
+.lrow>.sl{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font:600 var(--tpf-t-min)/1.2 var(--tpf-mono)}
+.lrow>.sl b{min-width:92px;font-weight:600;color:var(--tpf-brass-hi);white-space:nowrap}
+.lrow>.sl input[type=range]{flex:1;min-width:60px;height:52px;margin:0;accent-color:var(--tpf-brass);background:transparent}
+.lrow>.sl button,.lrow>button{min-width:52px;white-space:nowrap}
+.xbtn{width:100%}
+.cols.explain{grid-template-columns:minmax(0,1fr) 360px;height:556px;padding:14px 20px 16px;gap:18px}
+.cols.explain>div{min-height:0;gap:8px}
+.cols.explain>div+div{padding-left:18px}
+.cols.explain .xfig{align-items:center;justify-content:center}
+.cols.explain .xfig svg{display:block}
+.xread{font-size:var(--tpf-t-body)}
+.xread .formula{margin:6px 0}
+.xread p{margin:0 0 8px}
+.lside .line.zero .who{color:var(--tpf-rust)}
+.vshelves button.is-next:not(.first) .chip-next{top:3px;right:6px;transform:none}
+.xread .katex{font-size:1.02em}
+.chips.env button{width:164px;white-space:normal;line-height:1.15;font-family:var(--tpf-sans)}
+.cols.explain .xread .formula{padding:6px 4px}

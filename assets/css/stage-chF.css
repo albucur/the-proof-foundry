@@ -1,0 +1,56 @@
+/* The Proof Foundry · Finale (M15a): the Dependency Map wall, the audit and the story plates. */
+.geo .wall{fill:#0d1430;stroke:var(--tpf-brass-line);stroke-width:2}
+.geo .plate{stroke-width:2.5}
+.geo .plate.iou{fill:#2a2416;stroke:var(--tpf-brass-hi)}
+.geo .plate.plate,.geo .plate.sound{fill:#141c33;stroke:var(--tpf-brass)}
+.geo .plate.forged{fill:#141c33;stroke:var(--tpf-brass)}
+.geo .plate.exposed{fill:#3a1620;stroke:#e0606a;stroke-dasharray:8 5}
+.geo .plate.sel{fill:#5a4516;stroke:#fff1c2;stroke-width:4.5}
+.geo .plate.up{fill:#3a3320;stroke:var(--tpf-brass-hi);stroke-width:3.5}
+.geo .plate.down{fill:#12414a;stroke:var(--tpf-iris);stroke-width:3.5}
+.geo .plate.faded{opacity:.38}
+.geo .hit{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.geo .hit:focus{stroke:var(--tpf-iris);stroke-width:3}
+.geo text.ntxt{font:700 19px var(--tpf-sans);fill:var(--tpf-chalk);pointer-events:none}
+.geo text.shelf{font:600 19px var(--tpf-mono);fill:var(--tpf-brass-hi);pointer-events:none}
+.geo .plate.faded+.x{opacity:1}
+.geo text.head{font:600 19px var(--tpf-mono);fill:var(--tpf-dim)}
+.geo text.big{font:700 26px var(--tpf-serif);fill:var(--tpf-brass-hi)}
+.geo text.dim{font:500 20px var(--tpf-sans);fill:var(--tpf-dim)}
+.geo .thread{fill:none;stroke:#6b6248;stroke-width:2.5}
+.geo .thread.up{stroke:var(--tpf-brass-hi);stroke-width:4}
+.geo .thread.down{stroke:var(--tpf-iris);stroke-width:4}
+.geo .thread.faded{opacity:.25}
+.geo .thread.broken{stroke:#e0606a;stroke-width:4;stroke-dasharray:9 6}
+.geo .seal{fill:#3a3320;stroke:var(--tpf-brass-hi);stroke-width:5}
+.geo .seal.in{fill:none;stroke:var(--tpf-brass);stroke-width:2.5}
+.geo .trail{fill:none;stroke:var(--tpf-brass-hi);stroke-width:3}
+.geo .tdot{fill:var(--tpf-iris)}
+.dinfo{display:flex;flex-direction:column;gap:4px;padding:8px 12px;border:1.5px solid var(--tpf-brass-line);border-radius:var(--tpf-r)}
+.dinfo .dname{font-weight:700}
+.dinfo .small{font-size:var(--tpf-t-min)}
+.dinfo .up{color:var(--tpf-brass-hi)}
+.dinfo .down{color:var(--tpf-iris)}
+.dinfo .broken,.xread .broken{color:#f08a90}
+.drow{flex-wrap:wrap;gap:8px}
+.cols.explain .chain{margin:4px 0 8px 22px;padding:0}
+.cols.explain .chain li{margin:2px 0}
+.dpick{flex-wrap:wrap;gap:6px}
+/* Hub: coded thumbnails sized to their slot until the painted art of M15b */
+.vplate[data-shelf="F"] .vlessons{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vplate[data-shelf="F"] .vlessons svg{display:block;width:180px;height:135px}
+.vplate[data-shelf="F"] .vlessons .lt{min-height:42px}
+.vplate[data-shelf="F"] svg{overflow:hidden}
+.tctl>.xbtn,.tctl>[data-act="mark"],.tctl>[data-act="clear"]{width:100%;margin-bottom:6px}
+.pic.dmap+*,.cols.explain .xfig{flex-direction:column}
+.cols.explain .xfig .dpick{justify-content:center;margin-top:6px}
+.lsn[data-shelf="F"] .lside .task{margin:4px 0}
+.lsn[data-shelf="F"] .dinfo{padding:6px 10px;gap:2px}
+.lsn[data-shelf="F"] .tctl{display:flex;flex-direction:column;gap:6px}
+.lsn[data-shelf="F"] .tctl>.xbtn,.lsn[data-shelf="F"] .tctl>[data-act="mark"],.lsn[data-shelf="F"] .tctl>[data-act="clear"]{margin-bottom:0}
+.lsn[data-shelf="F"] .lside .mrow{margin-bottom:4px}
+.vshelves [data-act="shelf-F"] .name,.vshelves [data-act="shelf-F"] .num{white-space:nowrap}
+.vshelves [data-act="shelf-F"] .note{padding-top:2px;padding-bottom:2px}
+.cols.explain .xread p{margin-bottom:4px} .cols.explain .chain li{margin:0}
+.cols.explain .xread{line-height:1.25} .cols.explain .chain{margin-top:2px;margin-bottom:4px}
+.cols.explain .xfig .row{justify-content:center;margin-top:6px}

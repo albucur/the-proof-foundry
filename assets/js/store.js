@@ -10,7 +10,7 @@
     b.ride = d.ride || {}; b.cups = d.cups || []; b.seen = d.seen || {}; b.updated = d.updated || 0; b.book = !!d.book;
     /* other shelves (ch2, ch3, ... and ch0): kept as they are, shaped like ch1 plus their own ride table */
     Object.keys(d).forEach(function (key) {
-      if (!/^ch[0-9]+$/.test(key) || key === 'ch1' || !d[key] || typeof d[key] !== 'object') return;
+      if (!/^ch([0-9]+|F)$/.test(key) || key === 'ch1' || !d[key] || typeof d[key] !== 'object') return;
       var c = d[key]; c.ride = c.ride || {};
       Object.keys(c).forEach(function (f) { if (/^f[0-9]+$/.test(f)) { c[f] = c[f] || {}; c[f].toy = c[f].toy || {}; } });
       b[key] = c;
@@ -19,7 +19,7 @@
   }
   function readLS(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function writeLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-  function sid(shelf) { return typeof shelf === 'string' && /^[0-9]+$/.test(shelf) ? shelf : '1'; }
+  function sid(shelf) { return shelf === 'F' ? 'F' : typeof shelf === 'string' && /^[0-9]+$/.test(shelf) ? shelf : '1'; } /* 'F': the Finale, saved as chF (M15a) */
   function slot(d, k, shelf) {
     var key = 'ch' + sid(shelf), c = d[key] = d[key] || { ride: {} }, f = c['f' + k] = c['f' + k] || { toy: {} };
     f.toy = f.toy || {}; return f;

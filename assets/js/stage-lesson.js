@@ -17,7 +17,7 @@
     return list;
   }
   function sectionOf(t) { return t === 'opening' ? 'story' : t === 'closing' ? 'forge' : t; }
-  function code(sh, k) { return sh.roman + '.' + k; }
+  function code(sh, k) { return sh.id === 'F' ? 'Room ' + k : sh.roman + '.' + k; } /* the Finale has three rooms (M15a) */
 
   /* ---------- what a save change opened ---------- */
   function snapshot() {
@@ -215,7 +215,7 @@
       back.disabled = i === 0;
       var nb = list[i + 1], label, onNext;
       if (nb) { label = nb.t === 'toy' ? 'OPEN TOY ▸' : nb.t === 'bench' ? 'BENCH DEMO ▸' : nb.t === 'forge' ? 'FORGE JOB ▸' : 'NEXT ▸'; onNext = go(i + 1); }
-      else if (k < last) { label = 'LESSON ' + code(sh, k + 1) + ' ▸'; onNext = function () { news = null; open(k + 1, undefined, sh.id); }; }
+      else if (k < last) { label = (sh.id === 'F' ? '' : 'LESSON ') + code(sh, k + 1) + ' ▸'; onNext = function () { news = null; open(k + 1, undefined, sh.id); }; }
       else {
         label = 'THE ASSAY ▸'; onNext = function () { news = null; S.go('#/assay/' + sh.id); };
         mid = btn('vault-home', 'VAULT HOME', function () { news = null; S.go('#/home'); });
@@ -265,15 +265,15 @@
     var sh = SHELVES[id];
     sh.lessons.forEach(function (meta) {
       var k = meta.k, L = sh.data.lessons[k], tag = code(sh, k);
-      S.route('#/shelf/' + id + '/' + k, { label: 'Lesson ' + tag, kicker: 'Shelf ' + sh.roman + ' · Lesson ' + tag, title: L.title, render: render(sh, k) });
+      S.route('#/shelf/' + id + '/' + k, { label: 'Lesson ' + tag, kicker: sh.id === 'F' ? 'The Finale · ' + tag : 'Shelf ' + sh.roman + ' · Lesson ' + tag, title: L.title, render: render(sh, k) });
       S.modal(plateId(sh, k), {
-        label: 'Plate ' + tag, kicker: 'Plate ' + tag + ' · Shelf ' + sh.roman, title: L.plate.title,
+        label: 'Plate ' + tag, kicker: sh.id === 'F' ? tag + ' · The Finale' : 'Plate ' + tag + ' · Shelf ' + sh.roman, title: L.plate.title,
         render: function (cols) {
           var done = store.lessonDone(k, id);
           cols.appendChild(h('div', {}, [h('h3', { text: 'The statement' }), h('p', { html: P(L.plate.stmt.replace(/`([^`]+)`/g, '$1')) }),
             L.plate.proof ? h('h3', { text: 'Why it holds' }) : null, L.plate.proof ? h('p', { html: P(L.plate.proof) }) : null]));
           cols.appendChild(h('div', {}, [h('h3', { text: done ? 'Vaulted' : 'Not yet vaulted' }),
-            T('p', null, done ? 'This one held. It is on {{PLAYER}}’s shelf.' : 'Toy missions M1, M2 and M3 put it on {{PLAYER}}’s shelf. Forge Job: ' + starText(store.fieldStars(k, id)) + '.'),
+            T('p', null, done ? 'This one held. It is on {{PLAYER}}’s shelf.' : 'Toy missions M1, M2 and M3 ' + (sh.id === 'F' ? 'stamp this room.' : 'put it on {{PLAYER}}’s shelf.') + ' Forge Job: ' + starText(store.fieldStars(k, id)) + '.'),
             sh.thumb ? h('div', { 'class': 'fprint', html: sh.thumb(k) }) : null]));
         }
       });

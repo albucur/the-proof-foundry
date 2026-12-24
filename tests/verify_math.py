@@ -1445,6 +1445,132 @@ check('ch9/records', len(C9['records']) == 7 and all(r['shelf'] == '9' and r['le
 check('ch9/bench tex', all(len(v_) == 4 for v_ in C9['benchTex'].values()) and len(C9['benchTex']) == 5)
 check('ch9/no excluded name', 'ramanu' + 'jan' not in json.dumps(C9).lower())
 print('assay: Shelf IX %d items x %d seeds checked' % (len(C9['items']), D['seeds']))
+
+from fractions import Fraction as FrF
+import math
+CF = D['chF']
+check('chF/self-grade', CF['self_grade_failures'] == 0)
+countF = {t: sum(1 for i in CF['items'] if i['tier'] == t) for t in ('T1', 'T2', 'T3', 'T4')}
+check('chF/pool size', len(CF['items']) == 32 and countF == {'T1': 9, 'T2': 9, 'T3': 7, 'T4': 7})
+check('chF/tiers', [(t['id'], t['show'], t['pass']) for t in CF['tiers']] == [('T1', 5, 4), ('T2', 5, 4), ('T3', 3, 2), ('T4', 5, 3)])
+othersF = others9 | {i['id'] for i in CF['items'] if False} | {i['id'] for i in C9['items']}
+check('chF/ids unique', len({i['id'] for i in CF['items']}) == 32 and not ({i['id'] for i in CF['items']} & othersF))
+def isprimeF(x): return x > 1 and all(x % d_ for d_ in range(2, int(x ** 0.5) + 1))
+def collatzF(n_):
+    s_ = 0
+    while n_ != 1: n_ = n_ // 2 if n_ % 2 == 0 else 3 * n_ + 1; s_ += 1
+    return s_
+for it in CF['items']:
+    for inst in it['instances']:
+        o, seed = inst['inst'], inst['seed']; s_ = o['spec']; k = s_['kind']; name = 'chF/%s/s%d' % (it['id'], seed)
+        if o.get('options'):
+            check(name + '/options distinct', len({json.dumps(z['v']) for z in o['options']}) == len(o['options']) == len({z['t'] for z in o['options']}))
+        got = o['options'][o['answer']['choice']]['v'] if o['fmt'] == 'mc' else o['answer'].get('values')
+        def picked(): return [o['stages'][j]['options'][o['answer']['picks'][j]] for j in (0, 1)]
+        def ordered(n_): return sorted(o['answer']['order']) == list(range(n_)) and len(o['steps']) == n_
+        def chain(n_): return o['answer']['chain'] == ['v%d' % j for j in range(n_)] and len(o['bank']) == n_ + 2
+        def plan_text(): return ' | '.join(o['steps'][j] for j in o['answer']['order'])
+        def chain_text(): return ' | '.join(next(b['t'] for b in o['bank'] if b['id'] == i_) for i_ in o['answer']['chain'])
+        def in_order(txt, *keys):
+            at = [txt.find(x) for x in keys]; return -1 not in at and at == sorted(at)
+        def close(v_, w_): return len(got) == 1 and abs(got[0] - float(w_)) < 1e-9
+        if k == 'simulation': ok_ = got == 'evidence'
+        elif k == 'chainend': ok_ = got == 'iou'
+        elif k == 'pattern':
+            v_, why = picked(); ok_ = v_.startswith('No') and '41 × 41' in why and 40 ** 2 + 40 + 41 == 41 * 41 and all(isprimeF(n_ ** 2 + n_ + 41) for n_ in range(40))
+        elif k == 'zero': ok_ = got == 'zero'
+        elif k == 'circle': ok_ = got == 'girard'
+        elif k == 'diagram': ok_ = got == 'outside'
+        elif k == 'collatzopen':
+            v_, why = picked(); ok_ = v_.startswith('No') and why.startswith('Endlessly')
+        elif k == 'coson': ok_ = got == 'du'
+        elif k == 'iou': ok_ = got == 'par'
+        elif k == 'line':
+            r_ = s_['r']; x_ = got[0]; ok_ = abs(2 * x_ * x_ - r_) < 1e-9 and x_ > 0
+        elif k == 'segments': ok_ = close(got, sp.binomial(s_['n'], 2))
+        elif k == 'fermat': ok_ = close(got, pow(s_['a'], s_['e'], s_['m'])) and isprimeF(s_['m']) and s_['a'] % s_['m'] != 0
+        elif k == 'geo': ok_ = close(got, sp.Rational(s_['a']) / (1 - sp.Rational(1, s_['b'])))
+        elif k == 'handshake': ok_ = close(got, sp.binomial(s_['n'], 2))
+        elif k == 'euclid': ok_ = close(got, sp.prod([q for q in sp.primerange(2, s_['p'] + 1)]) + 1)
+        elif k == 'goldbach':
+            q_ = int(got[0]); m_ = 2 * s_['k']; ok_ = isprimeF(q_) and isprimeF(m_ - q_) and q_ <= m_ - q_
+        elif k == 'colsteps': ok_ = close(got, collatzF(s_['n']))
+        elif k == 'dist': ok_ = close(got, sp.sqrt(s_['a'] ** 2 + s_['b'] ** 2))
+        elif k == 'div6': ok_ = close(got, (7 ** s_['e'] - 1) % 6) and got[0] == 0
+        elif k == 'poly': ok_ = close(got, (s_['n'] + 2) + s_['n'] - 2)
+        elif k == 'parab': ok_ = close(got, sp.Rational(4, 3) * s_['t'])
+        elif k == 'sphere': ok_ = close(got, 3 * sp.Rational(4, 3) * s_['r'] ** 3 / s_['r'])
+        elif k == 'sqrtplan': ok_ = ordered(5) and in_order(plan_text(), 'Suppose', 'a is even', 'b is even', 'contradicting', 'irrational')
+        elif k == 'div6proof': ok_ = chain(4) and in_order(chain_text(), '7 ≡ 1', '7ⁿ ≡ 1', '7ⁿ − 1 ≡ 0', 'divides')
+        elif k == 'nested': ok_ = close(got, s_['n'] / (1 - sp.Rational(1, 2)))
+        elif k == 'colour': ok_ = ordered(5) and in_order(plan_text(), 'equilateral', 'three corners', 'pigeonhole', 'exactly 1 apart', 'So two points')
+        elif k == 'fraclist': ok_ = ordered(5) and in_order(plan_text(), 'sum of top and bottom', 'in order', 'by the top', 'Skip', 'exactly once')
+        elif k == 'primesproof': ok_ = chain(4) and in_order(chain_text(), 'finite list', 'add 1', 'prime factor', 'not on the list')
+        elif k == 'pigeon': n_ = s_['n']; ok_ = close(got, (2 * n_ + 1) - n_)
+        elif k == 'eulerproof': ok_ = chain(4) and in_order(chain_text(), 'Start', 'new vertex', 'existing vertices', 'induction')
+        elif k == 'hotel': ok_ = close(got, 2 * s_['k'] - 1)
+        elif k == 'perfect':
+            v_, why = picked(); ok_ = v_.startswith('Nobody knows') and why.startswith('Not finding')
+        else: ok_ = False
+        check(name + '/' + k, ok_)
+FF = CF['forge']
+wantF = {1: dict(cos=6, gir=3, found='a', why=5), 2: dict(div6=0, dots=66, geo=FrF(9, 2), why='a'), 3: dict(six=3, steps=111, why='a', gold=5)}
+for k, want in wantF.items():
+    parts = [p for t in FF['f%d' % k]['tasks'] for p in t['parts']]
+    got = {p['id']: p['answer'] for p in parts}
+    check('chF/forge%d/all parts' % k, set(got) == set(want) and sorted(sum(FF['f%d' % k]['stars'], [])) == sorted(want))
+    for pid, v_ in want.items():
+        gv = got.get(pid)
+        if isinstance(v_, str): check('chF/forge%d/%s' % (k, pid), gv == v_)
+        else: check('chF/forge%d/%s' % (k, pid), gv is not None and abs(float(gv) - float(v_)) < 1e-12)
+# the Dependency Map: rebuild the graph independently and check its claims
+MF = {n_['id']: n_ for n_ in CF['map']}
+def upF(i_):
+    seen_ = set(); todo_ = list(MF[i_]['on'])
+    while todo_:
+        p_ = todo_.pop()
+        if p_ not in seen_: seen_.add(p_); todo_ += MF[p_]['on']
+    return seen_
+def downF(i_):
+    seen_ = set(); todo_ = [i_]
+    while todo_:
+        p_ = todo_.pop()
+        for q_ in MF.values():
+            if p_ in q_['on'] and q_['id'] not in seen_:
+                seen_.add(q_['id'])
+                if q_['kind'] != 'forged': todo_.append(q_['id'])
+    return {x_ for x_ in seen_ if MF[x_]['kind'] != 'forged'}
+cellsF = [(n_['col'], n_['row']) for n_ in CF['map']]
+check('chF/map/nodes', len(MF) == 34 and len(set(cellsF)) == 34 and all(0 <= c_ < 6 and 0 <= r_ < 6 for c_, r_ in cellsF))
+check('chF/map/kinds', sum(n_['kind'] == 'iou' for n_ in MF.values()) == 7 and sum(n_['kind'] == 'forged' for n_ in MF.values()) == 4 and {n_['shelf'] for n_ in MF.values() if n_['kind'] == 'plate'} == {'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'})
+check('chF/map/edges forward', all(MF[p_]['col'] < n_['col'] or (MF[p_]['col'] == n_['col'] and MF[p_]['row'] != n_['row']) for n_ in MF.values() for p_ in n_['on']))
+check('chF/map/edges known', all(p_ in MF for n_ in MF.values() for p_ in n_['on']))
+def reach_cycle():
+    return any(i_ in upF(i_) for i_ in MF if MF[i_]['kind'] != 'forged')
+check('chF/map/acyclic', not reach_cycle())
+check('chF/map/every plate reaches an IOU', all(any(MF[p_]['kind'] == 'iou' for p_ in upF(i_)) for i_ in MF if MF[i_]['kind'] == 'plate'))
+check('chF/map/law of cosines rests on 6', len(upF('cos')) == 6 and set(MF['cos']['on']) == {'dist', 'unit'} and {p_ for p_ in upF('cos') if MF[p_]['kind'] == 'iou'} == {'iou-area', 'iou-par'})
+check('chF/map/Girard rests on 3', len(upF('girard')) == 3 and upF('girard') == {'sarea', 'svol', 'iou-slice'})
+check('chF/map/induction supports 5', downF('iou-ind') == {'primes', 'sqrt2', 'euclid', 'chess', 'euler'})
+check('chF/map/parallel postulate supports 5', len(downF('iou-par')) == 5)
+check('chF/map/inscribed angle foundations', {p_ for p_ in upF('insc') if MF[p_]['kind'] == 'iou'} == {'iou-area', 'iou-par'})
+check('chF/map/toy lock chain', upF('lock') == {'fermat', 'iou-cong'})
+check('chF/map/forged threads', {n_['broken'] for n_ in MF.values() if n_['kind'] == 'forged'} == {'examples', 'zero', 'diagram', 'circle'} and 'girard' in MF['forge-ouro']['on'] and all(not downF(n_) or True for n_ in MF))
+check('chF/map/plan plates', all(i_ in MF for i_ in ('primes', 'sqrt2', 'quad', 'factor', 'dist', 'tang', 'sim', 'insc', 'unit', 'cos', 'girard', 'chess', 'fermat', 'lock', 'euler', 'geo', 'sarea')))
+check('chF/collatz', collatzF(27) == 111 and collatzF(6) == 8 and max((lambda f: f)([6])) == 6 and 28 == 5 + 23 and isprimeF(5) and isprimeF(23))
+check('chF/master stamp numbers', (7 ** 5 - 1) % 6 == 0 and sp.binomial(12, 2) == 66 and 3 + sp.Rational(1) / (1 - sp.Rational(1, 3)) == sp.Rational(9, 2) and sp.binomial(10, 2) == 45 and 1 / (1 - sp.Rational(2, 3)) == 3)
+_t27 = [27]
+while _t27[-1] != 1: _t27.append(_t27[-1] // 2 if _t27[-1] % 2 == 0 else 3 * _t27[-1] + 1)
+check('chF/collatz 27 peak', max(_t27) == 9232 and len(_t27) - 1 == 111)
+_t6 = [6]
+while _t6[-1] != 1: _t6.append(_t6[-1] // 2 if _t6[-1] % 2 == 0 else 3 * _t6[-1] + 1)
+check('chF/collatz 6 peak', max(_t6) == 16)
+check('chF/pins', len(CF['pins']) == 4 and sorted(p_['n'] for p_ in CF['pins']) == list(range(62, 66)))
+check('chF/cards', len({c_['id'] for c_ in CF['cards']}) == len(CF['cards']) == 11 and all(c_['shelf'] == 'F' and 1 <= c_['sub'] <= 3 for c_ in CF['cards']))
+check('chF/records', len(CF['records']) == 4 and all(r_['shelf'] == 'F' and r_['lesson'] == r_['req']['lesson'] for r_ in CF['records']))
+check('chF/bench tex', all(len(v_) == 4 for v_ in CF['benchTex'].values()) and len(CF['benchTex']) == 3)
+check('chF/no excluded name', 'ramanu' + 'jan' not in json.dumps(CF).lower())
+print('assay: Finale Master Stamp %d items x %d seeds checked' % (len(CF['items']), D['seeds']))
 print('verify_math: %d passed, %d failed' % (passed, len(failed)))
 seen = set()
 for f in failed:

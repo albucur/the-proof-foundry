@@ -43,7 +43,7 @@
     }
     lessons(a.ch1, b.ch1, o.ch1);
     rides(a.ride, b.ride, o.ride);
-    var shelves = {}; Object.keys(a).concat(Object.keys(b)).forEach(function (k) { if (/^ch[0-9]+$/.test(k) && k !== 'ch1') shelves[k] = 1; });
+    var shelves = {}; Object.keys(a).concat(Object.keys(b)).forEach(function (k) { if (/^ch([0-9]+|F)$/.test(k) && k !== 'ch1') shelves[k] = 1; });
     Object.keys(shelves).forEach(function (k) {
       var A = a[k] || { ride: {} }, B = b[k] || { ride: {} }, O = o[k] = o[k] || { ride: {} };
       lessons(A, B, O); O.ride = O.ride || {}; rides(A.ride || {}, B.ride || {}, O.ride);

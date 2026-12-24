@@ -36,9 +36,10 @@
       lessons: ['Seven Bridges', 'Count Without Counting', 'Only Five Perfect Dice', 'The Interrupted Series', 'The Door That Fooled Erdős', 'BONUS: The Road That Slowed Everyone'] },
     { id: '9', num: 'Shelf IX', title: 'Taming Infinity', claim: 'Infinity can be tamed, and sized.', codes: 'IX',
       lessons: ['Zeno and the Endless Sum', 'Archimedes and the Parabola', 'Squeezing π', 'Monsters with Finite Area', 'Hilbert’s Hotel and Cantor’s Diagonal'] },
-    { id: 'F', num: 'Finale', title: 'The Master Stamp', claim: 'Does the whole vault hold? Opens after Shelves I to IX are certified.', meta: '3 rooms',
+    { id: 'F', num: 'Finale', title: 'The Master Stamp', claim: 'Does the whole vault hold? Three rooms: the Dependency Map, the Master Stamp and the Open Problems Shelf.', meta: '3 rooms',
       lessons: ['The Dependency Map', 'The Master Stamp', 'Open Problems Shelf'], codes: '' }
   ];
+  /* M15a: the Finale rooms are labelled Room 1 to Room 3 */
   /* shelves with lessons built come from TPF_SHELVES; the drawers follow the last built shelf selected */
   var BUILT = g.TPF_SHELVES, PICK = 'tpf_hub_shelf';
   var cur = (function () { try { var v = sessionStorage.getItem(PICK); return BUILT[v] ? v : '1'; } catch (e) { return '1'; } })();
@@ -70,11 +71,11 @@
   function shelfState(id) {
     var list = lessonsOf(id), done = store.lessonsDone(id), todo = list.filter(function (l) { return !complete(l.k, id); })[0];
     var fresh = list.every(function (l) { return status(l.k, id).cls === 'new'; });
-    var name = 'SHELF ' + BUILT[id].roman;
+    var name = id === 'F' ? 'THE FINALE' : 'SHELF ' + BUILT[id].roman; /* M15a: the Finale is open on the Hub */
     return { done: done, total: list.length, todo: !!todo, k: todo ? todo.k : 1, cta: fresh ? 'OPEN ' + name + ' ▸' : todo ? 'CONTINUE ▸' : 'REVISIT ' + name + ' ▸' };
   }
   /* the first built shelf with a lesson or Forge Job still open */
-  function nextShelf() { return Object.keys(BUILT).sort().filter(function (id) { return !BUILT[id].optional && shelfState(id).todo; })[0] || '1'; }
+  function nextShelf() { return Object.keys(BUILT).sort().filter(function (id) { return id !== 'F' && !BUILT[id].optional && shelfState(id).todo; })[0] || Object.keys(BUILT).filter(function (id) { return id === 'F' && shelfState(id).todo; })[0] || '1'; }
 
   /* ---------- diagrams: computed geometry, 356x267, drawn 1:1. No pictures of people, no clip-art. ---------- */
   var DW = 356, DH = 267;
@@ -182,7 +183,7 @@
     var kids = [head];
     if (built) {
       var sh = BUILT[s.id], one = shelfState(s.id), list = lessonsOf(s.id);
-      kids = [h('div', { 'class': 'vhead' }, [head, btn('open-assay', g.TPFStageAssay.stamped(s.id) ? 'ASSAY ✓ STAMPED' : 'THE ASSAY ▸', function () { S.go('#/assay/' + s.id); }, { 'class': 'vassay' })])];
+      kids = [h('div', { 'class': 'vhead' }, [head, btn('open-assay', g.TPFStageAssay.stamped(s.id) ? (s.id === 'F' ? 'MASTER STAMP ✓' : 'ASSAY ✓ STAMPED') : s.id === 'F' ? 'THE MASTER STAMP ▸' : 'THE ASSAY ▸', function () { S.go('#/assay/' + s.id); }, { 'class': 'vassay' })])];
       kids.push(h('div', { 'class': 'vtop' }, [
         HEROES[s.id] ? h('img', { 'class': 'vhero', src: HEROES[s.id].img, alt: disp(HEROES[s.id].alt) }) : h('div', { 'class': 'vhero coded', html: sh.hero ? sh.hero(disp(sh.heroAlt || 'Nine brass gauges on the bench')) : sh.thumb(1, 336) }),
         h('div', { 'class': 'vinfo' }, [T('p', 'vclaim', s.claim),
@@ -193,7 +194,7 @@
         var st = status(l.k, s.id);
         return add(h('button', { type: 'button', 'data-act': 'lesson-' + l.k, onclick: function () { launch(l.k, s.id); } }), [
           l.img ? h('img', { src: l.img, alt: disp('Story picture for lesson ' + sh.roman + '.' + l.k) }) : h('span', { 'class': 'fprint', html: sh.thumb(l.k, 120) }),
-          T('span', 'lt', sh.roman + '.' + l.k + ' ' + l.title),
+          T('span', 'lt', (s.id === 'F' ? 'Room ' + l.k : sh.roman + '.' + l.k) + ' ' + l.title),
           h('span', { 'class': 'st ' + st.cls }, [h('i', { 'class': 'sdot ' + st.cls }), T('span', null, st.text)])
         ]);
       })));
@@ -232,12 +233,12 @@
       return btn('tab-' + t[0], t[1], function () { pick(t[0]); }, { role: 'tab', 'aria-selected': String(t[0] === cur) });
     }));
   }
-  function lessonTabs() { return lessonsOf(cur).map(function (l) { return [l.k, reg().roman + '.' + l.k]; }); }
-  function goLesson(k) { return btn('go-lesson', 'OPEN LESSON ' + reg().roman + '.' + k + ' ▸', function () { launch(k); }, { 'class': 'pri' }); }
+  function lessonTabs() { return lessonsOf(cur).map(function (l) { return [l.k, cur === 'F' ? 'Room ' + l.k : reg().roman + '.' + l.k]; }); }
+  function goLesson(k) { return btn('go-lesson', (cur === 'F' ? 'OPEN ROOM ' + k + ' ▸' : 'OPEN LESSON ' + reg().roman + '.' + k + ' ▸'), function () { launch(k); }, { 'class': 'pri' }); }
   function short(t) { return t.replace(/^(DEPRECATED|LEGEND):\s*/, ''); }
 
   S.modal('hub-codex', {
-    label: 'CODEX', get kicker() { return 'CODEX · Shelf ' + reg().roman; }, title: 'Plates and Definitions',
+    label: 'CODEX', get kicker() { return cur === 'F' ? 'CODEX · The Finale' : 'CODEX · Shelf ' + reg().roman; }, title: 'Plates and Definitions',
     render: function (cols) {
       cols.classList.add('browse');
       live(cols, function (draw) {
@@ -253,7 +254,7 @@
         ]);
         var right = h('div', {}, [T('p', 'ckind', c.kind), T('h3', 'ctitle', short(c.title))]);
         if (!store.cardOpen(c)) {
-          add(right, [T('p', 'empty', 'Sealed. Finish lesson ' + reg().roman + '.' + c.sub + ' (toy missions M1 to M3) to open this card.'), h('div', {}, [goLesson(c.sub)])]);
+          add(right, [T('p', 'empty', 'Sealed. Finish ' + (cur === 'F' ? 'Room ' : 'lesson ' + reg().roman + '.') + c.sub + ' (toy missions M1 to M3) to open this card.'), h('div', {}, [goLesson(c.sub)])]);
         } else {
           var body = h('div', { 'class': 'cbody' });
           if (tab === 'plate') add(body, [rich('p', null, c.plain), c.eq ? rich('div', 'formula', c.eq.replace(/<\/span>; <span/g, '</span><br><span')) : null]);
@@ -272,17 +273,17 @@
   });
 
   S.modal('hub-scrap', {
-    label: 'Scrap Heap', get kicker() { return 'Scrap Heap · Shelf ' + reg().roman; }, title: 'Pinned With Their Killers',
+    label: 'Scrap Heap', get kicker() { return cur === 'F' ? 'Scrap Heap · The Finale' : 'Scrap Heap · Shelf ' + reg().roman; }, title: 'Pinned With Their Killers',
     render: function (cols) {
       var pins = reg().pins, many = pins.length > 8, got = pinsGot(), halves = many ? [h('div'), h('div'), h('div')] : [h('div'), h('div')];
       var half = Math.ceil(pins.length / halves.length);
       cols.classList.toggle('three', many);
       pins.forEach(function (p, i) {
         var on = got.indexOf(p.n) >= 0;
-        var card = h('div', { 'class': 'pinc', 'data-pin': String(p.n) }, [T('p', 'ckind', 'Pin ' + p.n + ' · Lesson ' + reg().roman + '.' + p.lesson + (on ? ' · broken' : ''))]);
+        var card = h('div', { 'class': 'pinc', 'data-pin': String(p.n) }, [T('p', 'ckind', 'Pin ' + p.n + ' · ' + (cur === 'F' ? 'Room ' : 'Lesson ' + reg().roman + '.') + p.lesson + (on ? ' · broken' : ''))]);
         if (on) add(card, [T('p', 'claim', p.claim),
           h('p', {}, [h('b', { text: 'Killer: ' }), h('span', { 'data-tex': p.tex_killer, 'aria-label': disp(p.killer) })])]);
-        else card.appendChild(T('p', 'vmeta', 'Not yet broken. Break it in lesson ' + reg().roman + '.' + p.lesson + '.'));
+        else card.appendChild(T('p', 'vmeta', 'Not yet broken. Break it in ' + (cur === 'F' ? 'Room ' : 'lesson ' + reg().roman + '.') + p.lesson + '.'));
         halves[Math.floor(i / half)].appendChild(card);
       });
       add(cols, halves);
@@ -290,7 +291,7 @@
   });
 
   S.modal('hub-notes', {
-    label: 'Margin Notes', get kicker() { return 'Margin Notes · Shelf ' + reg().roman; }, title: 'In the Margins',
+    label: 'Margin Notes', get kicker() { return cur === 'F' ? 'Margin Notes · The Finale' : 'Margin Notes · Shelf ' + reg().roman; }, title: 'In the Margins',
     render: function (cols) {
       cols.classList.add('browse');
       live(cols, function (draw) {
@@ -308,21 +309,21 @@
         ]);
         var right = h('div');
         if (r) add(right, [T('p', 'ckind', r.tag), T('h3', 'ctitle', r.title), h('div', { 'class': 'cbody' }, [rich('p', null, r.html)])]);
-        else add(right, [T('p', 'empty', openNotes() ? 'Nothing found in lesson ' + reg().roman + '.' + st.sub + ' yet.' : 'No margin notes yet. They turn up as {{PLAYER}} works the toys and Forge Jobs.'), h('div', {}, [goLesson(st.sub)])]);
+        else add(right, [T('p', 'empty', openNotes() ? 'Nothing found in ' + (cur === 'F' ? 'Room ' : 'lesson ' + reg().roman + '.') + st.sub + ' yet.' : 'No margin notes yet. They turn up as {{PLAYER}} works the toys and Forge Jobs.'), h('div', {}, [goLesson(st.sub)])]);
         add(cols, [left, right]);
       });
     }
   });
 
   S.modal('hub-toys', {
-    label: 'Toys', get kicker() { return 'Toys · Shelf ' + reg().roman; }, title: 'Hands-on Gear',
+    label: 'Toys', get kicker() { return cur === 'F' ? 'Toys · The Finale' : 'Toys · Shelf ' + reg().roman; }, title: 'Hands-on Gear',
     render: function (cols) {
       var list = lessonsOf(cur), many = list.length > 6, halves = many ? [h('div'), h('div'), h('div')] : [h('div'), h('div')], half = Math.ceil(list.length / halves.length), id = cur;
       cols.classList.toggle('three', many);
       list.forEach(function (l, i) {
         var toy = store.lesson(l.k, id).toy || {}, n = ['M1', 'M2', 'M3'].filter(function (m) { return toy[m] && toy[m].done; }).length, stars = store.fieldStars(l.k, id);
         halves[Math.floor(i / half)].appendChild(h('div', { 'class': 'tcard' }, [
-          T('p', 'ckind', 'Lesson ' + reg().roman + '.' + l.k),
+          T('p', 'ckind', cur === 'F' ? 'Room ' + l.k : 'Lesson ' + reg().roman + '.' + l.k),
           T('h3', null, l.toy),
           h('div', { 'class': 'line2' }, [T('span', null, n + ' of 3 missions'), btn('toy-' + l.k, 'OPEN TOY ▸', function () { g.TPFStageLesson.open(l.k, 'toy', id); })]),
           T('p', 'vmeta', 'Forge Job: ' + l.job + ' · ' + '★★★'.slice(0, stars) + '☆☆☆'.slice(stars))
@@ -416,7 +417,7 @@
       ['scrap', 'scrap', 'Scrap Heap', reg().pins.length + ' pins'],
       ['notes', 'notes', 'Margin Notes', openNotes() ? openNotes() + ' found' : 'None yet'],
       ['toys', 'toys', 'Toys', lessonsOf(cur).length + ' benches'],
-      ['assay', 'assay', 'The Assay', g.TPFStageAssay.summary(cur)],
+      ['assay', 'assay', cur === 'F' ? 'Master Stamp' : 'The Assay', g.TPFStageAssay.summary(cur)],
       ['save', 'save', 'Save / Demo', mode === 'student' ? 'Demo is off' : mode === 'prof' ? 'Professor on' : 'Demo is on']
     ].map(function (d) {
       return h('button', { type: 'button', 'class': 'drawer ' + d[0] + (d[0] === 'save' && mode !== 'student' ? ' demo-on' : ''), 'data-act': 'drawer-' + d[0], 'data-opens': d[0] === 'assay' ? null : 'hub-' + d[0],
@@ -444,7 +445,7 @@
         plate(sel),
         h('div', { 'class': 'vdrawers' }, drawers())
       ]));
-      if (BUILT[sel.id]) S.board({ mode: 'action', text: (shelfState(sel.id).cta.indexOf('CONTINUE') === 0 ? 'Continue ' : 'Open ') + sel.num + ', ' + BUILT[sel.id].title + '.' });
+      if (BUILT[sel.id]) S.board({ mode: 'action', text: (shelfState(sel.id).cta.indexOf('CONTINUE') === 0 ? 'Continue ' : 'Open ') + (sel.id === 'F' ? 'the Finale' : sel.num) + ', ' + BUILT[sel.id].title + '.' });
       else S.board({ mode: 'hint', text: disp(sel.num + ' is not open yet. {{PLAYER}}’s next bench is Shelf ' + BUILT[nx].roman + '.') });
     }
   });

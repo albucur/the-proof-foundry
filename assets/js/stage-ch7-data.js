@@ -1,5 +1,6 @@
 /* The Proof Foundry · Shelf VII stage data (M12a): Clock Codes. Script: docs/CHAPTER-PLAN.md, Shelf VII.
-   {{PLAYER}} is filled in at render time. Every picture slot is a coded Chalk & Brass plate from stage-ch7-art.js (M12b adds painted plates). */
+   {{PLAYER}} is filled in at render time. M12b: painted 960x720 plates for the shelf opening, the closing and each lesson's first story panel (p1, also the Hub thumbnail);
+   every other picture slot stays a coded Chalk & Brass plate from stage-ch7-art.js. */
 (function (g) {
   'use strict';
   function T(t) { return '<span data-tex="' + t.replace(/"/g, '&quot;') + '"></span>'; }
@@ -7,7 +8,7 @@
     V = function (s) { return ['console', '', s]; }, A = function (s) { return ['archie', 'Archie', s]; };
   function panel(k, tag, alt, lines, cup) { return { id: 'ch7/f' + k + '/' + tag, svg: tag === 'h' ? 'h' + k : 'f' + k + tag, alt: alt, cup: !!cup, lines: lines }; }
   var opening = {
-    id: 'ch7/opening', svg: 'opening', alt: 'A great clock-dial vault with a gold key and an indigo key beside it.', cup: false,
+    id: 'ch7/opening', img: 'assets/art/ch7/ch7-opening.jpg', alt: 'The bright Clock Hall of the Foundry: a great brass clock-dial vault door stands slightly ajar, and a glowing gold key and a glowing indigo key stand on a pedestal; {{PLAYER}} points at the keys, Kit scratches his head, Iris holds a sealed letter with folded arms.', cup: false,
     kicker: 'Chapter VII opens', title: 'Clock Codes', claim: 'Remainders keep secrets.',
     lines: [
       V('SHELF VII · CLOCK CODES.'),
@@ -18,7 +19,7 @@
     ]
   };
   var closing = {
-    svg: 'closing', alt: 'The clock-dial vault unlocked, the gold key for anyone and the indigo key for one.',
+    img: 'assets/art/ch7/ch7-closing.jpg', alt: 'The brass clock-dial vault door swung open; Iris holds up the glowing indigo key, Kit proudly holds a medal and points at it, {{PLAYER}} thinks, chin on hand; an open brass lockbox and the gold key lie on the bench.',
     kicker: 'Chapter VII closes', title: 'Who holds the other key?',
     lines: [
       V('SHELF VII · Loops, digits, cycles and a lock.'),
@@ -39,10 +40,10 @@
       plate: { title: 'Congruence Respects + and ×', stmt: 'If ' + T('a\\equiv b') + ' and ' + T('c\\equiv d\\pmod n') + ', then ' + T('a+c\\equiv b+d') + ' and ' + T('ac\\equiv bd\\pmod n') + '.',
         proof: 'a ≡ b (mod n) means n divides a − b. The sum (a + c) − (b + d) = (a − b) + (c − d) is a sum of multiples of n. The product ac − bd = a(c − d) + d(a − b) is too. So both differences are divisible by n.' },
       panels: [opening,
-        panel(1, 'p1', 'Two drum loops on one timeline, seven beats against four.', [
+        Object.assign(panel(1, 'p1', 'A drum kit under a blank brass clock dial: {{PLAYER}} plays, two glowing loops of light, one gold and one indigo, cross one glowing timeline; Kit covers an ear under headphones, Iris rests a hand on the clock.', [
           K('Your loops keep crashing into each other.'),
           Me('One is 7 beats, the other 4.'),
-          I('Where does the short one land inside the long one?')]),
+          I('Where does the short one land inside the long one?')]), { img: 'assets/art/ch7/f1-thumb.jpg' }),
         panel(1, 'p2', 'A three-place dial for three forward lines taking turns.', [
           V('Three lines, one bench. They change in a ring.'),
           Me('Shift 7 is the same line as shift 1.'),
@@ -76,11 +77,11 @@
       plate: { title: 'Digit Sum and Alternating Sum', stmt: 'A number is congruent to its digit sum ' + T('\\pmod 9') + ', and to its alternating digit sum, taken from the right, ' + T('\\pmod{11}') + '.',
         proof: 'Write the number as d₀ + d₁·10 + d₂·10² + and onward. Mod 9, 10 ≡ 1, so every power of ten is 1 and only the digits remain. Mod 11, 10 ≡ −1, so the powers are +1, −1, +1, −1 from the right. Congruence respects + and × (VII.1), so the replacements are legal.' },
       panels: [
-        panel(2, 'p1', 'Four digit tiles under a question mark: a number trick with tiles.', [
+        Object.assign(panel(2, 'p1', 'Four blank brass tiles stand in slots on a bench; Kit performs a magic trick with a raised finger, {{PLAYER}} puzzles it out, Iris watches with folded arms.', [
           K('Pick a number. I know what 9 leaves of it.'),
           Me('5,214.'),
           K('Adding the digits... 12. So it leaves 3. Magic!'),
-          I('Magic is a proof you have not written.')]),
+          I('Magic is a proof you have not written.')]), { img: 'assets/art/ch7/f2-thumb.jpg' }),
         panel(2, 'p2', 'Digit tiles in slots, each above its power of ten and its weight of plus one.', [
           V('1000, 100, 10, 1. On a 9-clock each one is 1.'),
           Me('So each digit counts just once.'),
@@ -114,10 +115,10 @@
       plate: { title: 'Fermat’s Little Theorem', stmt: 'If ' + T('p') + ' is prime and ' + T('p') + ' does not divide ' + T('a') + ', then ' + T('a^{p-1}\\equiv 1\\pmod p') + '.',
         proof: 'Multiply 1, 2, …, p − 1 by a. No result is 0 mod p, and no two agree, because a can be cancelled mod a prime (Bezout, on the CODEX card). So the results are 1, …, p − 1 shuffled. Multiply each list together: a^(p−1)·(p−1)! ≡ (p−1)!. Cancel (p−1)!, factor by factor.' },
       panels: [
-        panel(3, 'p1', 'A seven-place dial with a star path through the first powers of three.', [
+        Object.assign(panel(3, 'p1', 'A brass gear-wheel dial with a glowing star path across its face; {{PLAYER}} turns its crank, Kit traces the star, Iris watches with folded arms.', [
           Me('Powers of 3 on a 7-clock: 3, 2, 6...'),
           K('...4, 5, 1, and 3 again. Coincidence?'),
-          I('Run it until it stops being one.')]),
+          I('Run it until it stops being one.')]), { img: 'assets/art/ch7/f3-thumb.jpg' }),
         panel(3, 'p2', 'The same dial after twenty hops: the same six places.', [
           Me('Twenty turns of the crank. Still the same six places.'),
           I('Only seven places exist. Why must it repeat?'),
@@ -151,10 +152,10 @@
       plate: { title: 'The Toy Lock Works', stmt: T('n=33=3\\times 11') + ', ' + T('e=3') + ', ' + T('d=7') + ': for every ' + T('m') + ' from 0 to 32, ' + T('(m^3)^7=m^{21}\\equiv m\\pmod{33}') + '.',
         proof: 'Note ed = 21 ≡ 1 (mod 20). Mod 3: if 3 divides m both sides are 0; otherwise m² ≡ 1, so m²⁰ ≡ 1 and m²¹ ≡ m. Mod 11: if 11 divides m both are 0; otherwise m¹⁰ ≡ 1, so m²⁰ ≡ 1 again. So 3 and 11 both divide m²¹ − m, hence 33 does. Real locks use enormous primes. That factoring their product is hard is believed, not proved.' },
       panels: [
-        panel(4, 'p1', 'An open lockbox with a gold public key; the private key is hidden.', [
+        Object.assign(panel(4, 'p1', 'Iris holds open a brass lockbox with a blank letter inside and a gold key on its front; {{PLAYER}} holds a glowing gold key, Kit peeks in, puzzled.', [
           I('Anyone may lock the box. Only I can open it.'),
           K('You handed out the lock and kept the key?'),
-          I('I handed out half of it.')]),
+          I('I handed out half of it.')]), { img: 'assets/art/ch7/f4-thumb.jpg' }),
         panel(4, 'p2', 'The box snapped shut: the message four locked into thirty-one.', [
           Me('Message 4. Cube it on a 33-clock: 64 leaves 31.'),
           V('Public key: 3 and 33. Shout it across the arena.'),
@@ -234,10 +235,10 @@
   ];
 
   var meta = [
-    { k: 1, title: 'Clock Arithmetic', toy: 'CLOCK DIAL', job: 'Light and Horn' },
-    { k: 2, title: 'Divisibility Tricks, Proved', toy: 'CLOCK DIAL digit machines', job: 'The Smudged Ticket' },
-    { k: 3, title: 'Fermat’s Repeating Clock', toy: 'CLOCK DIAL cycle tracer', job: 'Day 2026' },
-    { k: 4, title: 'A Secret Message for Iris', toy: 'CLOCK DIAL lockbox', job: 'Send “NET”' }
+    { k: 1, title: 'Clock Arithmetic', img: 'assets/art/ch7/f1-thumb.jpg', toy: 'CLOCK DIAL', job: 'Light and Horn' },
+    { k: 2, title: 'Divisibility Tricks, Proved', img: 'assets/art/ch7/f2-thumb.jpg', toy: 'CLOCK DIAL digit machines', job: 'The Smudged Ticket' },
+    { k: 3, title: 'Fermat’s Repeating Clock', img: 'assets/art/ch7/f3-thumb.jpg', toy: 'CLOCK DIAL cycle tracer', job: 'Day 2026' },
+    { k: 4, title: 'A Secret Message for Iris', img: 'assets/art/ch7/f4-thumb.jpg', toy: 'CLOCK DIAL lockbox', job: 'Send “NET”' }
   ];
   g.TPF_STAGE_CH7 = { opening: opening, closing: closing, lessons: lessons, meta: meta, cards: cards, records: records, pins: pins };
 })(window);

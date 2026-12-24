@@ -131,7 +131,13 @@ def lesson(pg, k, L, shot):
         kind = pg.get_attribute('.lsn', 'data-kind'); tag = '%s VII.%d beat %d %s' % (L, k, i + 1, kind)
         check(pg, tag); text += pg.inner_text('.lsn')
         if kind in ('story', 'opening', 'closing'):
-            ok(tag + ': coded plate, no raster art', pg.locator('.lplate svg').count() == 1 and pg.locator('img.lart').count() == 0)
+            painted = 'ch7-opening.jpg' if kind == 'opening' else 'ch7-closing.jpg' if kind == 'closing' else 'f%d-thumb.jpg' % k if i == (1 if k == 1 else 0) else None
+            if painted:  # M12b: shelf opening, closing and each lesson's first story panel are painted 960x720 plates
+                ok(tag + ': painted plate ' + painted, pg.locator('.lview img.lart').count() == 1 and pg.locator('.lplate').count() == 0
+                   and pg.evaluate("document.querySelector('.lview img.lart').getAttribute('src')") == 'assets/art/ch7/' + painted
+                   and pg.evaluate("(() => { const i = document.querySelector('.lview img.lart'); return i.complete && i.naturalWidth === 960 && i.naturalHeight === 720; })()"))
+            else:
+                ok(tag + ': coded plate, no raster art', pg.locator('.lplate svg').count() == 1 and pg.locator('img.lart').count() == 0)
             cup = pg.locator('[data-act="cup"]')
             if cup.count(): cup.click(); ok(tag + ': coffee cup saved', pg.evaluate("TPF.store.hasCup('ch7/f4/h')"))
         elif kind == 'toy':
@@ -166,7 +172,9 @@ def run(br, base, w, h, shots):
     # ---- hub ----
     act(pg, 'shelf-7')
     ok(L + ': Shelf VII open and launchable', pg.locator('.vlessons button').count() == 4 and pg.locator('.vlock').count() == 0 and pg.locator('[data-act="open-shelf"]').is_enabled())
-    ok(L + ': Shelf VII hub shows coded hero and 4 coded thumbnails', pg.locator('.vhero.coded svg').count() == 1 and pg.locator('.vlessons .fprint svg').count() == 4 and pg.locator('#stage .vlessons img, #stage img.vhero').count() == 0)
+    ok(L + ': Shelf VII hub shows the painted opening plate and 4 painted thumbnails', pg.get_attribute('img.vhero', 'src').endswith('assets/art/ch7/ch7-opening.jpg')
+       and pg.evaluate("[...document.querySelectorAll('.vlessons img')].map(i => i.getAttribute('src'))") == ['assets/art/ch7/f%d-thumb.jpg' % j for j in range(1, 5)]
+       and pg.evaluate("[...document.querySelectorAll('#stage img.vhero,#stage .vlessons img')].every(i => i.complete && i.naturalWidth === 960 && i.naturalHeight === 720 && Math.abs((i.clientWidth - parseFloat(getComputedStyle(i).paddingLeft) * 2) / (i.clientHeight - parseFloat(getComputedStyle(i).paddingTop) * 2) - 4 / 3) < 0.02)"))
     ok(L + ': 0 of 5 to start', '0 of 4' in pg.inner_text('.vplate'))
     subs = pg.locator('.drawer .d-sub').all_inner_texts()
     ok(L + ': drawers follow Shelf VI', subs[:5] == ['16 cards', '5 pins', 'None yet', '4 benches', '32 items ready'], subs)

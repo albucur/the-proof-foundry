@@ -1,6 +1,6 @@
 /* The Proof Foundry · Shelf VII coded plates and figures (M12a): Clock Codes. Exact Chalk & Brass SVG only: no figures of people, no cartoons.
    Every residue, hop, weight and lock value is computed. TPF_CH7_ART.fig holds the pure builders (shared by plates, toys, pop-ups,
-   Bench Demos and Forge figures). M12b adds the painted shelf opening, closing and lesson thumbnails. */
+   Bench Demos and Forge figures). M12b: the shelf opening, the closing and each lesson's p1 (also the Hub thumbnail) are painted 960x720 plates; these coded plates serve every other picture slot. */
 (function (g) {
   'use strict';
   var F = g.TPF_CH3_ART.fig, R = F.R, L = F.L, C = F.C, P = F.P, Tx = F.Tx, svg = F.svg, fx = F.fx;

@@ -1,6 +1,6 @@
 /* The Proof Foundry · Shelf IV coded plates and figures (M9a): exact Chalk & Brass SVG only. No figures of people, no cartoons.
    Every point is computed: angles and lengths on the picture are the true ones. TPF_CH4_ART.fig holds the pure builders
-   (shared by plates, toys, pop-ups, Bench Demos and Forge figures). M9b adds painted opening, closing and thumbnail plates. */
+   (shared by plates, toys, pop-ups, Bench Demos and Forge figures). M9b: the shelf opening, the closing and each lesson's p1 (also the Hub thumbnail) are painted 960x720 plates; these coded plates serve every other picture slot. */
 (function (g) {
   'use strict';
   var F = g.TPF_CH3_ART.fig, el = F.el, R = F.R, L = F.L, C = F.C, P = F.P, Tx = F.Tx, poly = F.poly, svg = F.svg, fx = F.fx;

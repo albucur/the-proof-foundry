@@ -1,5 +1,6 @@
 /* The Proof Foundry · Shelf IV stage data (M9a): One Clever Line. Script: docs/CHAPTER-PLAN.md, Shelf IV.
-   {{PLAYER}} is filled in at render time. Every picture is an exact coded plate from stage-ch4-art.js (M9b paints opening, closing, thumbnails). */
+   {{PLAYER}} is filled in at render time. M9b: painted 960x720 plates for the shelf opening, the closing and each lesson's first story panel (p1, also the Hub thumbnail);
+   every other picture slot stays a coded Chalk & Brass plate from stage-ch4-art.js. */
 (function (g) {
   'use strict';
   function T(t) { return '<span data-tex="' + t.replace(/"/g, '&quot;') + '"></span>'; }
@@ -7,7 +8,7 @@
     V = function (s) { return ['console', '', s]; }, A = function (s) { return ['archie', 'Archie', s]; }, Fk = function (s) { return ['faker', 'Diagram-Faker', s]; };
   function panel(k, tag, alt, lines, cup) { return { id: 'ch4/f' + k + '/' + tag, svg: tag === 'h' ? 'h' + k : 'f' + k + tag, alt: alt, cup: !!cup, lines: lines }; }
   var opening = {
-    id: 'ch4/opening', svg: 'opening', alt: 'A triangle with one gold line through its top vertex, parallel to its base.', cup: false,
+    id: 'ch4/opening', img: 'assets/art/ch4/ch4-opening.jpg', alt: 'The bright Construction hall of the Foundry: Kit holds a folded paper triangle, {{PLAYER}} finishes one glowing line through the top corner of a brass triangle, parallel to its base, Iris watches with folded arms.', cup: false,
     kicker: 'Chapter IV opens', title: 'One Clever Line', claim: 'One auxiliary object cracks it.',
     lines: [
       V('SHELF IV · ONE CLEVER LINE.'),
@@ -18,7 +19,7 @@
     ]
   };
   var closing = {
-    svg: 'closing', alt: 'A seventeen-pointed gold star inside a chalk circle.',
+    img: 'assets/art/ch4/ch4-closing.jpg', alt: 'The Construction hall in warm light: Iris, {{PLAYER}} and Kit at the bench beside a finished compass-and-straightedge drawing of a gold star inside a circle.',
     kicker: 'Chapter IV closes', title: 'Which line, and why that one?',
     lines: [
       V('SHELF IV · Five plates, each opened by something nobody drew at first.'),
@@ -42,10 +43,10 @@
       plate: { title: 'Angle Sum', stmt: 'The three angles of a flat triangle add to ' + T('180^\\circ') + '. An exterior angle equals the two remote interior angles.',
         proof: 'Through the top vertex draw the line parallel to the base. Alternate angles copy the two base angles beside the top one, and the three lie along one straight line. This uses the parallel postulate (IOU: lesson V.4 shows what happens on a sphere). The exterior angle and the top angle also make a straight line, so it equals the other two.' },
       panels: [opening,
-        panel(1, 'p1', 'A perfectly equilateral triangle marked 60 degrees at every corner.', [
+        Object.assign(panel(1, 'p1', 'A chalk triangle with one glowing line through its top corner, parallel to its base; Kit holds scissors and torn paper, {{PLAYER}} draws, Iris watches dryly.', [
           Fk('A perfectly ordinary triangle. Any triangle. Trust the drawing.'),
           K('Sixty, sixty, sixty. I have a new law!'),
-          I('Ordinary triangles are never that tidy.')]),
+          I('Ordinary triangles are never that tidy.')]), { img: 'assets/art/ch4/f1-thumb.jpg' }),
         panel(1, 'p2', 'Three torn paper corners laid side by side on a straight line.', [
           K('I tore off the corners. They make a straight line. So it’s proved.'),
           I('For that triangle. With those scissors.'),
@@ -81,11 +82,11 @@
       plate: { title: 'Parallel Cut and Scaling', stmt: 'A line parallel to one side of a triangle divides the other two sides in the same ratio. Scale every length by ' + T('k') + ': areas scale by ' + T('k^2') + ', volumes by ' + T('k^3') + '.',
         proof: 'Let DE be parallel to BC. Triangles BDE and CDE stand on DE between the same parallels, so their areas are equal. Triangles ADE and BDE share a height from E, so their areas are as AD to DB; on the other side they are as AE to EC (Euclid VI.2). So AD/DB = AE/EC, and triangles with the same angles have proportional sides (AA similarity).' },
       panels: [
-        panel(2, 'p1', 'A tall light pole and its long shadow across a lot.', [
+        Object.assign(panel(2, 'p1', 'A tall brass pole and a short brass staff cast shadows across a sunny courtyard; Kit holds a rod, {{PLAYER}} paces the long shadow, Iris watches the shadows.', [
           V('The arena light pole cannot be climbed. Its shadow can be paced.'),
           Me('My shadow and its shadow are cast by the same sun.'),
           K('I will climb it anyway.'),
-          I('You will pace.')]),
+          I('You will pace.')]), { img: 'assets/art/ch4/f2-thumb.jpg' }),
         panel(2, 'p2', 'Nested brass triangles, one inside another.', [
           A('Slide them like a telescope. Same corners every time.'),
           Me('Twice as long on every side.'),
@@ -121,10 +122,10 @@
       plate: { title: 'Inscribed Angle and Thales', stmt: 'An angle at the circle is half the central angle on the same arc. So the angle in a semicircle is ' + T('90^\\circ') + ', and a right angle on the circle cuts off a diameter.',
         proof: 'Draw the radius to the vertex P. It makes two isosceles triangles, each with equal base angles, and each exterior angle at O is twice the angle at P on that side. Centre inside the angle: add. Outside: subtract. On a side: one triangle does it. A half circle has central angle 180°, so the angle is 90°. Converse: the central angle on the same arc is then 180°, so the chord passes through O.' },
       panels: [
-        panel(3, 'p1', 'A face-off circle with two wrong guesses for its centre.', [
+        Object.assign(panel(3, 'p1', 'A face-off circle on the ice; Kit kneels guessing its centre, {{PLAYER}} sets a brass carpenter square on the circle, Iris watches from behind the boards.', [
           K('Centre ice. I will find it by eye.'),
           V('Two guesses. Two different centres.'),
-          I('The circle knows where it is. Ask it properly.')]),
+          I('The circle knows where it is. Ask it properly.')]), { img: 'assets/art/ch4/f3-thumb.jpg' }),
         panel(3, 'p2', 'A carpenter square with its corner on the circle and both arms crossing it.', [
           Me('Carpenter’s square. Corner on the paint, arms across the circle.'),
           V('Mark where each arm crosses.'),
@@ -161,11 +162,11 @@
       plate: { title: 'Reflection Principle', stmt: 'The shortest path from A to the wall and on to B is found by reflecting B in the wall. At the best point both pieces make equal angles with the wall.',
         proof: 'A reflection keeps lengths, so the path A to H to B is as long as A to H to B′. Among all paths from A to B′ the straight segment is shortest (triangle inequality, IOU). It crosses the wall at the best H, where the vertical angles are equal, and the mirror carries one of them to the other side of B’s path.' },
       panels: [
-        panel(4, 'p1', 'A puck banked off the boards toward a teammate’s stick.', [
+        Object.assign(panel(4, 'p1', 'On the rink, {{PLAYER}} and Kit face each other across a puck with glowing lines between them, a brass mirror panel on the boards behind; Iris watches with folded arms.', [
           V('Bank a pass off the boards. Where must it hit for the shortest path?'),
           Me('Somewhere between us.'),
           K('Obviously the middle. It is the fairest.'),
-          I('Ice is not interested in fairness.')]),
+          I('Ice is not interested in fairness.')]), { img: 'assets/art/ch4/f4-thumb.jpg' }),
         panel(4, 'p2', 'A second rink reflected behind the boards, with the target mirrored.', [
           A('Look through the boards, my friend. A ghost rink.'),
           Me('My teammate is in there, the same distance behind the wall.'),
@@ -200,11 +201,11 @@
       plate: { title: 'Three Constructions', stmt: 'Two circles give an equilateral triangle. The points equidistant from A and B are the perpendicular bisector of AB. Bisecting the 60° angle gives 30°.',
         proof: 'Both circles have radius AB, so a crossing point is AB from A and from B: three equal sides (Euclid I.1). Each crossing is equidistant from A and B; if P is equidistant, the triangles PMA and PMB (M the midpoint) match by three sides (IOU: SSS), so the angle at M is right. The same three sides argument shows the angle bisector halves its angle.' },
       panels: [
-        panel(5, 'p1', 'Two points and a segment, with no measuring tools.', [
+        Object.assign(panel(5, 'p1', 'A drafting canvas with two pins and a segment; Iris holds up a protractor, {{PLAYER}} holds a brass drawing compass, Kit looks on sheepishly.', [
           V('Iris confiscates the protractor.'),
           I('Compass. Straightedge. Nothing with numbers on it.'),
           K('Cruel. Also illegal in several countries.'),
-          Me('Then the circles will have to do the measuring.')]),
+          Me('Then the circles will have to do the measuring.')]), { img: 'assets/art/ch4/f5-thumb.jpg' }),
         panel(5, 'p2', 'Two equal circles and the triangle joining the centres to a crossing.', [
           A('Two circles, each through the other’s centre.'),
           Me('The crossing is one radius from both. Three equal sides.'),
@@ -282,11 +283,11 @@
   ];
 
   var meta = [
-    { k: 1, title: 'One Parallel Line', toy: 'CANVAS · One Line', job: 'The Stick Lie' },
-    { k: 2, title: 'Same Shape, New Size', toy: 'SHADOW and CONE', job: 'Cut the Angle' },
-    { k: 3, title: 'Thales and the Inscribed Angle', toy: 'BRASS HOOP', job: 'Centre Ice' },
-    { k: 4, title: 'Heron’s Mirror', toy: 'MIRROR RINK', job: 'The Bank Pass' },
-    { k: 5, title: 'Compass Only', toy: 'CANVAS · Compass', job: 'The Logo Template' }
+    { k: 1, title: 'One Parallel Line', img: 'assets/art/ch4/f1-thumb.jpg', toy: 'CANVAS · One Line', job: 'The Stick Lie' },
+    { k: 2, title: 'Same Shape, New Size', img: 'assets/art/ch4/f2-thumb.jpg', toy: 'SHADOW and CONE', job: 'Cut the Angle' },
+    { k: 3, title: 'Thales and the Inscribed Angle', img: 'assets/art/ch4/f3-thumb.jpg', toy: 'BRASS HOOP', job: 'Centre Ice' },
+    { k: 4, title: 'Heron’s Mirror', img: 'assets/art/ch4/f4-thumb.jpg', toy: 'MIRROR RINK', job: 'The Bank Pass' },
+    { k: 5, title: 'Compass Only', img: 'assets/art/ch4/f5-thumb.jpg', toy: 'CANVAS · Compass', job: 'The Logo Template' }
   ];
   g.TPF_STAGE_CH4 = { opening: opening, closing: closing, lessons: lessons, meta: meta, cards: cards, records: records, pins: pins };
 })(window);

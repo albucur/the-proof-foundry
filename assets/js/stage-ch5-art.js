@@ -1,6 +1,6 @@
 /* The Proof Foundry · Shelf V coded plates and figures (M10a): The Spinning Circle. Exact Chalk & Brass SVG only: no figures of people, no cartoons.
    Every point is computed, so shadows, waves, arcs and spherical triangles on screen are the true ones. TPF_CH5_ART.fig holds the pure builders
-   (shared by plates, toys, pop-ups, Bench Demos and Forge figures). M10b replaces the opening, closing and each lesson's p1 with painted plates. */
+   (shared by plates, toys, pop-ups, Bench Demos and Forge figures). M10b: the shelf opening, the closing and each lesson's p1 (also the Hub thumbnail) are painted 960x720 plates; these coded plates serve every other picture slot. */
 (function (g) {
   'use strict';
   var F = g.TPF_CH3_ART.fig, el = F.el, R = F.R, L = F.L, C = F.C, P = F.P, Tx = F.Tx, poly = F.poly, svg = F.svg, fx = F.fx;

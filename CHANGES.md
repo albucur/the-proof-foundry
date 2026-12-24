@@ -1,7 +1,8 @@
 # CHANGES
 
 ## v2.0.0-alpha — Chalk & Brass stage cutover (2026-12-24; not yet published)
-- **M10a, Shelf V (The Spinning Circle):** five lessons (V.1 to V.5, V.5 being the BONUS: lesson; spherical triangles in V.4) with story, toys, explanation pop-ups, Bench Demos, Forge Jobs, 16 CODEX cards, 6 pins (34 to 39), 5 margin notes and a 32-item Assay (#/assay/5). Coded SVG plates only (painted art to follow). New tools/test_stage_m10a.py; verify_math covers Shelf V.
+- **M10b, Shelf V painted art:** opening, closing and 5 lesson thumbnail plates at 960x720 (V.4 shows a brass armillary globe with a curved spherical triangle). Wired into the Shelf V hub, opening, closing and each lesson's first story panel; sw.js precaches all 7. Only Avi, Iris and Kit are shown. Not committed or published.
+- **M10a, Shelf V (The Spinning Circle):** five lessons (V.1 to V.5, V.5 being the BONUS: lesson; spherical triangles in V.4) with story, toys, explanation pop-ups, Bench Demos, Forge Jobs, 16 CODEX cards, 6 pins (34 to 39), 5 margin notes and a 32-item Assay (#/assay/5). Coded SVG plates only (painted art added in M10b). New tools/test_stage_m10a.py; verify_math covers Shelf V.
 - **M9b, Shelf IV painted art:** opening, closing and 5 lesson thumbnail plates at 960x720.
 - **M9a, Shelf IV (One Clever Line):** five lessons (IV.1 to IV.5) with story, toys, explanation pop-ups, Bench Demos, Forge Jobs, 16 CODEX cards, 6 pins, 5 margin notes and a 32-item Assay (#/assay/4). Coded SVG plates only (painted art to follow). New tools/test_stage_m9a.py; verify_math covers Shelf IV.
 - **M8b, Shelf III painted art:** opening, closing and 4 lesson thumbnail plates at 960x720.

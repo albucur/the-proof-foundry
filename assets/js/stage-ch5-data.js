@@ -1,5 +1,6 @@
 /* The Proof Foundry · Shelf V stage data (M10a): The Spinning Circle. Script: docs/CHAPTER-PLAN.md, Shelf V.
-   {{PLAYER}} is filled in at render time. Every picture is a coded Chalk & Brass plate from stage-ch5-art.js; M10b adds the painted plates. */
+   {{PLAYER}} is filled in at render time. M10b: painted 960x720 plates for the shelf opening, the closing and each lesson's first story panel (p1, also the Hub thumbnail);
+   every other picture slot stays a coded Chalk & Brass plate from stage-ch5-art.js. */
 (function (g) {
   'use strict';
   function T(t) { return '<span data-tex="' + t.replace(/"/g, '&quot;') + '"></span>'; }
@@ -7,7 +8,7 @@
     V = function (s) { return ['console', '', s]; }, A = function (s) { return ['archie', 'Archie', s]; };
   function panel(k, tag, alt, lines, cup) { return { id: 'ch5/f' + k + '/' + tag, svg: tag === 'h' ? 'h' + k : 'f' + k + tag, alt: alt, cup: !!cup, lines: lines }; }
   var opening = {
-    id: 'ch5/opening', svg: 'opening', alt: 'A brass arm on a circle, its tip at 200 degrees, throwing one shadow on a wall and one on the floor.', cup: false,
+    id: 'ch5/opening', img: 'assets/art/ch5/ch5-opening.jpg', alt: 'The bright Hall of Wheels of the Foundry: Kit holds a paper triangle, puzzled, {{PLAYER}} turns the brass arm of a glowing brass wheel, Iris watches with folded arms.', cup: false,
     kicker: 'Chapter V opens', title: 'The Spinning Circle', claim: 'Trig is a spinning vector.',
     lines: [
       V('SHELF V · THE SPINNING CIRCLE.'),
@@ -18,7 +19,7 @@
     ]
   };
   var closing = {
-    svg: 'closing', alt: 'One full turn of the circle unrolled into a sine wave.',
+    img: 'assets/art/ch5/ch5-closing.jpg', alt: 'The Hall of Wheels in warm light: Iris, {{PLAYER}} and a delighted Kit beside a brass wheel that unrolls into a glowing ribbon of light rising and falling like a wave, a brass armillary globe on the bench.',
     kicker: 'Chapter V closes', title: 'What else goes round?',
     lines: [
       V('SHELF V · One circle: shadows, waves, corners, globes and turns.'),
@@ -41,10 +42,10 @@
       plate: { title: 'The Unit Circle', stmt: 'For any angle, the tip of a radius 1 arm sits at ' + T('(\\cos\\theta,\\ \\sin\\theta)') + ', and ' + T('\\sin^2\\theta+\\cos^2\\theta=1') + '.',
         proof: 'This is how we define cos and sin for every angle. From 0° to 90° it agrees with opposite over hypotenuse, because similar triangles make those ratios free of size (lesson IV.2). The two shadows are the legs of a right triangle whose hypotenuse is the radius 1, so Pythagoras gives the identity. When a shadow is zero the identity reads 1 = 1.' },
       panels: [opening,
-        panel(1, 'p1', 'A stick tip circling a practice pad, with its height and side shadows.', [
+        Object.assign(panel(1, 'p1', 'A drumstick pivoted on a practice pad swings round, leaving a glowing circle; Kit raises a finger, {{PLAYER}} holds the other stick, Iris watches sceptically.', [
           V('A drumstick tip circles a practice pad.'),
           K('Sine is opposite over hypotenuse.'),
-          I('Opposite what? The angle is 200.')]),
+          I('Opposite what? The angle is 200.')]), { img: 'assets/art/ch5/f1-thumb.jpg' }),
         panel(1, 'p2', 'The arm past 90 degrees, at 130 degrees.', [
           Me('Past 90° the right triangle cannot hold the angle.'),
           K('Then sine retires at 90.'),
@@ -80,11 +81,11 @@
       plate: { title: 'Radians and Phase', stmt: 'One radian is the angle that cuts an arc one radius long, so arc length is ' + T('r\\theta') + '. A full turn is ' + T('2\\pi') + ' radians, and ' + T('\\cos\\theta=\\sin(\\theta+90^\\circ)') + '.',
         proof: 'Arc length grows in step with the angle, and one radian gives one radius, so θ radians give r θ. The whole circumference is 2πr (IOU: π is circumference over diameter, the same for all circles; revisited in IX.3). Phase: turning the arm a further 90° sends the point (cos θ, sin θ) to (−sin θ, cos θ), so the new height is cos θ.' },
       panels: [
-        panel(2, 'p1', 'The circle unrolling into a wave.', [
+        Object.assign(panel(2, 'p1', 'A brass wheel unrolls into a glowing ribbon of light across the floor; Kit points at the wheel, {{PLAYER}} walks along the ribbon, Iris watches with folded arms.', [
           V('Unroll the circle into a ribbon. What does the shadow draw?'),
           K('A circle.'),
           I('Watch the wall, not your wishes.'),
-          Me('A wave. It climbs, falls, and comes back.')]),
+          Me('A wave. It climbs, falls, and comes back.')]), { img: 'assets/art/ch5/f2-thumb.jpg' }),
         panel(2, 'p2', 'A rotating arena display seat rising on its wheel.', [
           K('I am aboard the rotating display seat. Strictly for science.'),
           Me('Your height is a wave too: it starts at the bottom.'),
@@ -118,11 +119,11 @@
       plate: { title: 'Laws of Cosines and Sines', stmt: T('c^2=a^2+b^2-2ab\\cos C') + ' and ' + T('\\dfrac{a}{\\sin A}=\\dfrac{b}{\\sin B}=\\dfrac{c}{\\sin C}') + '.',
         proof: 'Put C at the origin and A on the axis at (b, 0). By V.1, B = (a cos C, a sin C). The distance formula gives c² = (a cos C − b)² + a² sin² C = a² + b² − 2ab cos C. Sines: the height on side b is a sin C, so the area is ½ab sin C. The same area is ½bc sin A and ½ca sin B. Divide by ½abc.' },
       panels: [
-        panel(3, 'p1', 'A shooter at a sharp side angle to the net, seen from above.', [
+        Object.assign(panel(3, 'p1', 'On the rink, {{PLAYER}} faces the empty goal from a sharp side angle, glowing lines running from the puck to both posts; Kit holds a set square, Iris watches with folded arms.', [
           V('A shooter wants the widest look at the net.'),
           Me('The angle at him is not 90°.'),
           K('Pythagoras will handle it.'),
-          I('Pythagoras is sulking. He only does right angles.')]),
+          I('Pythagoras is sulking. He only does right angles.')]), { img: 'assets/art/ch5/f3-thumb.jpg' }),
         panel(3, 'p2', 'The same net seen from straight ahead.', [
           Me('Straight on, the net looks wider.'),
           V('A goalie cuts the angle by coming out along your line.'),
@@ -157,10 +158,10 @@
       plate: { title: 'Girard’s Theorem', stmt: 'On a sphere of radius R, a spherical triangle has area ' + T('R^2\\,(\\alpha+\\beta+\\gamma-\\pi)') + ', angles in radians. So its angle sum always exceeds ' + T('180^\\circ') + '.',
         proof: 'Two great circles bound a lune and its twin; with angle α they cover the share α/π of the sphere. The three pairs of lunes at the three corners cover the whole sphere once, except that the triangle and its mirror copy are each covered three times. So 4R²(α+β+γ) = 4πR² + 4·area. Divide by 4. (IOU: the sphere’s area 4πR², repaid in IX.3.) The area is positive, so the sum exceeds π. The rules did not change: the surface did, and straight now means a great-circle arc.' },
       panels: [
-        panel(4, 'p1', 'A globe with a gold triangle that has three right angles.', [
+        Object.assign(panel(4, 'p1', 'A glowing brass armillary globe with a curved spherical triangle drawn in light; Iris finishes the last arc, Kit peers at a protractor, {{PLAYER}} looks on amazed.', [
           V('Iris draws on a great globe: three right angles.'),
           K('Impossible. That is 270.'),
-          I('And yet, there it is.')]),
+          I('And yet, there it is.')]), { img: 'assets/art/ch5/f4-thumb.jpg' }),
         panel(4, 'p2', 'The same globe turned.', [
           K('I checked my protractor for faults. It is innocent.'),
           Me('The protractor is fine. The surface is curved.'),
@@ -194,10 +195,10 @@
       plate: { title: 'Multiplying by i Is a Quarter Turn', stmt: T('i(a+bi)=-b+ai') + ', which is the point (a, b) turned 90° about the origin.',
         proof: 'Multiply out and use i² = −1: i(a + bi) = ai + bi² = −b + ai. The point (a, b) goes to (−b, a): the two legs of its right triangle swap places and one changes sign, which is exactly a quarter turn anticlockwise. Four turns return home.' },
       panels: [
-        panel(5, 'p1', 'A brass dial with a puck marker at 3.', [
+        Object.assign(panel(5, 'p1', 'A round brass dial with crossed axes and a puck marker; {{PLAYER}} turns the puck, Kit dances with delight, Iris stands with folded arms.', [
           V('Bombelli’s impossible numbers are back.'),
           K('They want a dance floor.'),
-          I('Give them one. Right is 1. Up is i.')]),
+          I('Give them one. Right is 1. Up is i.')]), { img: 'assets/art/ch5/f5-thumb.jpg' }),
         panel(5, 'p2', 'The marker turned a quarter turn to 3i.', [
           Me('Multiply 3 by i and I get 3i.'),
           V('The puck moves from the right to the top: a quarter turn, like a pivot on skates.')]),
@@ -277,11 +278,11 @@
   ];
 
   var meta = [
-    { k: 1, title: 'Shadows of a Spinning Stick', toy: 'WAVE SPINNER', job: 'Stick Height' },
-    { k: 2, title: 'Unrolling the Wave', toy: 'UNROLL and GRAPH PRESS', job: 'The Scoreboard Wheel' },
-    { k: 3, title: 'The Bent Pythagoras', toy: 'HINGE BRIDGE', job: 'The Shooting Angle' },
-    { k: 4, title: 'Triangles That Break 180°', toy: 'GLOBE DRAFTER', job: 'Two Meridians' },
-    { k: 5, title: 'BONUS: Numbers That Turn', toy: 'QUARTER-TURN DIAL', job: 'The Dial' }
+    { k: 1, title: 'Shadows of a Spinning Stick', img: 'assets/art/ch5/f1-thumb.jpg', toy: 'WAVE SPINNER', job: 'Stick Height' },
+    { k: 2, title: 'Unrolling the Wave', img: 'assets/art/ch5/f2-thumb.jpg', toy: 'UNROLL and GRAPH PRESS', job: 'The Scoreboard Wheel' },
+    { k: 3, title: 'The Bent Pythagoras', img: 'assets/art/ch5/f3-thumb.jpg', toy: 'HINGE BRIDGE', job: 'The Shooting Angle' },
+    { k: 4, title: 'Triangles That Break 180°', img: 'assets/art/ch5/f4-thumb.jpg', toy: 'GLOBE DRAFTER', job: 'Two Meridians' },
+    { k: 5, title: 'BONUS: Numbers That Turn', img: 'assets/art/ch5/f5-thumb.jpg', toy: 'QUARTER-TURN DIAL', job: 'The Dial' }
   ];
   g.TPF_STAGE_CH5 = { opening: opening, closing: closing, lessons: lessons, meta: meta, cards: cards, records: records, pins: pins };
 })(window);

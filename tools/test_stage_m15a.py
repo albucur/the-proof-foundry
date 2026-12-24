@@ -164,7 +164,13 @@ def room(pg, k, L, shot):
         kind = pg.get_attribute('.lsn', 'data-kind'); tag = '%s Room %d beat %d %s' % (L, k, i + 1, kind)
         check(pg, tag); text += pg.inner_text('.lsn')
         if kind in ('story', 'opening', 'closing'):
-            ok(tag + ': coded plate, no raster art', pg.locator('.lplate svg').count() == 1 and pg.locator('img.lart').count() == 0)
+            painted = 'chF-opening.jpg' if kind == 'opening' else 'chF-closing.jpg' if kind == 'closing' else 'f%d-thumb.jpg' % k if i == (1 if k == 1 else 0) else None
+            if painted:  # M15b: the Finale opening, closing and each room's first story panel are painted 960x720 plates
+                ok(tag + ': painted plate ' + painted, pg.locator('.lview img.lart').count() == 1 and pg.locator('.lplate').count() == 0
+                   and pg.evaluate("document.querySelector('.lview img.lart').getAttribute('src')") == 'assets/art/chF/' + painted
+                   and pg.evaluate("(() => { const i = document.querySelector('.lview img.lart'); return i.complete && i.naturalWidth === 960 && i.naturalHeight === 720; })()"))
+            else:
+                ok(tag + ': coded plate, no raster art', pg.locator('.lplate svg').count() == 1 and pg.locator('img.lart').count() == 0)
         elif kind == 'toy':
             if k == 1:
                 map_toy(pg, L, shot); popup(pg, L, shot)
@@ -196,7 +202,9 @@ def run(br, base, w, h, shots):
 
     act(pg, 'shelf-F')
     ok(L + ': the Finale is open on the Hub with its three rooms', pg.locator('.vlessons button').count() == 3 and pg.locator('.vlock').count() == 0 and pg.locator('[data-act="open-shelf"]').is_enabled())
-    ok(L + ': coded Chalk & Brass hero and thumbnails', pg.locator('.vhero.coded svg').count() == 1 and pg.locator('.vlessons svg').count() == 3)
+    ok(L + ': the Finale hub shows the painted opening plate and 3 painted thumbnails', pg.get_attribute('img.vhero', 'src').endswith('assets/art/chF/chF-opening.jpg')
+       and pg.evaluate("[...document.querySelectorAll('.vlessons img')].map(i => i.getAttribute('src'))") == ['assets/art/chF/f%d-thumb.jpg' % j for j in range(1, 4)]
+       and pg.evaluate("[...document.querySelectorAll('#stage img.vhero,#stage .vlessons img')].every(i => i.complete && i.naturalWidth === 960 && i.naturalHeight === 720 && Math.abs((i.clientWidth - parseFloat(getComputedStyle(i).paddingLeft) * 2) / (i.clientHeight - parseFloat(getComputedStyle(i).paddingTop) * 2) - 4 / 3) < 0.02)"))
     ok(L + ': Hub button says THE MASTER STAMP', 'MASTER STAMP' in pg.inner_text('[data-act="open-assay"]'))
     ok(L + ': 0 of 3 to start', '0 of 3' in pg.inner_text('.vplate'))
     subs = pg.locator('.drawer .d-sub').all_inner_texts()

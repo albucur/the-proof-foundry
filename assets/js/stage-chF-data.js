@@ -1,6 +1,7 @@
 /* The Proof Foundry · Finale stage data (M15a): The Dependency Map, The Master Stamp and the Open Problems Shelf.
-   Script: docs/CHAPTER-PLAN.md, Finale. {{PLAYER}} is filled in at render time. M15a: every picture slot is a coded Chalk & Brass plate
-   from stage-chF-art.js; painted art comes in M15b. Cast: Avi ({{PLAYER}}, user-editable), Iris, Kit. */
+   Script: docs/CHAPTER-PLAN.md, Finale. {{PLAYER}} is filled in at render time. M15b: painted 960x720 plates for the Finale opening, the closing and each room's
+   first story panel (p1, also the Hub thumbnail); every other picture slot stays a coded Chalk & Brass plate from stage-chF-art.js.
+   Cast: Avi ({{PLAYER}}, user-editable), Iris, Kit. */
 (function (g) {
   'use strict';
   function T(t) { return '<span data-tex="' + t.replace(/"/g, '&quot;') + '"></span>'; }
@@ -8,7 +9,7 @@
     V = function (s) { return ['console', '', s]; };
   function panel(k, tag, alt, lines) { return { id: 'chF/f' + k + '/' + tag, svg: 'f' + k + tag, alt: alt, cup: false, lines: lines }; }
   var opening = {
-    id: 'chF/opening', svg: 'opening', alt: 'The Dependency Map wall: the law of cosines hangs from the distance formula and the unit circle, which hang from Pythagoras and similarity.',
+    id: 'chF/opening', img: 'assets/art/chF/chF-opening.jpg', alt: 'The grand Proof Foundry vault hall: a tall royal-indigo wall of gleaming blank brass proof plates linked by glowing golden threads that trace down to stone foundation blocks; Kit raises a hand in amazement, {{PLAYER}} holds up a glowing blue crystal and looks up in awe, Iris stands with folded arms.',
     kicker: 'The Finale opens', title: 'Does the whole vault hold?', claim: 'Every plate hangs from the plates it used.',
     lines: [
       V('THE FINALE · NINE SHELVES, ONE WALL.'),
@@ -18,7 +19,7 @@
     ]
   };
   var closing = {
-    svg: 'closing', alt: 'The Dependency Map at the close of the Finale: the law of cosines lit, with its threads traced down to Pythagoras and similarity.',
+    img: 'assets/art/chF/chF-closing.jpg', alt: 'Golden afternoon in the Proof Foundry hall: the brass Master Stamp press and a blank round brass Foundry seal on the workbench, the Dependency Map wall glowing softly with golden threads behind, closed brass-clasped folios on the high shelf; Kit raises both arms in celebration, {{PLAYER}} smiles proudly, Iris smiles faintly.',
     kicker: 'The Finale closes', title: 'What still stands open?',
     lines: [
       V('THE FINALE · Threads traced, forgeries found, the Master Stamp earned or still waiting.'),
@@ -38,10 +39,10 @@
       plate: { title: 'The Dependency Map', stmt: 'Every vaulted plate rests on the plates it used, and those rest on others, until the chain reaches the IOU list: induction, the number rules, the parallel postulate, congruence and area, polynomial division, congruence rules and the Slice Principle.',
         proof: 'Follow the threads backwards from any plate. Each step uses only plates proved earlier, so the chain cannot loop, and it ends at foundations we state openly. A plate whose threads rest on examples only, on dividing by zero, on a wrong drawing, or on a plate that rests on it, is forged.' },
       panels: [opening,
-        panel(1, 'p1', 'The Dependency Map wall with gold threads running from each plate back to what it used.', [
+        Object.assign(panel(1, 'p1', 'A royal-indigo Foundry wall of blank round brass plates linked by glowing golden threads that run down to dark stone foundation blocks; Kit holds up a stick of chalk, {{PLAYER}} touches a glowing thread, Iris stands with folded arms.', [
           Me('Tap the law of cosines. Two threads light up behind it.'),
           I('Distance formula, unit circle. And behind those?'),
-          K('Pythagoras! And similarity. It keeps going.')]),
+          K('Pythagoras! And similarity. It keeps going.')]), { img: 'assets/art/chF/f1-thumb.jpg' }),
         panel(1, 'p2', 'The IOU list of seven foundations on the wall.', [
           I('Every chain ends somewhere. Here is the IOU list.'),
           Me('Seven foundations we accept and say so out loud.'),
@@ -69,11 +70,11 @@
       plate: { title: 'The Master Stamp', stmt: 'The Master Stamp is a four-tier Assay across all nine shelves: Conceptual Check, Straightforward Application, Multi-Theorem Synthesis and Creative Construct.',
         proof: 'Passing Tiers 1 to 3 stamps the Finale. A perfect Tier 3 run opens Tier 4, The Book.' },
       panels: [
-        panel(2, 'p1', 'A brass seal reading THE MASTER STAMP on the Finale wall.', [
+        Object.assign(panel(2, 'p1', 'A warm brass Master Stamp press on a Foundry workbench beside a gleaming round brass seal on a red wax disc and four small blank brass marker discs; Kit leans in eagerly, {{PLAYER}} turns the press handle, Iris holds a clipboard with a blank sheet.', [
           V('ROOM 2 · THE MASTER STAMP.'),
           I('All nine shelves, one crucible. Earn the seal.'),
           K('Can I use a theorem from any shelf?'),
-          Me('That is the point. The right tool might live three shelves away.')]),
+          Me('That is the point. The right tool might live three shelves away.')]), { img: 'assets/art/chF/f2-thumb.jpg' }),
         panel(2, 'p2', 'The Master Stamp seal beside four brass tier markers.', [
           I('Four tiers, as on every shelf. The last one opens only after a perfect Tier 3.'),
           Me('Then I start by naming what each question really asks.'),
@@ -97,11 +98,11 @@
       plate: { title: 'STILL OPEN', stmt: 'Twin primes, Goldbach, Collatz and odd perfect numbers are stamped STILL OPEN. Computers have checked enormous ranges, but a check is not a proof.',
         proof: 'No proof of any of the four is known. Each asks about endlessly many cases, so no finite check can settle it.' },
       panels: [
-        panel(3, 'p1', 'Four plates stamped STILL OPEN: twin primes, Goldbach, Collatz and odd perfect numbers.', [
+        Object.assign(panel(3, 'p1', 'A sunlit high sandstone ledge with golden stone steps and two brass lanterns, and a brass shelf of closed leather folios with brass clasps; Kit looks up at the folios, {{PLAYER}} points upward, Iris rests a hand on her chin, thoughtful.', [
           V('ROOM 3 · THE OPEN PROBLEMS SHELF.'),
           I('These plates are stamped STILL OPEN. Never vaulted.'),
           K('But computers have checked so many cases!'),
-          Me('Endlessly many cases. A computer stops somewhere.')]),
+          Me('Endlessly many cases. A computer stops somewhere.')]), { img: 'assets/art/chF/f3-thumb.jpg' }),
         panel(3, 'p2', 'The Collatz rule: halve an even number, triple an odd one and add one.', [
           Me('Collatz: halve if even, triple and add one if odd.'),
           K('Start at 27. It climbs past 9,000 before it falls.'),
@@ -163,9 +164,9 @@
   ];
 
   var meta = [
-    { k: 1, title: 'The Dependency Map', toy: 'DEPENDENCY MAP', job: 'Trace It to the Foundations' },
-    { k: 2, title: 'The Master Stamp', toy: 'TOOL FINDER', job: 'One Crucible' },
-    { k: 3, title: 'Open Problems Shelf', toy: 'COLLATZ TRAIL', job: 'The Collatz Trail' }
+    { k: 1, img: 'assets/art/chF/f1-thumb.jpg', title: 'The Dependency Map', toy: 'DEPENDENCY MAP', job: 'Trace It to the Foundations' },
+    { k: 2, img: 'assets/art/chF/f2-thumb.jpg', title: 'The Master Stamp', toy: 'TOOL FINDER', job: 'One Crucible' },
+    { k: 3, img: 'assets/art/chF/f3-thumb.jpg', title: 'Open Problems Shelf', toy: 'COLLATZ TRAIL', job: 'The Collatz Trail' }
   ];
   g.TPF_STAGE_CHF = { opening: opening, closing: closing, lessons: lessons, meta: meta, cards: cards, records: records, pins: pins };
 })(window);

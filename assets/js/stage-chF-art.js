@@ -1,6 +1,7 @@
 /* The Proof Foundry · Finale coded plates and the Dependency Map graph (M15a). Exact Chalk & Brass SVG only: no figures of people, no cartoons.
    The Dependency Map data (TPF_FINALE_ART.map) is the one source for the map, its explanation pop-up, the Bench Demo, the Forge Jobs and tests/verify_math.py.
-   Every plate is a vaulted theorem of Shelves I to IX (docs/CHAPTER-PLAN.md, Finale); threads run from each plate back to what it rests on. */
+   Every plate is a vaulted theorem of Shelves I to IX (docs/CHAPTER-PLAN.md, Finale); threads run from each plate back to what it rests on.
+   M15b: the Finale opening, the closing and each room's p1 (also the Hub thumbnail) are painted 960x720 plates; these coded plates serve every other picture slot. */
 (function (g) {
   'use strict';
   var B = g.TPF_CH3_ART.fig, R = B.R, L = B.L, C = B.C, Tx = B.Tx, svg = B.svg;
@@ -164,7 +165,7 @@
     return svg(GW, GH, o.label || 'The Dependency Map: vaulted plates of Shelves I to IX with threads back to what each one rests on', s);
   }
 
-  /* ---------- story plates (coded until M15b) ---------- */
+  /* ---------- story plates (coded; M15b painted plates cover the opening, the closing and each room's p1) ---------- */
   function mini(x, y, w, hh, t, cls) { return R(x, y, w, hh, 'plate ' + (cls || 'sound'), 8) + Tx(x + w / 2, y + hh / 2 + 7, t, 'ntxt'); }
   function chainArt(kind) {
     var s = R(1, 1, 678, 508, 'wall', 10);

@@ -1,6 +1,6 @@
 /* The Proof Foundry · Shelf VI stage data (M11a): The Undo Machine. Script: docs/CHAPTER-PLAN.md, Shelf VI.
-   {{PLAYER}} is filled in at render time. Every picture slot is a coded Chalk & Brass plate from stage-ch6-art.js until M11b paints
-   the shelf opening, the closing and each lesson's p1. */
+   {{PLAYER}} is filled in at render time. M11b: painted 960x720 plates for the shelf opening, the closing and each lesson's first story panel (p1, also the Hub thumbnail);
+   every other picture slot stays a coded Chalk & Brass plate from stage-ch6-art.js. */
 (function (g) {
   'use strict';
   function T(t) { return '<span data-tex="' + t.replace(/"/g, '&quot;') + '"></span>'; }
@@ -8,7 +8,7 @@
     V = function (s) { return ['console', '', s]; }, A = function (s) { return ['archie', 'Archie', s]; };
   function panel(k, tag, alt, lines, cup) { return { id: 'ch6/f' + k + '/' + tag, svg: tag === 'h' ? 'h' + k : 'f' + k + tag, alt: alt, cup: !!cup, lines: lines }; }
   var opening = {
-    id: 'ch6/opening', svg: 'opening', alt: 'A chessboard with a grain on every square, and the count for square 64.', cup: false,
+    id: 'ch6/opening', img: 'assets/art/ch6/ch6-opening.jpg', alt: 'The bright Chessboard Hall of the Foundry: Kit hugs a small rice sack, alarmed, {{PLAYER}} kneels at a brass-framed chessboard where heaps of rice double from square to square, Iris rests a hand on a brass undo lever.', cup: false,
     kicker: 'Chapter VI opens', title: 'The Undo Machine', claim: 'Doubling gets out of hand. Something has to undo it.',
     lines: [
       V('SHELF VI · THE UNDO MACHINE.'),
@@ -19,7 +19,7 @@
     ]
   };
   var closing = {
-    svg: 'closing', alt: 'The curve y = 2 to the x and its twin, mirrored across the line y = x.',
+    img: 'assets/art/ch6/ch6-closing.jpg', alt: 'A gridded chalk wall with a tall brass-framed glass pane: a glowing curve climbs steeply above a glowing horizontal line and a twin curve falls away below it; Iris and {{PLAYER}} watch, Kit shakes out an empty rice sack.',
     kicker: 'Chapter VI closes', title: 'What cannot be undone?',
     lines: [
       V('SHELF VI · Doubling, dominoes, logs, mirrors and races.'),
@@ -42,10 +42,10 @@
       plate: { title: 'Exponent Laws', stmt: T('a^m\\cdot a^n=a^{m+n}') + ' and ' + T('(a^m)^n=a^{mn}') + '. For ' + T('a\\ne0') + ': ' + T('a^0=1') + ' and ' + T('a^{-n}=1/a^n') + '.',
         proof: 'For positive whole exponents, count the factors: m factors followed by n factors make m + n, and n groups of m factors make mn. To keep the first law true with exponent 0, we need aᵐ·a⁰ = aᵐ, so a⁰ = 1. Then aⁿ·a⁻ⁿ = a⁰ = 1, so a⁻ⁿ = 1/aⁿ. These are the only choices that keep the law.' },
       panels: [opening,
-        panel(1, 'p1', 'A chessboard filled to square 20, where a sack of about a million grains runs out.', [
+        Object.assign(panel(1, 'p1', 'A brass-framed chessboard on a bench with a few rice grains on the near squares and a huge mound of rice spilling over the far side; Kit peers into a rice sack, {{PLAYER}} shapes the mound, Iris watches with folded arms.', [
           K('One sack. I carried it myself.'),
           I('How many squares?'),
-          K('Only 64. I counted them twice.')]),
+          K('Only 64. I counted them twice.')]), { img: 'assets/art/ch6/f1-thumb.jpg' }),
         panel(1, 'p2', 'A chessboard filled up to square 12, with the grain counts.', [
           V('1, 2, 4, 8. Each square doubles the last.'),
           Me('Square 11 already holds 1,024.'),
@@ -81,10 +81,10 @@
       plate: { title: 'Principle of Induction', stmt: 'If a claim holds for ' + T('n=1') + ', and truth at ' + T('k') + ' forces truth at ' + T('k+1') + ', it holds for every ' + T('n\\ge1') + '.',
         proof: 'IOU: induction is a starting assumption about the whole numbers, equivalent to the well-ordering used in I.3. With it: 1 + 2 + 4 + … + 2ⁿ⁻¹ = 2ⁿ − 1. Base: 1 = 2¹ − 1. Step: if true for k, adding 2ᵏ gives 2ᵏ − 1 + 2ᵏ = 2ᵏ⁺¹ − 1. The same two moves give 1 + r + … + rⁿ⁻¹ = (rⁿ − 1)/(r − 1) for r ≠ 1. From here on, INDUCTION is a named proof weapon.' },
       panels: [
-        panel(2, 'p1', 'A long run of twenty brass dominoes joined by link arrows.', [
+        Object.assign(panel(2, 'p1', 'A long curving run of brass dominoes with glowing arrows linking each to the next; {{PLAYER}} crouches at the first domino, Kit raises a finger, Iris watches with folded arms.', [
           K('I checked the chessboard total on ten squares. Done.'),
           I('And square 64? And square one million?'),
-          Me('We cannot check them one at a time.')]),
+          Me('We cannot check them one at a time.')]), { img: 'assets/art/ch6/f2-thumb.jpg' }),
         panel(2, 'p2', 'The first domino glows and tips.', [
           Me('First one must fall. Show the claim is true at 1.'),
           I('One fallen domino. Impressive.'),
@@ -118,10 +118,10 @@
       plate: { title: 'Log of a Product', stmt: T('\\log_b(xy)=\\log_b x+\\log_b y') + ' for ' + T('x,y>0') + ', ' + T('b>0') + ', ' + T('b\\ne1') + '.',
         proof: 'log_b x means the exponent that turns b into x. IOU: every positive number is b to exactly one real power, and the exponent law holds for real powers. Write x = bᵐ and y = bⁿ. Then xy = bᵐ·bⁿ = bᵐ⁺ⁿ, so the exponent for xy is m + n.' },
       panels: [
-        panel(3, 'p1', 'Two long brass rules marked with logarithmic scales.', [
+        Object.assign(panel(3, 'p1', 'Two long brass slide rules with blank tick scales on a bench; {{PLAYER}} and Iris line them up, Kit holds a long roll of blank paper.', [
           I('Multiply 2,048 by 4,096. Without multiplying.'),
           Me('2,048 is 2¹¹ and 4,096 is 2¹².'),
-          I('Go on.')]),
+          I('Go on.')]), { img: 'assets/art/ch6/f3-thumb.jpg' }),
         panel(3, 'p2', 'Exponent bars of lengths 3 and 4 laid end to end.', [
           K('I am on page nine of the long way.'),
           Me('Just add the exponents, Kit. Lengths add.'),
@@ -156,10 +156,10 @@
       plate: { title: 'Inverse Is Reflection', stmt: T('(a,b)') + ' is on ' + T('f') + ' exactly when ' + T('(b,a)') + ' is on ' + T('f^{-1}') + ': the two graphs mirror across ' + T('y=x') + '.',
         proof: 'b = f(a) says the same as a = f⁻¹(b). The midpoint of (a, b) and (b, a) lies on y = x, and the step between them, (b − a, a − b), is at right angles to the line. So swapping coordinates is reflecting. An inverse exists exactly when f is one-to-one: each output must send you back to a single input.' },
       panels: [
-        panel(4, 'p1', 'A square grid with the diagonal mirror line y = x.', [
+        Object.assign(panel(4, 'p1', 'A gridded chalk wall with a glowing curve that climbs steeply on the left and a twin curve that flattens on the right, a leaning brass-framed glass pane between them; {{PLAYER}} points, Kit scratches his head, Iris holds a chalk stylus.', [
           I('Every machine has an undo button. True?'),
           K('Obviously. Ctrl-Z.'),
-          Me('Only if the machine remembers which input it had.')]),
+          Me('Only if the machine remembers which input it had.')]), { img: 'assets/art/ch6/f4-thumb.jpg' }),
         panel(4, 'p2', 'A point at 2, 4 on the doubling curve and its twin at 4, 2.', [
           V('The doubling machine: put in 2, get 4.'),
           Me('The point (2, 4).'),
@@ -193,10 +193,10 @@
       plate: { title: 'Doubling Eventually Wins', stmt: 'A doubling count ' + T('s\\cdot 2^d') + ' with ' + T('s>0') + ' passes any steady count ' + T('c+g\\,d') + ', however large its head start.',
         proof: 'From day d to day d + 1 the doubling clip gains s·2ᵈ and the steady one gains g. By induction (VI.2) 2ᵈ ≥ d + 1, so from some day on s·2ᵈ is more than g. After that day the lead changes hands by s·2ᵈ − g each day: a positive amount that only grows. A finite gap, shrinking by at least that first amount every day, runs out.' },
       panels: [
-        panel(5, 'p1', 'Two score towers on day 0: a tall steady one and a tiny doubling one.', [
+        Object.assign(panel(5, 'p1', 'Two glowing score towers, a blue steady one and a gold one; Kit waves in surprise, {{PLAYER}} turns a brass gauge wheel, Iris watches with folded arms.', [
           K('My clip has 100 views. The other has 50,000.'),
           I('Yours doubles daily. Theirs adds 1,000.'),
-          K('So I retire gracefully.')]),
+          K('So I retire gracefully.')]), { img: 'assets/art/ch6/f5-thumb.jpg' }),
         panel(5, 'p2', 'Two score towers on day 12, the doubling tower far above.', [
           V('Day 12: the doubling tower is past 400,000.'),
           Me('The steady one has 62,000.'),
@@ -275,11 +275,11 @@
   ];
 
   var meta = [
-    { k: 1, title: 'Doubling Gets Out of Hand', toy: 'GRAPH PRESS with a chessboard', job: 'The Halfway Square' },
-    { k: 2, title: 'Dominoes That Actually Knock Each Other Down', toy: 'DOMINO RUN', job: 'Load the Board' },
-    { k: 3, title: 'Napier’s Machine', toy: 'SLIDE RULE FORGE', job: 'Add to Multiply' },
-    { k: 4, title: 'Mirror Across y = x', toy: 'GRAPH PRESS MIRROR', job: 'Three Undo Buttons' },
-    { k: 5, title: 'When Viral Overtakes Steady', toy: 'GRAPH PRESS overlay', job: 'Overtake Day' }
+    { k: 1, title: 'Doubling Gets Out of Hand', img: 'assets/art/ch6/f1-thumb.jpg', toy: 'GRAPH PRESS with a chessboard', job: 'The Halfway Square' },
+    { k: 2, title: 'Dominoes That Actually Knock Each Other Down', img: 'assets/art/ch6/f2-thumb.jpg', toy: 'DOMINO RUN', job: 'Load the Board' },
+    { k: 3, title: 'Napier’s Machine', img: 'assets/art/ch6/f3-thumb.jpg', toy: 'SLIDE RULE FORGE', job: 'Add to Multiply' },
+    { k: 4, title: 'Mirror Across y = x', img: 'assets/art/ch6/f4-thumb.jpg', toy: 'GRAPH PRESS MIRROR', job: 'Three Undo Buttons' },
+    { k: 5, title: 'When Viral Overtakes Steady', img: 'assets/art/ch6/f5-thumb.jpg', toy: 'GRAPH PRESS overlay', job: 'Overtake Day' }
   ];
   g.TPF_STAGE_CH6 = { opening: opening, closing: closing, lessons: lessons, meta: meta, cards: cards, records: records, pins: pins };
 })(window);

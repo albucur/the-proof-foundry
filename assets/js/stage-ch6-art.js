@@ -1,6 +1,6 @@
 /* The Proof Foundry · Shelf VI coded plates and figures (M11a): The Undo Machine. Exact Chalk & Brass SVG only: no figures of people, no cartoons.
    Every domino, grain count, curve and reflection is computed. TPF_CH6_ART.fig holds the pure builders (shared by plates, toys, pop-ups,
-   Bench Demos and Forge figures). M11b paints the shelf opening, the closing and each lesson's p1; until then every picture slot is one of these. */
+   Bench Demos and Forge figures). M11b: the shelf opening, the closing and each lesson's p1 (also the Hub thumbnail) are painted 960x720 plates; these coded plates serve every other picture slot. */
 (function (g) {
   'use strict';
   var F = g.TPF_CH3_ART.fig, el = F.el, R = F.R, L = F.L, C = F.C, P = F.P, Tx = F.Tx, poly = F.poly, svg = F.svg, fx = F.fx;

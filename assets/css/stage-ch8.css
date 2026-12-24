@@ -1,0 +1,43 @@
+/* The Proof Foundry · Shelf VIII (M13a): bridges, seats, solids, leaves, doors and roads. */
+.geo .bridge{fill:none;stroke:var(--tpf-chalk);stroke-width:5;stroke-linecap:round}
+.geo .bridge.added{stroke:var(--tpf-iris);stroke-dasharray:12 8}
+.geo .bridge.walked{stroke:var(--tpf-brass-hi);stroke-width:7}
+.geo .land{fill:var(--tpf-panel);stroke:var(--tpf-brass);stroke-width:3}
+.geo .land.odd{fill:#5a2b28;stroke:var(--tpf-rust);stroke-width:5}
+.geo .land.here{stroke:var(--tpf-iris);stroke-width:7}
+.geo .ord{fill:var(--tpf-brass-hi);stroke:var(--tpf-brass-deep);stroke-width:2}
+.geo text.ordn{font:700 19px var(--tpf-sans);fill:var(--tpf-on-brass)}
+.geo .seat{fill:var(--tpf-navy);stroke:var(--tpf-brass-line);stroke-width:2}
+.geo .seat.cyan{fill:#12414a;stroke:var(--tpf-iris);stroke-width:3}
+.geo .seat.hot{fill:var(--tpf-brass-hi);stroke:var(--tpf-brass-deep);stroke-width:3}
+.geo text.seatn{font:700 19px var(--tpf-sans)}
+.geo text.seatn.onhot{fill:var(--tpf-on-brass)}
+.geo .tile{fill:var(--tpf-panel);stroke:var(--tpf-brass-line);stroke-width:2}
+.geo .tile.cyan{fill:#12414a;stroke:var(--tpf-iris)}
+.geo .tile.violet{fill:#2c2a3e;stroke:#9d84dc}
+.geo .tri{fill:#3a3320;stroke:var(--tpf-brass-hi);stroke-width:2.5;fill-opacity:.85}
+.geo .tri.alt{fill:#12414a}
+.geo .tri.over{fill:#5a2b28;stroke:var(--tpf-rust);fill-opacity:.55}
+.geo .pin{fill:var(--tpf-brass-hi)}
+.geo .wire{stroke:var(--tpf-brass-hi);stroke-width:2.5;fill:none}
+.geo .wire.back{stroke:var(--tpf-brass-line);stroke-width:1.5;stroke-dasharray:5 4}
+.geo .vert{fill:var(--tpf-chalk)}
+.geo .vert.back{fill:var(--tpf-brass-line)}
+.geo .gridbox{fill:none;stroke:var(--tpf-brass-hi);stroke-width:2.5}
+.geo .branch{stroke-width:2.5;fill:none}
+.geo .branch.gold{stroke:var(--tpf-brass)}
+.geo .branch.indigo{stroke:#9d84dc}
+.geo .leaf.gold{fill:var(--tpf-brass-hi);stroke:var(--tpf-brass-deep);stroke-width:2}
+.geo .leaf.indigo{fill:#5b468f;stroke:var(--tpf-chalk);stroke-width:2}
+.geo .door{fill:#3a3320;stroke:var(--tpf-brass);stroke-width:2.5}
+.geo .door.picked{fill:#12414a;stroke:var(--tpf-iris);stroke-width:5}
+.geo .door.left{stroke:var(--tpf-brass-hi);stroke-width:5}
+.geo .door.open{fill:var(--tpf-navy);stroke:var(--tpf-line);stroke-width:1.5;stroke-dasharray:6 4}
+.geo .knob{fill:var(--tpf-brass-hi)}
+.geo .puck{fill:var(--tpf-brass-hi);stroke:var(--tpf-brass-deep);stroke-width:4}
+.geo .road{fill:none;stroke-width:8;stroke-linecap:round}
+.geo .road.var{stroke:var(--tpf-iris)}
+.geo .road.fix{stroke:var(--tpf-brass)}
+.geo .road.tunnel{stroke:var(--tpf-chalk);stroke-dasharray:14 9}
+.geo .road.shut{stroke:var(--tpf-line);stroke-width:3;stroke-dasharray:4 9}
+.lrow.skaters button{min-width:52px}

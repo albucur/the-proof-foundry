@@ -1213,6 +1213,133 @@ check('ch7/cards', len({c['id'] for c in C7['cards']}) == len(C7['cards']) == 16
 check('ch7/records', len(C7['records']) == 6 and all(r['shelf'] == '7' and r['lesson'] == r['req']['lesson'] for r in C7['records']))
 check('ch7/bench tex', all(len(v) == 4 for v in C7['benchTex'].values()) and len(C7['benchTex']) == 4)
 print('assay: Shelf VII %d items x %d seeds checked' % (len(C7['items']), D['seeds']))
+from itertools import combinations as comb8, permutations as perm8, product as prod8
+from fractions import Fraction as Fr8
+C8 = D['ch8']
+check('ch8/self-grade', C8['self_grade_failures'] == 0)
+count8 = {t: sum(1 for i in C8['items'] if i['tier'] == t) for t in ('T1', 'T2', 'T3', 'T4')}
+check('ch8/pool size', len(C8['items']) == 32 and count8 == {'T1': 9, 'T2': 9, 'T3': 7, 'T4': 7})
+check('ch8/tiers', [(t['id'], t['show'], t['pass']) for t in C8['tiers']] == [('T1', 5, 4), ('T2', 5, 4), ('T3', 3, 2), ('T4', 5, 3)])
+others8 = others7 | {i['id'] for i in C7['items']}
+check('ch8/ids unique', len({i['id'] for i in C8['items']}) == 32 == len({i['id'] for i in C8['items']} - others8))
+def ch8_(n_, k_): return int(sp.binomial(n_, k_))
+def doors8(n_):
+    """exact switch chance with a knowing host, by enumeration of puck and pick"""
+    return Fr8(sum(1 for z, p in prod8(range(n_), repeat=2) if z != p), n_ * n_)
+def guess8():
+    keep = [(z, op) for z in range(3) for op in (1, 2) if op != z]
+    return Fr8(sum(1 for z, op in keep if z == 3 - op), len(keep))
+def euler_walk8(es_):
+    """does a walk using every edge exactly once exist (search)"""
+    def go(at, left): return not left or any(go(es_[i][1] if es_[i][0] == at else es_[i][0], left - {i}) for i in left if at in es_[i])
+    return any(go(s_, frozenset(range(len(es_)))) for s_ in {x for e_ in es_ for x in e_})
+def odd_ok8(degs): return sum(d_ % 2 for d_ in degs) in (0, 2)
+def paths8(a_, b_, c_, d_):
+    n_ = 0
+    for ups in comb8(range(a_ + b_), b_):
+        x = y = 0; hit = False
+        for t_ in range(a_ + b_):
+            if t_ in ups: y += 1
+            else: x += 1
+            hit = hit or (x, y) == (c_, d_)
+        n_ += hit
+    return n_
+def records8(a_, b_):
+    return sum(1 for r in prod8((0, 1), repeat=a_ + b_ - 1) if sum(r) >= b_)
+def braess8(n_, s_=45):
+    """equilibrium drive times, shut and open, by checking best replies"""
+    shut = Fr8(n_, 200) + s_
+    for t_ in range(n_ + 1):  # t_ cars on each narrow road
+        narrow = Fr8(t_, 100)
+        if t_ == n_ and narrow <= s_: return shut, 2 * narrow
+        if narrow == s_: return shut, 2 * narrow
+    raise ValueError(n_)
+def ramsey6():
+    pairs = list(comb8(range(6), 2))
+    return all(any(c_[pairs.index((a, b))] == c_[pairs.index((a, c))] == c_[pairs.index((b, c))] for a, b, c in comb8(range(6), 3)) for c_ in prod8((0, 1), repeat=15))
+RAMSEY8 = ramsey6()
+PLATONIC8 = [(p_, q_) for p_ in range(3, 40) for q_ in range(3, 40) if Fr8(1, p_) + Fr8(1, q_) > Fr8(1, 2)]
+check('ch8/ramsey', RAMSEY8); check('ch8/platonic', sorted(PLATONIC8) == [(3, 3), (3, 4), (3, 5), (4, 3), (5, 3)])
+for it in C8['items']:
+    for inst in it['instances']:
+        o, seed = inst['inst'], inst['seed']; s_ = o['spec']; k = s_['kind']; name = 'ch8/%s/s%d' % (it['id'], seed)
+        if o.get('options'):
+            check(name + '/options distinct', len({json.dumps(z['v']) for z in o['options']}) == len(o['options']) == len({z['t'] for z in o['options']}))
+        got = o['options'][o['answer']['choice']]['v'] if o['fmt'] == 'mc' else o['answer'].get('values')
+        def picked(): return [o['stages'][j]['options'][o['answer']['picks'][j]] for j in (0, 1)]
+        def ordered(n_): return sorted(o['answer']['order']) == list(range(n_)) and len(o['steps']) == n_
+        def chain(n_): return o['answer']['chain'] == ['v%d' % j for j in range(n_)] and len(o['bank']) == n_ + 2
+        def plan_text(): return ' | '.join(o['steps'][j] for j in o['answer']['order'])
+        def chain_text(): return ' | '.join(next(b['t'] for b in o['bank'] if b['id'] == i_) for i_ in o['answer']['chain'])
+        def in_order(txt, *keys):
+            at = [txt.find(x) for x in keys]; return -1 not in at and at == sorted(at)
+        if k == 'birthday': ok_ = got == len(list(comb8(range(s_['n']), 2)))
+        elif k == 'oddimpossible': ok_ = got == 'odd-sum' and s_['k'] % 2 == 1
+        elif k == 'walk':
+            v_, why = picked(); want = odd_ok8(s_['degs'])
+            ok_ = v_.startswith('Yes') == want and why.startswith(str(sum(d_ % 2 for d_ in s_['degs'])) + ' places')
+        elif k == 'overcount': ok_ = got == len(list(perm8(range(s_['k'])))) == len(list(perm8(range(s_['n']), s_['k']))) // ch8_(s_['n'], s_['k'])
+        elif k == 'doors':
+            v_, why = picked(); ok_ = v_ == 'No: switch.' and doors8(s_['n']) > Fr8(1, 2) and ('1 time in %d' % s_['n']) in why
+        elif k == 'guess': ok_ = Fr8(got).limit_denominator(100) == guess8() == Fr8(1, 2)
+        elif k == 'splitrule': ok_ = got == '%d:%d' % (4 - s_['w'], 4 - s_['l'])
+        elif k == 'nash':
+            shut_, open_ = braess8(s_['n']); ok_ = got == s_['n'] // 100 + 45 and got >= open_
+        elif k == 'flat': ok_ = got == s_['q'] * (180 - 360 // s_['p']) == 360
+        elif k == 'choose': ok_ = got == [len(list(comb8(range(s_['n']), 3)))]
+        elif k == 'ordered': ok_ = got == [len(list(perm8(range(s_['n']), 2)))]
+        elif k == 'handshake': ok_ = got == [sum(s_['degs']) / 2, sum(d_ % 2 for d_ in s_['degs'])] and sum(s_['degs']) % 2 == 0
+        elif k == 'euler': ok_ = got == [2 - s_['v'] + s_['e']] and got[0] > 0
+        elif k == 'oneaway': ok_ = got == [2 ** s_['b'] - records8(1, s_['b'])]
+        elif k == 'ndoors': ok_ = got[0] == doors8(s_['n']) * s_['n']
+        elif k == 'braess': ok_ = got == [float(x) for x in braess8(s_['n'])]
+        elif k == 'bridges': ok_ = got == [s_['odd'] // 2 - 1, s_['odd'] // 2]
+        elif k == 'sit': ok_ = got == [len(list(comb8(range(s_['n']), s_['n'] - s_['k'])))]
+        elif k == 'paths': ok_ = got == [paths8(s_['a'], s_['b'], s_['c'], s_['d'])]
+        elif k == 'unit': ok_ = got == [len(list(comb8(range(s_['f']), 3))) * len(list(comb8(range(s_['d']), 2)))]
+        elif k == 'cut': ok_ = got == [8 + 2 * s_['k'], 12 + 3 * s_['k'], 6 + s_['k']] and got[0] - got[1] + got[2] == 2 and 1 <= s_['k'] <= 8
+        elif k == 'ball': ok_ = 3 * got[0] == 60 + 6 * s_['h'] == 2 * got[1] and got[0] - got[1] + 12 + s_['h'] == 2
+        elif k == 'share': ok_ = got == [records8(s_['a'], s_['b'])]
+        elif k == 'oddparty': ok_ = ordered(5) and in_order(plan_text(), 'Draw each', 'twice', 'even.', 'odd degrees do too', 'even count')
+        elif k == 'light':
+            v_, why = picked(); shut_, open_ = braess8(s_['n']); ok_ = v_.startswith('It helps') == (open_ < shut_) and why == 'Shut takes %g minutes, open takes %g.' % (shut_, open_)
+        elif k == 'ramsey': ok_ = RAMSEY8 and chain(4) and in_order(chain_text(), 'five links', 'pigeonhole', 'any two', 'all strangers')
+        elif k == 'five': ok_ = ordered(5) and len(PLATONIC8) == 5 and in_order(plan_text(), 'p sides', 'two ways', 'V-E+F=2', 'Divide', 'five pairs')
+        elif k == 'pascal': ok_ = ordered(5) and ch8_(s_['n'], s_['k']) == ch8_(s_['n'] - 1, s_['k'] - 1) + ch8_(s_['n'] - 1, s_['k']) and in_order(plan_text(), 'captain', 'either', 'With her', 'Without her', 'add them')
+        elif k == 'friends': ok_ = chain(4) and s_['n'] >= 2 and in_order(chain_text(), 'between 0', 'cannot both', 'values are in use', 'pigeonhole')
+        elif k == 'induct': ok_ = ordered(5) and in_order(plan_text(), 'one point', 'one edge at a time', 'new point', 'old points', 'stays 2')
+        elif k == 'switch': ok_ = chain(4) and doors8(s_['n']) == Fr8(s_['n'] - 1, s_['n']) and in_order(chain_text(), 'first pick is right', 'never opens', 'other shut door', 'Hence')
+        elif k == 'equil':
+            n_ = s_['n']; shut_, open_ = braess8(n_); ok_ = chain(4) and open_ == 2 * n_ / 100 and n_ / 100 + 45 >= open_ > shut_ and in_order(chain_text(), 'narrow road carries', 'tunnel route takes', 'leaving alone', 'nobody gains')
+        else: ok_ = False
+        check(name + '/' + k, ok_)
+F8 = C8['forge']
+want8 = {1: dict(odd=4, walk=1, round=2, why='b'), 2: dict(lines=ch8_(12, 3), rest=ch8_(12, 9), pairs=ch8_(6, 2), unit=ch8_(12, 3) * ch8_(6, 2), why='a'),
+         3: dict(faces=32, verts=(12 * 5 + 20 * 6) // 3, edges=(12 * 5 + 20 * 6) // 2, check=2, pins=ch8_(6, 4) + ch8_(6, 2) + 1),
+         4: dict(lead=1 - records8(1, 2) / 4, trail=records8(1, 2) / 4, lead2=1 - records8(2, 4) / 32, trail2=records8(2, 4) / 32, down=1 / 2 ** 4, seven=ch8_(6, 3) / 64),
+         5: dict(sw=float(doors8(100)), st=float(1 - doors8(100)), why='b', blind=float(guess8())),
+         6: dict(open=braess8(4000)[1], shut=braess8(4000)[0], saved=braess8(4000)[1] - braess8(4000)[0], alone=40 + 45, why='c')}
+for k, want in want8.items():
+    got = {p['id']: p['answer'] for t in F8['f%d' % k]['tasks'] for p in t['parts']}
+    check('ch8/forge%d/all parts' % k, set(got) == set(want) and sorted(sum(F8['f%d' % k]['stars'], [])) == sorted(want))
+    for pid, v_ in want.items(): check('ch8/forge%d/%s' % (k, pid), got.get(pid) == v_ if isinstance(v_, str) else abs(got.get(pid) - float(v_)) < 1e-12)
+check('ch8/forge4/seven', Fr8(sum(1 for r in prod8((0, 1), repeat=6) if sum(r) == 3), 64) == Fr8(5, 16))
+KONIG8 = [('C', 'A'), ('C', 'A'), ('C', 'B'), ('C', 'B'), ('A', 'D'), ('B', 'D'), ('C', 'D')]
+HOUSE8 = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'A'), ('D', 'E'), ('E', 'C'), ('A', 'C'), ('B', 'D')]
+def degs8(es_): return sorted(sum(x.count(n_) for x in es_) for n_ in {y for x in es_ for y in x})
+check('ch8/walks', degs8(KONIG8) == [3, 3, 3, 5] and not euler_walk8(KONIG8) and euler_walk8(KONIG8 + [('A', 'B')]) and degs8(HOUSE8) == [2, 3, 3, 4, 4] and euler_walk8(HOUSE8))
+check('ch8/one bridge each', all(euler_walk8(KONIG8 + [e_]) for e_ in comb8('ABCD', 2)))
+birth8 = 1 - sp.prod([sp.Rational(365 - j, 365) for j in range(23)])
+check('ch8/birthday', abs(float(birth8) - 0.507) < 0.0005 and ch8_(23, 2) == 253)
+check('ch8/bench', 2 * 8 == sum(degs8(HOUSE8)) and 5 * 4 == 20 and ch8_(5, 2) == 10 and 8 - 12 + 6 == 2 == 10 - 15 + 7 and records8(1, 3) == 1 and doors8(4) == Fr8(3, 4) and braess8(2000, 25) == (35, 40))
+check('ch8/toys', ch8_(6, 3) == 20 and records8(2, 4) == 6 and braess8(4000) == (65, 80) and 4 * 3 // 2 == 6 and 12 * 5 // 2 == 30 and 3 * 120 == 360)
+check('ch8/history', ch8_(6, 3) == 20 and Fr8(1, 2 ** 4) == Fr8(1, 16))
+check('ch8/pins', len(C8['pins']) == 6 and sorted(p['n'] for p in C8['pins']) == list(range(51, 57)) and Fr8(3, 4) != Fr8(3, 5) and 80 > 65)
+check('ch8/cards', len({c['id'] for c in C8['cards']}) == len(C8['cards']) == 19 and all(c['shelf'] == '8' and 1 <= c['sub'] <= 6 for c in C8['cards']))
+check('ch8/records', len(C8['records']) == 7 and all(r['shelf'] == '8' and r['lesson'] == r['req']['lesson'] for r in C8['records']))
+check('ch8/bench tex', all(len(v_) == 4 for v_ in C8['benchTex'].values()) and len(C8['benchTex']) == 6)
+check('ch8/no excluded name', 'ramanu' + 'jan' not in json.dumps(C8).lower())
+print('assay: Shelf VIII %d items x %d seeds checked' % (len(C8['items']), D['seeds']))
 print('verify_math: %d passed, %d failed' % (passed, len(failed)))
 seen = set()
 for f in failed:

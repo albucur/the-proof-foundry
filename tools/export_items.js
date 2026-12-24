@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Export the Chapter I item bank for tests/verify_math.py.
-   Loads chapters/ch1/ride-data.js (30 checkride items) and every lesson's field.js / toys.js answer spec in a sandbox,
-   draws 200 seeded instances per checkride item and self-grades each against its stored answer.
+   Loads chapters/ch1/ride-data.js (30 Assay items) and every lesson's field.js / toys.js answer spec in a sandbox,
+   draws 200 seeded instances per Assay item and self-grades each against its stored answer.
    Usage: node tools/export_items.js [out.json]  (default tools/items.json) */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -14,12 +14,13 @@ function stub() {
 }
 function sandbox() { const w = { console, Math, JSON, BigInt, Number, String, Array, Object, Date }; w.window = w; w.self = w; w.TPF = stub(); w.document = stub(); return vm.createContext(w); }
 function load(ctx, rel) { vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), ctx, { filename: rel }); }
-const out = { seeds: SEEDS, items: [], fields: {}, toys: {} };
+const out = { seeds: SEEDS, tiers: [], items: [], fields: {}, toys: {} };
 const ctx = sandbox(); load(ctx, 'chapters/ch1/ride-data.js');
 const D = ctx.TPF_RIDE_DATA;
+out.tiers = JSON.parse(JSON.stringify(D.TIERS));
 let fails = 0;
 for (const it of D.ITEMS) {
-  const rec = { id: it.id, tier: it.tier, fmt: it.fmt, heavy: !!it.heavy, adv: !!it.adv, instances: [] };
+  const rec = { id: it.id, tier: it.tier, tierName: D.TIERS[Number(it.tier.slice(1)) - 1].name, fmt: it.fmt, heavy: !!it.heavy, adv: !!it.adv, instances: [] };
   for (let s = 0; s < SEEDS; s++) {
     const o = D.inst(it, s);
     const g = D.grade(o, JSON.parse(JSON.stringify(o.answer)));
@@ -39,5 +40,9 @@ for (const k of [1, 2, 3, 4]) {
 out.self_grade_failures = fails;
 const file = process.argv[2] || path.join(ROOT, 'tools', 'items.json');
 fs.writeFileSync(file, JSON.stringify(out));
+/* every TeX string the Assay can show, for tools/check_tex.js */
+const tex = new Set();
+for (const m of JSON.stringify(out.items.map((i) => i.instances.map((x) => x.inst))).matchAll(/data-tex=\\"(.*?)\\"/g)) tex.add(JSON.parse('"' + m[1] + '"'));
+fs.writeFileSync(path.join(ROOT, 'tools', 'tex-assay.json'), JSON.stringify([...tex]));
 console.log('export_items: ' + out.items.length + ' items x ' + SEEDS + ' seeds = ' + out.items.length * SEEDS + ' instances; self-grade failures ' + fails + '; fields ' + Object.keys(out.fields).length + '; toys ' + Object.values(out.toys).filter(Boolean).length);
 process.exit(fails ? 1 : 0);

@@ -1,5 +1,14 @@
 # CHANGES
 
+## v2.0.0-alpha — Chalk & Brass stage cutover (2026-12-24; not yet published)
+- **The stage is now `index.html`.** `stage.html` redirects and keeps the `#/…` address. Old checkride, lesson, toy and deck pages redirect to their stage screens.
+- **The Assay** replaces the old checkride: four tiers (Conceptual Check, Straightforward Application, Multi-Theorem / Recursive Synthesis, Creative Construct), tiers in order, hints, instant explanations, per-tier results, review, retake, shelf stamp. Opens from the Vault drawer, the Shelf I plate and the end of I.4.
+- **Item bank re-sorted** into the new tiers (8/8/8/6); new or rewritten items: what 40 checks miss, the exact negation of a "for every" claim, √6 by parity, the 1-to-10 difference invariant.
+- **Pass marks:** 4 of 5, 4 of 5, 2 of 3, 3 of 5.
+- **Clean-up:** retired wording and the hardwired hero name removed from shared data and stage code; old finale pointer removed from the CODEX.
+- **Offline:** `sw.js` rebuilt by a new `tools/gen_sw.py` that follows what pages load and fails on a missing file.
+- **Tests:** new `tools/test_stage_m4.py`; M1–M3 suites now test `index.html`.
+
 ## v1.1.2 — Zero-start handover pack (2026-12-13)
 - **New entry point:** `READ-ME-FIRST.md` (what the app is, live URL, status, WORKFLOW RULES box, reading order, first-hour checklist).
 - **New/rewritten docs:** `docs/WORKFLOW-RULES.md` (14 rules), `docs/HANDOVER.md` (architecture, file map, data formats, add-a-chapter procedure, QA, packaging, publish prompt, known issues, open decisions), `docs/OWNER-RULES-LEDGER.md` (all decisions, dated), `docs/ART-PIPELINE.md`, `docs/README.md` index, plans split out of the M0 proposal (`CAST-BIBLE`, `CHAPTER-PLAN`, `CHAPTER-0-BENCH-CHECK`, `IRIS-ASKS`, `TOYS-AND-FORGE-JOBS`, `CONCEPT-AND-STYLE`, `ANCHOR-TEXT`, `ENGINEERING-PLAN`, `M0-OPEN-QUESTIONS`, full `plans/M0-proposal.md`). STATUS, PATCH-LIST, README refreshed.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M2 Vault Hub checks: stage.html across four viewports.
+"""M2 Vault Hub checks: index.html across four viewports.
 Run: .venv/bin/python tools/test_stage_m2.py   (writes tools/shots/m2-*.png)
 Set TPF_DEMO_PASS in the environment to also exercise the real Demo passcode (never stored here)."""
 import base64, functools, http.server, json, os, re, sys, threading
@@ -53,9 +53,9 @@ def run(br, base, w, h, shots):
     ctx = br.new_context(viewport={'width': w, 'height': h}, accept_downloads=True, service_workers='block')
     pg = ctx.new_page(); errors, external = [], []
     pg.on('pageerror', lambda e: errors.append(str(e)))
-    pg.on('console', lambda m: errors.append(m.text) if m.type in ('error', 'warning') else None)
+    pg.on('console', lambda m: errors.append(m.text) if m.type in ('error', 'warning') and 'blocked by Playwright' not in m.text else None)
     pg.on('request', lambda r: external.append(r.url) if not r.url.startswith((base, 'data:', 'blob:')) else None)
-    pg.goto(base + 'stage.html'); pg.wait_for_selector('.vhub')
+    pg.goto(base + 'index.html'); pg.wait_for_selector('.vhub')
     shot = lambda n: (pg.evaluate('document.fonts.ready'), pg.wait_for_timeout(250), pg.screenshot(path=os.path.join(SHOTS, 'm2-%s.png' % n))) if shots else None
 
     # fresh player
@@ -99,7 +99,7 @@ def run(br, base, w, h, shots):
 
     # Toys, Assay, notes
     act(pg, 'drawer-toys'); ok('4 toys', pg.locator('.tcard').count() == 4); check(pg, 'toys'); act(pg, 'close')
-    act(pg, 'drawer-assay'); ok('assay: 4 tiers, 30 items, named The Assay', pg.locator('.tier').count() == 4 and '30-item pool' in text(pg, '.dialog') and 'THE ASSAY' in text(pg, '.dialog').upper()); check(pg, 'assay'); act(pg, 'close')
+    act(pg, 'drawer-assay'); pg.wait_for_selector('.asy'); ok('assay: 4 tiers, 30 items, named The Assay', pg.locator('button.rungbtn').count() == 4 and pg.evaluate('TPF_RIDE_DATA.ITEMS.length') == 30 and 'THE ASSAY' in text(pg, '.top').upper()); check(pg, 'assay'); act(pg, 'back'); pg.wait_for_selector('.vhub')
     act(pg, 'drawer-notes'); ok('margin notes found', pg.locator('.dialog .ctitle').count() == 1); check(pg, 'notes'); act(pg, 'close')
 
     # player name
@@ -164,7 +164,7 @@ def run(br, base, w, h, shots):
     ok('no external requests', not external, external[:5])
     # lessons and toys launch on the stage (M3)
     for act_, drawer, route_ in (('lesson-2', None, '#/shelf/1/2'), ('toy-3', 'drawer-toys', '#/shelf/1/3')):
-        p2 = ctx.new_page(); p2.goto(base + 'stage.html'); p2.wait_for_selector('.vhub')
+        p2 = ctx.new_page(); p2.goto(base + 'index.html'); p2.wait_for_selector('.vhub')
         if drawer: act(p2, drawer)
         act(p2, act_); p2.wait_for_selector('.lsn'); ok(act_ + ' opens on the stage', route_ in p2.url and '/chapters/' not in p2.url); p2.close()
     ctx.close()

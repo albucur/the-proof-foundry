@@ -2,6 +2,12 @@
 
 *Dated 2026-12-13 · owner: Alex Bucur. Extracted from the M0 proposal (M0 section 2, full text in docs/plans/M0-proposal.md). Alex approved M0 with the recommended defaults on 2026-12-13; where later decisions changed something, docs/OWNER-RULES-LEDGER.md wins. Words like "Proposed" or "Awaiting reply" below are the original gate wording.*
 
+## Player character (updated 2026-12-24)
+- The hero is **the player**. The name is chosen in the app and defaults to **"Avi"**; stage code and data use `{{PLAYER}}`, formatted by `TPFStage.formatPlayerText()`.
+- **No hardwired "Avram"** in code, dialogue, alt text or item banks. "Avram" in this bible and in art file names means the visual character kit only.
+- **Primary tie-in: ice hockey.** Volleyball and drums are secondary; video games are core.
+- Iris's examiner look belongs to **The Assay** (it replaces the old assessment name in the tables below).
+
 ### 2.1 Cast table
 
 
@@ -11,7 +17,7 @@
 | **Kit Lemma** “the Intern” | Comic foil and over-eager helper | ~19; oversized apron, chalk in every pocket; enthusiastic and lovable | Cracks a vault plate whenever wrong; occasionally, gloriously, right (so Avram learns to check, not dismiss) |
 | **Archie** | Archimedes's hologram; the historical guide | Sunburnt, carries a sand tray for drawing; glitches when he goes off on lever tangents | Enters in Ch III; guide for the rest of the game |
 | **Uncle Paul** | Paul Erdős; keeper of The Book only | Suitcase, espresso, “My brain is open” | Appears only around The Book tier and The Book vault |
-| **Avram** | The hero, a teen | Drums and volleyball analogies; canonical refs refs/avram-arena-drums.png and refs/avram-bunk-stretch.png (from albucur/physics-workshop) | Never talked down to; his reasoning drives every lesson |
+| **Avram** | The hero, a teen | Ice hockey first, then drums and volleyball analogies; canonical refs refs/avram-arena-drums.png and refs/avram-bunk-stretch.png (from albucur/physics-workshop) | Never talked down to; his reasoning drives every lesson |
 | **The Pattern-Jumper** | Troublemaker | Leaps from a few examples to a “law” | Defeated by counterexamples (Ch I onward) |
 | **The Diagram-Faker** | Troublemaker | Draws secretly special figures (always-equilateral “any” triangles) | Defeated by dragging the figure until the fake theorem collapses (Ch IV) |
 | **The Zero-Divider** | Troublemaker | Sneaks a division by zero into “proofs” that 1 = 2 | Defeated by the illegal move check |
@@ -37,7 +43,7 @@
 |---|---|
 | Avram · lab look | teenage boy matching the canonical refs (avram-arena-drums.png, avram-bunk-stretch.png); rolled-sleeve work shirt over a tee, leather work apron, chalk on fingertips, drumsticks tucked in the apron pocket; front, ¾, side, back turnaround plus 3 expressions (focused, triumphant, ‘wait…what?’). |
 | Iris · default | ~17-year-old teen girl, deadpan, indigo hoodie with chalk dust on the sleeves, brass stylus behind one ear, practical boots; turnaround plus expressions (deadpan, raised eyebrow, rare half-smile). Teen-appropriate, modest, never glamourised. |
-| Iris · examiner look | Same character: glasses low on her nose, hair pinned up, brass clipboard, Break-It Hammer resting on one shoulder; used ONLY on IRIS ASKS screens. |
+| Iris · examiner look | Same character: glasses low on her nose, hair pinned up, brass clipboard, Break-It Hammer resting on one shoulder; used ONLY on The Assay screens. |
 | Kit Lemma | ~19-year-old intern, lanky, oversized canvas apron, chalk sticking out of every pocket, slightly singed eyebrows; expressions: thrilled, plate-cracked horror, quietly vindicated. |
 | Archie (hologram) | Archimedes as a translucent gold-white hologram: sunburnt, curly beard, simple Greek chiton, sand tray with compass marks; scan-line glitch variant for lever tangents. |
 | Uncle Paul | Paul Erdős as keeper of The Book: slight older man, rumpled suit, battered suitcase, tiny espresso cup, open warm expression; stands beside a sealed brass Book vault door. |

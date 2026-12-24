@@ -1,6 +1,18 @@
 # ART PIPELINE · The Proof Foundry
 
-*Dated 2026-12-13 · owner: Alex Bucur · everything here was used to make the 40 Chapter I panels and 8 cast portraits. Source files live in `production/art/` (see `production/README.md`).*
+*Updated 2026-12-24 · owner: Alex Bucur · everything here was used to make the 40 Chapter I panels and 8 cast portraits. Source files live in `production/art/` (see `production/README.md`).*
+
+## Current rules (2026-12-24; these win over anything below)
+- **Generate directly at the slot's exact aspect ratio**, sharp at 2× the displayed size. **Never crop**, and never generate 2×2 or multi-panel sheets.
+- **Chapter framing:** every chapter has opening and closing art; chapter landing views use whole, proportionally scaled thumbnails of story scenes. Slot list: `docs/ART-PLAN.md`.
+- **Typography:** no lettering is painted into art. Text laid over art is coded and at least 16 px on screen.
+- **Character kit is strict:** one face, one age, one build per character across every image; check each image against the kit and reroll on drift.
+- **Precision diagrams:** all math visuals are coded SVG/KaTeX, computed from real geometry, never cartoonish. If a diagram cannot be made right it is left out.
+- **The player character** is named by the player (default "Avi"); prompts and alt text never hardwire a name into the app. Ice hockey is the primary tie-in.
+- Next step (M5): regenerate art under these rules. The current Chapter I panels predate them.
+
+## History: how the Chapter I art was made (superseded method)
+The sheet-and-crop steps below are a record of the 2026-12-13 art. Do not follow §2 and §3 for new art where they mention sheets, grids or cropping.
 
 ## 0. Rules (from `docs/WORKFLOW-RULES.md` rule 11)
 - **Style:** "Chalk & Brass Foundry", painted anime / game-cinematic, **bright, high-key, sunlit** (golden-hour sandstone, honey-oak benches, polished brass shelves, royal-indigo chalk wall, star-chart dome). Warm/cool contrast; **never dark, murky or muddy**. The approved look is `production/art/swatch/tpf-style-swatch-v2.jpg` (also `refs/`). Swatch **v1 was rejected as too dark**; v2 is approved. Teen-appropriate, no violence.

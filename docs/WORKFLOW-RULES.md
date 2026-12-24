@@ -2,6 +2,8 @@
 
 *Dated 2026-12-13 · owner: Alex Bucur · non-negotiable. Every rule below came from the owner or is a standing guardrail he approved. If a rule seems to conflict with a task, stop and ask Alex; never quietly bend a rule.*
 
+> **Update 2026-12-24** (ledger section E wins where the text below differs): publish directly from your own computer with the vault token, not through a cloud agent; keep two backup branches; the QA gate is the stage suites (HANDOVER §4), not `test_v1.py`; art is generated at slot size and never cropped.
+
 ## 1. Owner
 **Alex Bucur is the owner everywhere**: README, STATUS, docs, footer, credits, commit messages. An earlier default pseudonym in the M0 proposal was overridden by Alex on 2026-12-13. The words that pseudonym used must never appear in the repo (`tools/test_v1.py` greps for them).
 

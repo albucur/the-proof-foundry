@@ -1,0 +1,82 @@
+/* The Assay (M4). Tokens: stage-tokens.css. Logical sizes keep >=16px text and >=44px targets on screen. */
+.asy{flex:1;min-width:0;min-height:0;display:flex;gap:18px}
+.asy-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}
+.asy-side{flex:none;width:336px}
+.asy-side .scrollp>*{margin-bottom:14px!important}
+.asy-side h2{font:700 24px/1.2 var(--tpf-serif);color:var(--tpf-brass-hi)}
+.asy-side p,.asy-side li{font-size:var(--tpf-t-ui)}
+.asy-side .scwrap.fits .scbar,.asy-side .scwrap.fits .fade{display:none}
+.asy-foot{display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--tpf-brass-line)}
+.asy-foot button{width:100%;white-space:nowrap}
+.asy-foot .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.asy-foot .pair button{padding:6px 6px;font-size:var(--tpf-t-min)}
+.asy-claim{font:700 var(--tpf-t-h2)/1.25 var(--tpf-serif);color:#fff6dc}
+.asy-claim.stamped{font:400 26px/1.3 var(--tpf-stencil);color:var(--tpf-emerald);border:2px dashed var(--tpf-emerald);border-radius:8px;padding:10px 14px}
+.stampline{font-family:var(--tpf-stencil);color:var(--tpf-brass-hi)}
+.stampline.on{color:var(--tpf-emerald)}
+.hintline{border:1px dashed var(--tpf-brass);border-radius:var(--tpf-r);padding:10px 12px}
+.verdict{font-weight:600}
+.verdict.ok{color:var(--tpf-emerald)} .verdict.no{color:var(--tpf-rust)}
+.why{color:var(--tpf-dim)}
+.key-chain{margin:0;padding-left:24px}
+
+/* briefing ladder and results */
+.ladder,.results{flex:1;min-height:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
+button.rungbtn{width:100%;padding:8px 14px;background:linear-gradient(180deg,var(--tpf-card),var(--tpf-panel));border-color:var(--tpf-hair);border-left:5px solid var(--tpf-brass-mid);text-align:left}
+button.rungbtn:disabled{opacity:1;border-left-color:var(--tpf-line)}
+button.rungbtn.passed{border-left-color:var(--tpf-emerald)}
+.rung,.rrow{display:flex;align-items:center;gap:14px;width:100%}
+.rrow{padding:8px 14px;border:1.5px solid var(--tpf-hair);border-left:5px solid var(--tpf-line);border-radius:var(--tpf-r);background:var(--tpf-card)}
+.rrow.ok{border-left-color:var(--tpf-emerald)} .rrow.no{border-left-color:var(--tpf-rust)}
+.rnum{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 24px var(--tpf-stencil);color:var(--tpf-brass-hi);border:2px solid var(--tpf-brass-mid)}
+.rtext{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-weight:400;font-size:var(--tpf-t-min);line-height:1.2}
+.rtext b{font:700 22px/1.2 var(--tpf-serif);color:var(--tpf-chalk)}
+.rmeta{color:var(--tpf-dim)}
+.rstate{flex:none;width:200px;display:flex;flex-direction:column;gap:4px;text-align:right;font-weight:400;font-size:var(--tpf-t-min);line-height:1.2;color:var(--tpf-dim)}
+.rstate b{font:400 21px var(--tpf-stencil);letter-spacing:.05em;color:var(--tpf-brass-hi)}
+.passed .rstate b,.rrow.ok .rstate b{color:var(--tpf-emerald)}
+.rrow.no .rstate b{color:var(--tpf-rust)}
+.meter{position:relative;height:12px;margin:4px 0;border-radius:6px;background:var(--tpf-navy);border:1px solid var(--tpf-line)}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--tpf-brass)}
+.rrow.ok .meter i{background:var(--tpf-emerald)} .rrow.no .meter i{background:var(--tpf-rust)}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-2px;background:var(--tpf-chalk)}
+
+/* a question */
+.asy-head{display:flex;align-items:center;gap:14px;font:500 var(--tpf-t-min)/1.2 var(--tpf-mono)}
+.badge{padding:5px 12px;border-radius:999px;border:1.5px solid var(--tpf-brass);color:var(--tpf-brass-hi);white-space:nowrap}
+.badge.t4{border-color:var(--tpf-kit);color:var(--tpf-kit)}
+.asy-head .qn{flex:1;text-align:right;color:var(--tpf-dim)}
+.fuel{color:var(--tpf-brass)}
+.pbar{display:flex;gap:6px;flex:none;height:10px}
+.pbar i{flex:1;border-radius:5px;background:var(--tpf-hair)}
+.pbar i.now{outline:2px solid var(--tpf-brass-hi)}
+.pbar i.ok{background:var(--tpf-emerald)} .pbar i.no{background:var(--tpf-rust)}
+.prompt{flex:none;padding:8px 14px;font-size:21px;line-height:1.3;background:var(--tpf-panel);border:1px solid var(--tpf-brass-line);border-radius:var(--tpf-r)}
+.answers{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
+.stages{display:flex;flex-direction:column;gap:10px;min-height:0}
+.stages>div{display:flex;flex-direction:column;gap:6px}
+.q{font-weight:600;font-size:var(--tpf-t-ui)}
+.choices{display:flex;flex-direction:column;gap:6px}
+.stages>div.choices{flex-direction:column}
+.choices.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices button.choice{width:100%;justify-content:flex-start;text-align:left;padding:4px 12px;font-weight:400;font-size:19px;line-height:1.2;background:var(--tpf-card);border-color:var(--tpf-line)}
+.choices.one:not(.tight):not(.lines) button.choice{min-height:54px}
+.choices button.choice:disabled{opacity:1}
+.choices button.choice.sel{border:2px solid var(--tpf-brass);background:var(--tpf-raised)}
+.choices button.choice.good{border:2px solid var(--tpf-emerald);background:#10392f}
+.choices button.choice.bad{border:2px solid var(--tpf-rust);background:#3d1c26}
+.choice .lbl{display:block}
+.choice em{color:var(--tpf-brass-hi);font-style:normal;white-space:nowrap}
+.slot{display:inline-block;min-width:1.4em;font-family:var(--tpf-mono);color:var(--tpf-brass-hi)}
+.fields{display:flex;flex-direction:column;gap:10px}
+.field{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.field input{width:200px;min-height:56px;padding:6px 12px;font-size:24px;background:var(--tpf-navy);border:1.5px solid var(--tpf-line);border-radius:var(--tpf-r)}
+.field .key{font-family:var(--tpf-mono);font-size:var(--tpf-t-min);color:var(--tpf-brass-hi)}
+.field .key.good{color:var(--tpf-emerald)}
+.strips2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;min-height:0}
+.strips2>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.strips2 .choices{gap:4px}
+#stage .strips2 .choices button.choice{min-height:var(--tpf-hit);font-size:19px;line-height:1.15;padding:2px 10px}
+/* math inside questions: keep scripts and binomials above the text floor */
+#stage .asy .katex{font-size:1.2em}
+#stage .asy .katex .mtight{font-size:max(1em,16px)}

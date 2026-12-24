@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M1 stage checks: stage.html across four iPad-landscape style viewports.
+"""M1 stage checks: index.html across four iPad-landscape style viewports.
 Run: .venv/bin/python tools/test_stage_m1.py   (writes tools/shots/m1-*.png)"""
 import base64, functools, http.server, os, re, sys, threading
 from playwright.sync_api import sync_playwright
@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, 'tools', 'shots'); os.makedirs(SHOTS, exist_ok=True)
 VIEWPORTS = [(1024, 768), (1180, 820), (1366, 1024), (1440, 900)]
-NEW_FILES = ['stage.html', 'assets/js/stage-shell.js', 'assets/js/stage-lesson.js', 'assets/css/stage-lesson.css', 'assets/css/stage.css',
+NEW_FILES = ['index.html', 'assets/js/stage-shell.js', 'assets/js/stage-lesson.js', 'assets/css/stage-lesson.css', 'assets/css/stage.css',
              'assets/css/stage-tokens.css', 'assets/css/stage-fonts.css', 'assets/icons/go-ring.svg']
 results = {}; current = ['static']
 
@@ -87,7 +87,7 @@ def run(browser, base, w, h, shots):
     def shot(name):
         if shots: pg.wait_for_timeout(200); pg.screenshot(path=os.path.join(SHOTS, 'm1-%s.png' % name))
 
-    pg.goto(base + 'stage.html'); pg.wait_for_selector('.hub')
+    pg.goto(base + 'index.html'); pg.wait_for_selector('.hub')
     ok('default route is #/home', route(pg) == '#/home')
     home = audit(pg, 'home')
     ok('home: stage fills the screen', pg.evaluate("(() => { const r = document.getElementById('stage').getBoundingClientRect(); return Math.abs(r.width - innerWidth) < 1.5 && Math.abs(r.height - innerHeight) < 1.5; })()"))

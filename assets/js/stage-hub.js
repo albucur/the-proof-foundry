@@ -1,21 +1,11 @@
 /* The Proof Foundry · Vault Hub (M2). Real progress, CODEX, Scrap Heap, Margin Notes, toys,
-   Assay pool and save data on the fixed stage. Read by stage.html after stage-shell.js.
+   Assay pool and save data on the fixed stage. Read by index.html after stage-shell.js.
    Every string from the data files passes through disp() before it is shown. */
 (function (S, g) {
   'use strict';
   var h = S.h, TPF = g.TPF, store = TPF.store;
-  var OLD_NAME = new RegExp('Av' + 'ram', 'g');
-  var RETIRED = [
-    [new RegExp('\\s*\\(Finale:\\s*REMOVE' + ' ONE AXIOM\\)', 'gi'), ''],
-    [new RegExp('IRIS' + ' ASKS', 'gi'), 'The Assay'],
-    [new RegExp('check' + 'rides?', 'gi'), 'Assay']
-  ];
   /* data string -> what the player sees (names are stripped of <>&"{} by the shell, so this is safe in HTML) */
-  function disp(s) {
-    s = String(s === null || s === undefined ? '' : s);
-    RETIRED.forEach(function (r) { s = s.replace(r[0], r[1]); });
-    return S.formatPlayerText(s.replace(OLD_NAME, function () { return S.getPlayerName(); }));
-  }
+  function disp(s) { return S.formatPlayerText(s === null || s === undefined ? '' : s); }
   function T(tag, cls, text) { return h(tag, { 'class': cls, text: disp(text) }); }
   function rich(tag, cls, html) { return h(tag, { 'class': cls, html: disp(html) }); }
   function btn(act, text, onclick, attrs) {
@@ -180,6 +170,7 @@
     var kids = [head];
     if (s.id === '1') {
       var one = shelfOne();
+      kids = [h('div', { 'class': 'vhead' }, [head, btn('open-assay', g.TPFStageAssay.stamped() ? 'ASSAY ✓ STAMPED' : 'THE ASSAY ▸', function () { S.go('#/assay/1'); }, { 'class': 'vassay' })])];
       kids.push(h('div', { 'class': 'vtop' }, [
         h('img', { 'class': 'vhero', src: HERO.img, alt: disp(HERO.alt) }),
         h('div', { 'class': 'vinfo' }, [T('p', 'vclaim', s.claim),
@@ -214,7 +205,6 @@
   function openCards() { return cards().filter(store.cardOpen).length; }
   function openNotes() { return records().filter(store.recordOpen).length; }
   function pinsGot() { return TPF.isOpen() ? g.TPF_VAULT.pins.map(function (p) { return p.n; }) : store.pins(); }
-  function items() { return (g.TPF_RIDE_DATA && g.TPF_RIDE_DATA.ITEMS) || []; }
 
   /* rebuild a pop-up body in place, keeping keyboard focus on the same control */
   function live(cols, fill) {
@@ -325,35 +315,6 @@
     }
   });
 
-  var TIERS = [['T1', 'Conceptual Check', 'Sketch loft'], ['T2', 'Straightforward Application', 'Workbench floor'], ['T3', 'Synthesis', 'Theorem kiln'], ['T4', 'Creative Construct', 'Book vault']];
-  function tierState(i) {
-    var t = TIERS[i][0];
-    if (store.ridePassed(t)) return 'PASSED';
-    if (TPF.isOpen()) return 'OPEN';
-    if (i === 0) return store.lessonsDone() === 4 ? 'OPEN' : 'LOCKED';
-    if (i === 3) return store.ridePerfect('T3') ? 'OPEN' : 'SEALED';
-    return store.ridePassed(TIERS[i - 1][0]) ? 'OPEN' : 'LOCKED';
-  }
-  S.modal('hub-assay', {
-    label: 'The Assay', kicker: 'The Assay · Shelf I', title: 'Test the Metal Before It Gets Stamped',
-    render: function (cols) {
-      var left = h('div', {}, TIERS.map(function (t, i) {
-        var n = items().filter(function (x) { return x.tier === t[0]; }).length;
-        return h('div', { 'class': 'tier', 'data-tier': t[0] }, [
-          h('div', {}, [T('span', null, (i + 1) + ' · ' + t[1]), T('small', null, t[2] + ' · ' + n + ' items in the pool')]),
-          T('span', 'state', tierState(i))
-        ]);
-      }));
-      var right = h('div', {}, [
-        T('h3', null, items().length + '-item pool ready'),
-        T('p', null, 'Tiers open in order. Tier 1 opens when all four Shelf I lessons are vaulted. The fourth tier stays sealed until a perfect Tier 3 run.'),
-        T('p', null, 'The Assay moves onto this stage in a later build step. Your tier results are already read from your save.'),
-        h('p', { 'class': 'irisnote' }, [h('b', { text: 'Iris: ' }), T('span', null, 'Nothing gets stamped on a feeling, {{PLAYER}}.')])
-      ]);
-      add(cols, [left, right]);
-    }
-  });
-
   /* ---------- save and demo ---------- */
   function exportJSON() { return JSON.stringify(store.raw(), null, 2); }
   function parseSave(text) {
@@ -424,6 +385,7 @@
             h('div', { 'class': 'btns' }, [btn('demo-off', mode === 'prof' ? 'EXIT PROFESSOR' : 'EXIT DEMO', function () { TPF.admin.setMode('student'); ui.demoMsg = 'Saving is back on.'; S.refresh(); }, { 'class': 'pri' })])]);
         }
         right.appendChild(h('p', { 'class': 'status', role: 'status', text: ui.demoMsg || '' }));
+        right.appendChild(h('p', { 'class': 'vmeta build', text: 'build ' + (g.TPF_BUILD || '') }));
         add(cols, [left, right]);
       });
     }
@@ -437,11 +399,11 @@
       ['scrap', 'scrap', 'Scrap Heap', g.TPF_VAULT.pins.length + ' pins'],
       ['notes', 'notes', 'Margin Notes', openNotes() ? openNotes() + ' found' : 'None yet'],
       ['toys', 'toys', 'Toys', LESSONS.length + ' benches'],
-      ['assay', 'assay', 'The Assay', items().length + ' items ready'],
+      ['assay', 'assay', 'The Assay', g.TPFStageAssay.summary()],
       ['save', 'save', 'Save / Demo', mode === 'student' ? 'Demo is off' : mode === 'prof' ? 'Professor on' : 'Demo is on']
     ].map(function (d) {
-      return h('button', { type: 'button', 'class': 'drawer ' + d[0] + (d[0] === 'save' && mode !== 'student' ? ' demo-on' : ''), 'data-act': 'drawer-' + d[0], 'data-opens': 'hub-' + d[0],
-        onclick: function () { ui.armed = false; ui.msg = ''; ui.demoMsg = ''; S.openModal('hub-' + d[0]); } },
+      return h('button', { type: 'button', 'class': 'drawer ' + d[0] + (d[0] === 'save' && mode !== 'student' ? ' demo-on' : ''), 'data-act': 'drawer-' + d[0], 'data-opens': d[0] === 'assay' ? null : 'hub-' + d[0],
+        onclick: function () { if (d[0] === 'assay') return S.go('#/assay/1'); ui.armed = false; ui.msg = ''; ui.demoMsg = ''; S.openModal('hub-' + d[0]); } },
         [S.icon(d[1]), h('span', {}, [h('span', { 'class': 'd-name', 'data-nocut': true, text: d[2] }), h('span', { 'class': 'd-sub', 'data-nocut': true, text: d[3] })])]);
     });
   }

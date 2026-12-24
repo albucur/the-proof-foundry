@@ -69,8 +69,8 @@
 "eq_raw": "`40² + 40 + 41 = 40 · 41 + 41 = 41²`; `n = 41k ⇒ n² + n + 41 = 41(41k² + k + 1)`",
 "sym": "<span data-tex=\"n\">n</span>, <span data-tex=\"k\">k</span>, <span data-tex=\"^{2}\">²</span>",
 "sym_raw": "`n`, `k`, `²`",
-"who": "Euler (formula); Avram (vault plate)",
-"who_raw": "Euler (formula); Avram (vault plate)",
+"who": "Euler (formula); {{PLAYER}} (vault plate)",
+"who_raw": "Euler (formula); {{PLAYER}} (vault plate)",
 "when": "1772 / today",
 "when_raw": "1772 / today",
 "limits": "It says the machine fails, not how often. Between failures it still prints many primes.",
@@ -137,8 +137,8 @@
 "bonus_raw": "",
 "lite": "Physics: confirm by measuring. Maths: confirm by proving.",
 "lite_raw": "Physics: confirm by measuring. Maths: confirm by proving.",
-"deep": "A physical law is provisional and can be overturned by a better experiment; a proved theorem cannot be overturned, only its assumptions questioned (Finale: REMOVE ONE AXIOM).",
-"deep_raw": "A physical law is provisional and can be overturned by a better experiment; a proved theorem cannot be overturned, only its assumptions questioned (Finale: REMOVE ONE AXIOM)."
+"deep": "A physical law is provisional and can be overturned by a better experiment; a proved theorem cannot be overturned, only its assumptions questioned.",
+"deep_raw": "A physical law is provisional and can be overturned by a better experiment; a proved theorem cannot be overturned, only its assumptions questioned."
 },
 {
 "id": "ch1-f2-c1",

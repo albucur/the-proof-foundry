@@ -1,13 +1,13 @@
 {
   "name": "the-proof-foundry",
-  "version": "1.1.2",
+  "version": "2.0.0-alpha",
   "private": true,
   "description": "The Proof Foundry: static, offline-first, iPad-first math course site. No runtime dependencies (KaTeX is vendored in assets/vendor/katex). Node is only used by the QA scripts.",
   "engines": { "node": ">=20" },
   "scripts": {
     "export-items": "node tools/export_items.js",
     "check-tex": "node tools/check_tex.js tools/out-tex.json",
-    "qa": "node tools/export_items.js && python3 tests/verify_math.py && node tools/check_tex.js tools/out-tex.json && python3 tools/test_v1.py"
+    "qa": "node tools/export_items.js && python3 tests/verify_math.py && node tools/check_tex.js tools/out-tex.json && node tools/check_tex.js tools/tex-assay.json && python3 tools/test_stage_m1.py && python3 tools/test_stage_m2.py && python3 tools/test_stage_m3.py && python3 tools/test_stage_m4.py"
   },
   "dependencies": {},
   "devDependencies": {}

@@ -1,6 +1,6 @@
 # OWNER RULES LEDGER · The Proof Foundry
 
-*Last updated 2026-12-13 · owner: Alex Bucur.* Every decision and standing rule, with its date. A build must satisfy all of them. Rules about how to work are in full in `docs/WORKFLOW-RULES.md`; this ledger is the decision record. New decisions go at the bottom of the matching section with the date and who decided (Alex unless stated).
+*Last updated 2026-12-24 · owner: Alex Bucur.* Every decision and standing rule, with its date. A build must satisfy all of them. Rules about how to work are in full in `docs/WORKFLOW-RULES.md`; this ledger is the decision record. New decisions go at the bottom of the matching section with the date and who decided (Alex unless stated).
 
 ## A. Standing rules and guardrails
 | # | Date | Decision |
@@ -12,20 +12,20 @@
 | A5 | 2026-12-13 | **Hosting:** GitHub Pages from `main` root with `.nojekyll` at https://albucur.github.io/the-proof-foundry/index.html (public repo `albucur/the-proof-foundry`). Not Vercel unless Alex says so. |
 | A6 | 2026-12-13 | **Version stamp:** each release shows its version (build label `build vX.Y.Z`, `STATUS.md`, service worker cache `tpf-vX.Y.Z`). |
 | A7 | 2026-12-13 | **Audience:** written for Avram, a teen: full teen level, no talking down; calculus vocabulary stays out of Chapter I. |
-| A8 | 2026-12-13 | **Release hygiene:** QA gate 100% green before any package; living docs updated every milestone; keep the previous 1–2 backups, ask Alex before the first prune. |
+| A8 | 2026-12-13 | **Release hygiene:** QA gate 100% green before any package; living docs updated every milestone; backups per E11. |
 | A9 | 2026-12-13 | **Approvals:** milestone gate (no build without Alex's approved plan, numbered, conservative); never publish a partial milestone; push to `main` and any other externally visible action only on his explicit OK. |
-| A10 | 2026-12-13 | **Where work happens:** build, test, screenshot and visually review only on the bot's own computer; a cloud coding agent only publishes a finished, verified archive in a fresh run (verify SHA-256, backup branch, replace main keeping structure, commit and push, STATUS follow-up commit, live 200 + sw cache check). Clean reports omit SHAs and hashes. |
+| A10 | 2026-12-13 | **Where work happens:** build, test, screenshot and visually review only on the bot’s own computer; publishing per E12. Clean reports omit SHAs and hashes. |
 | A11 | 2026-12-13 | **Cost and stability:** look at screenshots once, long jobs in the background, save milestones, ping Alex only at real milestones (at most every 10–20 min unless important), check usage before big batches. |
 | A12 | 2026-12-13 | **Privacy of the public repo:** no passcodes/tokens/emails/account IDs, no real photos of real people, no school name or country, no home city, no ages beyond "a teen". |
 
 ## B. Concept, cast and structure (M0, approved 2026-12-13 "all defaults" unless noted)
 | # | Decision |
 |---|---|
-| B1 | **Examiner:** Iris, "Inspector of Reasoning, Invariants & Spoofs" (female, about 17, black hair in a bun, indigo hoodie, brass stylus). Examiner look (glasses low, hair pinned up, clipboard) appears ONLY on IRIS ASKS. |
+| B1 | **Examiner:** Iris, "Inspector of Reasoning, Invariants & Spoofs" (female, about 17, black hair in a bun, indigo hoodie, brass stylus). Examiner look (glasses low, hair pinned up, clipboard) appears ONLY on The Assay (renamed 2026-12-24, E7). |
 | B2 | **Intern:** Kit Lemma (about 19; wrong in a new way each chapter, right when it counts). |
 | B3 | **Guide and keeper:** **Archie** (Archimedes's hologram) enters in **Chapter III** and guides the rest of the game; **Uncle Paul** (Erdős) appears **only** around The Book tier and The Book vault. |
-| B4 | **Tiers (IRIS ASKS):** four tiers, **Sketch → Workbench → Theorem → The Book** (The Book is cloaked until unlocked). |
-| B5 | **Structure:** **nine chapters + a Finale**; Finale = REMOVE ONE AXIOM, ALL-UP TEST, OPEN PROBLEMS SHELF. Shelf titles: I The Liar's Workshop · II Algebra You Can See · III Line Meets Circle · IV One Clever Line · V The Spinning Circle · VI The Undo Machine · VII Clock Codes · VIII Networks & Chance · IX Taming Infinity. |
+| B4 | **Tiers:** the original four-tier names (Sketch, Workbench, Theorem, The Book) survive as zone names; the tier meanings are superseded by E7. |
+| B5 | **Structure:** **nine chapters + a Finale**; Finale = the Dependency Map, The Master Stamp, the Open Problems Shelf (revised 2026-12-24, E6/E7). Shelf titles: I The Liar's Workshop · II Algebra You Can See · III Line Meets Circle · IV One Clever Line · V The Spinning Circle · VI The Undo Machine · VII Clock Codes · VIII Networks & Chance · IX Taming Infinity. |
 | B6 | **Calibration:** Algebra I / intro Geometry baseline; anything beyond is flagged `heavy:1` (data only, hidden from the student); advanced proof techniques `adv:1`. |
 | B7 | **Anchor text:** Lockhart's *Measurement* is the spirit/spine; one Gamow (Geo) cameo only, at Hilbert's Hotel, cued as `BONUS:`. |
 | B8 | **Repo slug:** `albucur/the-proof-foundry`, public. |
@@ -52,4 +52,21 @@
 | D1 | 2026-12-13 | **v1.1 UI (Alex feedback):** every story panel plus its text fits one iPad screen, no scroll (fit gate at 1024×690 and 1180×740); text size is right, do not change it; navigation ← dots → with n/N like the Oil-and-Water sample but on dark; icons on all tabs, consistent across the app; navy dark theme. |
 | D2 | 2026-12-13 | **v1.1.1:** the real **Demo** passcode hash is shipped (hash only; plaintext known only to Alex). **Professor mode deferred** until there are saved games and scores to watch; its hash stays a placeholder. |
 | D3 | 2026-12-13 | **v1.1.2:** zero-start handover pack (this release): docs, toolchain, art pipeline and skills brought into the repo so a bot on another account can continue. |
-| D4 | 2026-12-13 | Open: **next milestone** (Chapter 0 · Bench Check vs Chapter II) awaiting Alex; backup prune awaiting his OK; Professor passcode later. |
+| D4 | 2026-12-13 | Professor passcode later. Backup handling is now E11. |
+| D5 | 2026-12-24 | **v2.0.0-alpha:** Chalk & Brass stage is `index.html`; `stage.html` and the old student pages redirect into it. |
+
+## E. Decisions of 2026-12-24 (Alex)
+| # | Decision |
+|---|---|
+| E1 | **Art is generated directly at its slot size** (crisp at 2×). No 2×2 sheets and no cropping, ever. |
+| E2 | **Font floor:** nothing below 16 px on screen; zero-scroll, iPad-first stage. |
+| E3 | **Every chapter has opening and closing art**, and every story or lesson on a chapter landing view has a proper thumbnail. |
+| E4 | **Diagrams and math visuals are precise and never cartoonish.** If one cannot be made right, it is not used. |
+| E5 | **Interactive math pop-ups and hands-on visuals** wherever they help (the Build the Suit standard: scrub a curve, move a point on a circle). |
+| E6 | **Retired:** the rule-switch toy feature ("Break One Rule") and the "REMOVE ONE AXIOM" finale. Counterexamples, contradictions and Scrap Heap pins stay. |
+| E7 | **The assessment is The Assay**, four tiers: Conceptual Check, Straightforward Application, Multi-Theorem / Recursive Synthesis, Creative Construct. Aims: about 80% (Tiers 1–2), 70% (Tier 3), 55–65% (Tier 4), then tune from play. The finale exam is **The Master Stamp**. |
+| E8 | **The player’s name is chosen by the player; the default is "Avi".** No hardwired name in code or dialogue. |
+| E9 | **Ice hockey** is the primary tie-in. |
+| E10 | **Overnight batches** run independently with one all-in Morning Report listing every judgment call; check usage before each batch and stop around 80%. |
+| E11 | **Two backup branches** are kept. |
+| E12 | **Publishing is done directly from the bot’s own computer** with the vault GitHub token, on Alex’s "publish". For the 2026-12-24 overnight batch he also said to push verified backups and the latest verified build to `main`. |

@@ -5,3 +5,4 @@ __pycache__/
 .DS_Store
 tools/items.json
 .venv/
+tools/tex-assay.json

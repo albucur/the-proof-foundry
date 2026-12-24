@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""M3 Chapter I lesson stage checks: stage.html across four viewports.
+"""M3 Chapter I lesson stage checks: index.html across four viewports.
 Run: .venv/bin/python tools/test_stage_m3.py   (writes tools/shots/m3-*.png)"""
 import base64, functools, http.server, os, re, sys, threading
 from playwright.sync_api import sync_playwright
 import test_stage_m1 as m1
 from test_stage_m1 import ok, audit, act, body_text, modal_open, ROOT, SHOTS, VIEWPORTS
 
-NEW_FILES = ['stage.html', 'assets/js/stage-ch1-data.js', 'assets/js/stage-ch1-toys.js', 'assets/js/stage-ch1-bench.js',
+NEW_FILES = ['index.html', 'assets/js/stage-ch1-data.js', 'assets/js/stage-ch1-toys.js', 'assets/js/stage-ch1-bench.js',
              'assets/js/stage-lesson.js', 'assets/css/stage-lesson.css', 'assets/js/stage-hub.js']
 OLD = 'av' + 'ram'
 RETIRED = re.compile('break one|remove one' + ' axiom|iris' + ' asks|check' + ' ?ride|all-up' + ' test', re.I)
@@ -128,9 +128,9 @@ def run(br, base, w, h, shots):
     ctx = br.new_context(viewport={'width': w, 'height': h}, service_workers='block')
     pg = ctx.new_page(); errors, external = [], []
     pg.on('pageerror', lambda e: errors.append(str(e)))
-    pg.on('console', lambda m: errors.append(m.text) if m.type in ('error', 'warning') else None)
+    pg.on('console', lambda m: errors.append(m.text) if m.type in ('error', 'warning') and 'blocked by Playwright' not in m.text else None)
     pg.on('request', lambda r: external.append(r.url) if not r.url.startswith((base, 'data:', 'blob:')) else None)
-    pg.goto(base + 'stage.html'); pg.wait_for_selector('.vhub')
+    pg.goto(base + 'index.html'); pg.wait_for_selector('.vhub')
     def snap(n):
         pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(350); pg.screenshot(path=os.path.join(SHOTS, 'm3-%s.png' % n))
     shot = snap if shots else None
@@ -138,7 +138,7 @@ def run(br, base, w, h, shots):
     for k in (1, 2, 3, 4):
         L = 'I.%d' % k
         act(pg, 'lesson-%d' % k); pg.wait_for_selector('.lsn')
-        ok(L + ': opens on the stage', pg.evaluate('location.pathname + location.hash').endswith('stage.html#/shelf/1/%d' % k))
+        ok(L + ': opens on the stage', pg.evaluate('location.pathname + location.hash').endswith('index.html#/shelf/1/%d' % k))
         total = 14 if k == 4 else 13
         ok(L + ': beat counter', 'Beat 1 of %d' % total in text(pg))
         if k == 1: ok('I.1 starts with the chapter opening', kind(pg) == 'opening' and 'CHAPTER I OPENS' in text(pg).upper())

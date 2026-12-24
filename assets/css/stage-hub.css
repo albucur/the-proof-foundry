@@ -94,3 +94,6 @@ img.vhero{width:344px;height:260px;padding:4px;background:var(--tpf-grain),var(-
 .cols input[type=password]{min-height:56px;width:100%;padding:8px 14px;font-size:22px;background:var(--tpf-navy);border:1.5px solid var(--tpf-line);border-radius:var(--tpf-r)}
 .cols .btns{display:flex;flex-wrap:wrap;gap:8px}
 .cols .status{min-height:52px;font-size:var(--tpf-t-min);color:var(--tpf-brass-hi)}
+/* Shelf I plate: The Assay sits beside the shelf title */
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vassay{flex:none;white-space:nowrap}

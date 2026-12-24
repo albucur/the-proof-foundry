@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent math verification for The Proof Foundry, Chapter I (sympy + networkx).
 Runs tools/export_items.js (Node) to dump the live item bank, then re-derives every answer from first principles:
-all 30 checkride items x 200 seeds, the 4 Forge Job answer keys, the 4 toys' key numbers, MC trap labels,
+all 30 Assay items x 200 seeds, the 4 Forge Job answer keys, the 4 toys' key numbers, MC trap labels,
 proof-strip chains and the CODEX badge audit. Exit code 0 only if every check passes."""
 import json, os, re, subprocess, sys, itertools
 from math import comb, prod
@@ -56,12 +56,18 @@ EVS = {'n2n41': (lambda n: n * n + n + 41, 0, False), 'n2mn41': (lambda n: n * n
        'n2n17': (lambda n: n * n + n + 17, 0, False), 'mersenne': (lambda p: 2 ** p - 1, 2, True)}
 BREAK = {k: smallest_break(*v) for k, v in EVS.items()}
 
-# ---------- 1. checkride items x 200 seeds ----------
+# ---------- 1. Assay items x 200 seeds ----------
 items = D['items']
 check('30 items', len(items) == 30)
 tiers = {}
 for it in items: tiers[it['tier']] = tiers.get(it['tier'], 0) + 1
 check('tier sizes 8/8/8/6', tiers == {'T1': 8, 'T2': 8, 'T3': 8, 'T4': 6})
+check('tier taxonomy', [t['name'] for t in D['tiers']] == ['Conceptual Check', 'Straightforward Application', 'Multi-Theorem / Recursive Synthesis', 'Creative Construct'])
+check('every item tagged', all(it['tierName'] == D['tiers'][int(it['tier'][1]) - 1]['name'] for it in items))
+for t in D['tiers']:
+    n = sum(1 for it in items if it['tier'] == t['id'])
+    lo, hi = {'T1': (0.75, 0.85), 'T2': (0.75, 0.85), 'T3': (0.65, 0.72), 'T4': (0.55, 0.65)}[t['id']]
+    check('pass mark near target ' + t['id'], 0 < t['pass'] <= t['show'] <= n and lo <= t['pass'] / t['show'] <= hi)
 check('9 formats', len({it['fmt'] for it in items}) == 9)
 FMT_OK = {'tools', 'commit', 'bug', 'plan', 'mc', 'argue', 'break', 'illegal', 'proof_strip'}
 check('formats known', {it['fmt'] for it in items} <= FMT_OK)
@@ -92,7 +98,13 @@ for it in items:
             check(tag + ' tools set', sorted(a['set']) == [i for i, t in enumerate(o['tools']) if t['ok']])
         elif f == 'argue':
             check(tag + ' argue picks', len(a['picks']) == len(o['stages']) and all(0 <= p < len(s['options']) for p, s in zip(a['picks'], o['stages'])))
-        if iid == 'S2': check(tag, a['values'] == [41 ** 2 + 41 + 41, 43] and 41 ** 2 + 41 + 41 == 41 * 43)
+        if iid == 'S2':
+            check(tag + ' 40 successes then 41^2', all(sp.isprime(n * n + n + 41) for n in range(40)) and 40 ** 2 + 40 + 41 == 41 ** 2 and o['options'][ch]['t'].startswith('A reason that covers every n'))
+        if iid == 'H7':
+            # model-check the negation: over every truth table of P on a 4-element domain, exactly one option equals not(for all n, P(n))
+            sem = {'some-not': lambda t: any(not x for x in t), 'all-not': lambda t: all(not x for x in t), 'some': lambda t: any(t), 'none': lambda t: not any(t)}
+            good = [i for i, x in enumerate(o['options']) if all(sem[x['q']](t) == (not all(t)) for t in itertools.product([False, True], repeat=4))]
+            check(tag + ' exact negation', good == [ch])
         if iid == 'S4':
             N = prod(o['list']) + 1; check(tag, a['values'] == [N, min(sp.primefactors(N))])
         if iid == 'W2':
@@ -103,7 +115,7 @@ for it in items:
             d, l, m, _ = board(8, 8, {(0, 0), (7, 7)}); check(tag, a['values'] == [d, l] and m < 31)
         if iid == 'W3':
             aa, bb = a['values']; check(tag, sp.Rational(aa, bb) == sp.sqrt(4) and bb % 2 == 1)
-        if iid in ('W4', 'H7'):
+        if iid == 'W4':
             first = tex(o['lines'][0])[0]; parts = first.split('=')
             val = sp.Integer(parts[-1]); subs = {sp.Symbol(v): val for v in parts[:-1]}
             fac = re.findall(r'\(([^()]*)\)', tex(o['lines'][o['bad'] - 1])[0])
@@ -115,7 +127,24 @@ for it in items:
             dd, ll, _, _ = board(r, c, {(0, 0), (r - 1, c - 1)}); check(tag, a['values'] == [abs(dd - ll)])
         if iid == 'H2': check(tag, a['values'] == [REG_HEX])
         if iid == 'H3':
-            b, k, m = sp.symbols('b k m'); check(tag, a['values'] == [o['m']])
+            a_, b_, k_ = sp.symbols('a b k', integer=True)
+            text = {x['id']: x['t'] for x in o['bank']}; chain = [text[x] for x in a['chain']]
+            check(tag + ' substitution', sp.expand((2 * k_) ** 2 - 6 * b_ ** 2) == sp.expand(2 * (2 * k_ ** 2 - 3 * b_ ** 2)) and '2k² = 3b²' in chain[3])
+            check(tag + ' parity steps', all((x * x) % 2 == x % 2 for x in range(200)) and all((3 * x * x) % 2 == x % 2 for x in range(200)) and not sp.sqrt(6).is_rational)
+            check(tag + ' decoy 6|k is false', any((x * x) % 6 == 0 and x == 6 and (x // 2) % 6 != 0 for x in range(1, 13)))
+        if iid == 'H6':
+            seen_, finals = set(), set()
+            stack = [tuple(range(1, 11))]
+            while stack:
+                st = stack.pop()
+                if st in seen_: continue
+                seen_.add(st)
+                if len(st) == 1: finals.add(st[0]); continue
+                for i, j in itertools.combinations(range(len(st)), 2):
+                    rest = [x for n, x in enumerate(st) if n not in (i, j)] + [abs(st[i] - st[j])]
+                    stack.append(tuple(sorted(rest)))
+            check(tag + ' never 0 (exhaustive)', finals and 0 not in finals and all(x % 2 for x in finals))
+            check(tag + ' picks', o['stages'][0]['options'][a['picks'][0]]['t'].startswith('No:') and o['stages'][1]['options'][a['picks'][1]]['t'].startswith('The parity') and sum(range(1, 11)) == 55)
         if iid == 'H4':
             L = [n for x in tex(o['lines'][0]) for n in nums(x)]; N = prod(L) + 1
             fs = sp.factorint(N); p = min(fs); check(tag, not sp.isprime(N) and sorted(a['values']) == sorted([p, N // p]))
@@ -126,7 +155,7 @@ for it in items:
             s = 1
             while abs(s * sp.sqrt(2) - round(float(s * sp.sqrt(2)))) >= o['tol']: s += 1
             check(tag, a['values'] == [s])
-print('checkride: 30 items x %d seeds checked' % D['seeds'])
+print('assay: 30 items x %d seeds checked' % D['seeds'])
 
 # ---------- 2. Forge Job answer keys ----------
 F = D['fields']

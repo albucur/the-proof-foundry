@@ -24,10 +24,9 @@
       note: (g.TPF_RECORDS || []).filter(store.recordOpen).map(function (r) { return 'Margin Note: ' + r.title; }),
       pin: store.pins().map(function (n) { return 'Scrap Heap pin ' + n; }), plate: [1, 2, 3, 4].filter(store.lessonDone).map(function (k) { return 'Plate I.' + k + ' vaulted'; }) };
   }
-  function clean(s) { return s.replace(/iris asks/gi, 'The Assay').replace(/check ?rides?/gi, 'Assay'); }
   function record(write) {
     var before = snapshot(); write(); var after = snapshot(), got = [];
-    ['plate', 'pin', 'card', 'note'].forEach(function (key) { after[key].forEach(function (x) { if (before[key].indexOf(x) < 0) got.push(clean(x)); }); });
+    ['plate', 'pin', 'card', 'note'].forEach(function (key) { after[key].forEach(function (x) { if (before[key].indexOf(x) < 0) got.push(x); }); });
     if (got.length) news = got;
     S.refresh();
     if (got.length) S.toast('Unlocked: ' + got[0] + (got.length > 1 ? ' and ' + (got.length - 1) + ' more' : '') + '.');
@@ -199,7 +198,10 @@
       var nb = list[i + 1], label, onNext;
       if (nb) { label = nb.t === 'toy' ? 'OPEN TOY ▸' : nb.t === 'bench' ? 'BENCH DEMO ▸' : nb.t === 'forge' ? 'FORGE JOB ▸' : 'NEXT ▸'; onNext = go(i + 1); }
       else if (k < 4) { label = 'LESSON I.' + (k + 1) + ' ▸'; onNext = function () { news = null; open(k + 1); }; }
-      else { label = 'VAULT HOME ▸'; onNext = function () { news = null; S.go('#/home'); }; }
+      else {
+        label = 'THE ASSAY ▸'; onNext = function () { news = null; S.go('#/assay/1'); };
+        mid = btn('vault-home', 'VAULT HOME', function () { news = null; S.go('#/home'); });
+      }
       controls = [back, mid, btn('beat-next', label, onNext, { 'class': mid ? '' : 'pri' })].filter(Boolean);
 
       var rail = h('div', { 'class': 'rail' }, [

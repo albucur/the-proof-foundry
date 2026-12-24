@@ -131,6 +131,29 @@ ch4.benchTex = JSON.parse(JSON.stringify(c4.TPF_BENCH['4'].tex));
 ch4.self_grade_failures = fails4;
 out.ch4 = ch4;
 fails += fails4;
+/* ---------- Shelf V (M10a): item bank, Forge Job keys, cards, pins, Bench Demo TeX ---------- */
+const c5 = sandbox();
+load(c5, 'chapters/ch1/ride-data.js'); load(c5, 'chapters/ch5/ride-data.js'); load(c5, 'assets/js/stage-ch5-data.js');
+const D5 = c5.TPF_ASSAYS['5'], CH5 = c5.TPF_STAGE_CH5;
+let fails5 = 0;
+const ch5 = { tiers: JSON.parse(JSON.stringify(D5.TIERS)), items: [], forge: {}, cards: JSON.parse(JSON.stringify(CH5.cards)), records: JSON.parse(JSON.stringify(CH5.records)), pins: CH5.pins.map((x) => ({ n: x.n, lesson: x.lesson, claim: x.claim, tex_killer: x.tex_killer })) };
+for (const it of D5.ITEMS) {
+  const rec = { id: it.id, tier: it.tier, fmt: it.fmt, instances: [] };
+  for (let s = 0; s < SEEDS; s++) {
+    const o = D5.inst(it, s);
+    const g = D5.grade(o, JSON.parse(JSON.stringify(o.answer)));
+    if (!g.ok) fails5++;
+    rec.instances.push({ seed: s, self_ok: !!g.ok, inst: JSON.parse(JSON.stringify(o)) });
+  }
+  ch5.items.push(rec);
+}
+for (let k = 1; k <= 5; k++) ch5.forge['f' + k] = JSON.parse(JSON.stringify(CH5.lessons[k].forge));
+c5.TPFStage = stub(); c5.TPF_CH5_KIT = stub(); c5.TPF_CH5_ART = stub(); c5.TPF_BENCH = {}; c5.TPF_SHELVES = {};
+load(c5, 'assets/js/stage-ch5-bench.js');
+ch5.benchTex = JSON.parse(JSON.stringify(c5.TPF_BENCH['5'].tex));
+ch5.self_grade_failures = fails5;
+out.ch5 = ch5;
+fails += fails5;
 const file = process.argv[2] || path.join(ROOT, 'tools', 'items.json');
 fs.writeFileSync(file, JSON.stringify(out));
 /* every TeX string the Assay can show, for tools/check_tex.js */
@@ -156,10 +179,16 @@ const strings4 = [];
 for (const str of strings4) for (const m of str.matchAll(/data-tex="(.*?)"/g)) tex.add(m[1].replace(/&quot;/g, '"'));
 for (const list of Object.values(ch4.benchTex)) list.forEach((t) => tex.add(t));
 ch4.pins.forEach((x) => tex.add(x.tex_killer));
+const strings5 = [];
+(function walk(v) { if (typeof v === 'string') strings5.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); })([ch5.items, ch5.cards, ch5.records, CH5.lessons, CH5.opening, CH5.closing]);
+for (const str of strings5) for (const m of str.matchAll(/data-tex="(.*?)"/g)) tex.add(m[1].replace(/&quot;/g, '"'));
+for (const list of Object.values(ch5.benchTex)) list.forEach((t) => tex.add(t));
+ch5.pins.forEach((x) => tex.add(x.tex_killer));
 fs.writeFileSync(path.join(ROOT, 'tools', 'tex-assay.json'), JSON.stringify([...tex]));
 console.log('export_items: ' + out.items.length + ' items x ' + SEEDS + ' seeds = ' + out.items.length * SEEDS + ' instances; self-grade failures ' + fails + '; fields ' + Object.keys(out.fields).length + '; toys ' + Object.values(out.toys).filter(Boolean).length);
 console.log('export_items: Shelf II ' + ch2.items.length + ' items x ' + SEEDS + ' seeds = ' + ch2.items.length * SEEDS + ' instances; self-grade failures ' + fails2 + '; forge ' + Object.keys(ch2.forge).length + '; TeX strings ' + tex.size);
 console.log('export_items: Shelf 0 ' + ch0.items.length + ' items x ' + SEEDS + ' seeds = ' + ch0.items.length * SEEDS + ' instances; self-grade failures ' + fails0 + '; forge ' + Object.keys(ch0.forge).length);
 console.log('export_items: Shelf III ' + ch3.items.length + ' items x ' + SEEDS + ' seeds = ' + ch3.items.length * SEEDS + ' instances; self-grade failures ' + fails3 + '; forge ' + Object.keys(ch3.forge).length + '; TeX strings (all shelves) ' + tex.size);
 console.log('export_items: Shelf IV ' + ch4.items.length + ' items x ' + SEEDS + ' seeds = ' + ch4.items.length * SEEDS + ' instances; self-grade failures ' + fails4 + '; forge ' + Object.keys(ch4.forge).length + '; TeX strings (all shelves) ' + tex.size);
+console.log('export_items: Shelf V ' + ch5.items.length + ' items x ' + SEEDS + ' seeds = ' + ch5.items.length * SEEDS + ' instances; self-grade failures ' + fails5 + '; forge ' + Object.keys(ch5.forge).length + '; TeX strings (all shelves) ' + tex.size);
 process.exit(fails ? 1 : 0);

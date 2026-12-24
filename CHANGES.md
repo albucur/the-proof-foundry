@@ -1,6 +1,8 @@
 # CHANGES
 
 ## v2.0.0-alpha — Chalk & Brass stage cutover (2026-12-24; not yet published)
+- **M10a, Shelf V (The Spinning Circle):** five lessons (V.1 to V.5, V.5 being the BONUS: lesson; spherical triangles in V.4) with story, toys, explanation pop-ups, Bench Demos, Forge Jobs, 16 CODEX cards, 6 pins (34 to 39), 5 margin notes and a 32-item Assay (#/assay/5). Coded SVG plates only (painted art to follow). New tools/test_stage_m10a.py; verify_math covers Shelf V.
+- **M9b, Shelf IV painted art:** opening, closing and 5 lesson thumbnail plates at 960x720.
 - **M9a, Shelf IV (One Clever Line):** five lessons (IV.1 to IV.5) with story, toys, explanation pop-ups, Bench Demos, Forge Jobs, 16 CODEX cards, 6 pins, 5 margin notes and a 32-item Assay (#/assay/4). Coded SVG plates only (painted art to follow). New tools/test_stage_m9a.py; verify_math covers Shelf IV.
 - **M8b, Shelf III painted art:** opening, closing and 4 lesson thumbnail plates at 960x720.
 - **M8a, Shelf III (Line Meets Circle):** four lessons (III.1 to III.4) with story, toys, explanation pop-ups, Bench Demos, Forge Jobs, 14 CODEX cards, 6 pins, 5 margin notes and a 32-item Assay (#/assay/3); the taxicab BONUS: sits inside III.3. Coded SVG plates only (painted art to follow). Forge answers may now be typed as fractions where marked. New tools/test_stage_m8a.py; verify_math covers Shelf III.

@@ -1,0 +1,5 @@
+/* The Proof Foundry · Shelf V (M10a): globe grid and drag handles. */
+.geo .grid{stroke:var(--tpf-line);stroke-width:1;fill:none}
+.geo .frame{fill:none}
+.geo .floor{stroke:var(--tpf-iris);stroke-width:5;fill:none}
+.geo circle.grab.handle{fill:transparent;stroke:var(--tpf-brass-hi);stroke-width:2;stroke-dasharray:5 5}

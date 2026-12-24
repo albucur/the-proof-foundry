@@ -21,12 +21,14 @@
 - M8a: **Shelf III, Line Meets Circle**: four lessons with toys, explanation pop-ups, Bench Demos, Forge Jobs, 14 CODEX cards, 6 pins, 5 margin notes and a 32-item Assay (`#/assay/3`). Coded SVG plates only; painted art is M8b. Tests: `tools/test_stage_m8a.py`.
 - M8b: painted Shelf III opening, closing and 4 lesson thumbnail plates.
 - M9a: **Shelf IV, One Clever Line** (IV.1–IV.5): story, toys (drag and construction canvases), explanation pop-ups, Bench Demos, Forge Jobs, 16 CODEX cards, 6 pins, 5 margin notes and a 32-item Assay (`#/assay/4`). Coded SVG plates only; painted art is M9b. Tests: `tools/test_stage_m9a.py`.
+- M9b: Shelf IV painted art (opening, closing, 5 lesson thumbnails).
+- M10a: Shelf V, The Spinning Circle (#/shelf/5/1 to 5, #/assay/5), coded plates; painted art (M10b) still to do. Not published.
 
 ## Next
 1. M5 done (Chapter I story panels and Shelf I plates). Still open from the art standards: chapter landing thumbnails and the later chapters' opening/closing art.
 2. Not yet moved to the stage: the **Proof Log**; the admin console and archive pages still use the old styling.
 3. Professor mode still needs a real passcode (placeholder hash).
-4. Shelf IV painted opening, closing and thumbnails (M9b). Chapters V–IX, the Finale and The Master Stamp: planned, not built.
+4. Shelf V painted art (M10b). Chapters VI–IX, the Finale and The Master Stamp: planned, not built.
 5. Shelf 0 owner review: `docs/CHAPTER-PLAN.md` says it has no Assay, score or plate; M7a adds a 4-tier Assay and Forge Job stars, and omits the first-launch CALIBRATE / SKIP offer, the Professor CONSOLE lights and `tpf.bench.v1` logging.
 
 ## Known caveats

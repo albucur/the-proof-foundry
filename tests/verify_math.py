@@ -856,6 +856,137 @@ check('ch4/records', len(C4['records']) == 5 and all(r['shelf'] == '4' and r['le
 check('ch4/bench tex', all(len(v) == 4 for v in C4['benchTex'].values()) and len(C4['benchTex']) == 5)
 print('assay: Shelf IV %d items x %d seeds checked' % (len(C4['items']), D['seeds']))
 
+# ---------- Shelf V · The Spinning Circle (M10a) ----------
+C5 = D['ch5']
+check('ch5/self-grade', C5['self_grade_failures'] == 0)
+count5 = {t: sum(1 for i in C5['items'] if i['tier'] == t) for t in ('T1', 'T2', 'T3', 'T4')}
+check('ch5/pool size', len(C5['items']) == 32 and count5 == {'T1': 9, 'T2': 9, 'T3': 7, 'T4': 7})
+check('ch5/tiers', [(t['id'], t['show'], t['pass']) for t in C5['tiers']] == [('T1', 5, 4), ('T2', 5, 4), ('T3', 3, 2), ('T4', 5, 3)])
+others5 = {i['id'] for bank_ in (D, C2, C0, C3, C4) for i in bank_['items']}
+check('ch5/ids unique', len({i['id'] for i in C5['items']}) == 32 == len({i['id'] for i in C5['items']} - others5))
+def dg(a): return sp.pi * sp.nsimplify(a) / 180
+def sd(a): return sp.sin(dg(a))
+def cd(a): return sp.cos(dg(a))
+def q(v): return sp.nsimplify(v)
+_memo = {}
+def same(x_, y_):
+    key = (str(x_), str(y_))
+    if key not in _memo: _memo[key] = abs(float(sp.N(x_ - y_, 30))) < 1e-12 and sp.simplify(x_ - y_) == 0 if key[0] != key[1] else True
+    return _memo[key]
+def law(a, b, ang_): return sp.sqrt(sp.simplify(q(a)**2 + q(b)**2 - 2 * q(a) * q(b) * cd(ang_)))
+def vals(o_): return [q(v) for v in o_['answer']['values']]
+def all_same(got, want): return len(got) == len(want) and all(same(g_, w_) for g_, w_ in zip(got, want))
+for it in C5['items']:
+    for inst in it['instances']:
+        o, seed = inst['inst'], inst['seed']; s_ = o['spec']; k = s_['kind']; name = 'ch5/%s/s%d' % (it['id'], seed)
+        if o.get('options'):
+            check(name + '/options distinct', len({json.dumps(z['v']) for z in o['options']}) == len(o['options']) == len({z['t'] for z in o['options']}))
+        pick_ = o['options'][o['answer']['choice']]['v'] if k in ('cosbound', 'signs', 'samesine', 'radian', 'sidecmp', 'globeset') else None
+        if k == 'cosbound': check(name, abs(s_['k']) > 1 and pick_ == 'bound')
+        elif k == 'signs': check(name, pick_ == [int(sp.sign(cd(s_['th']))), int(sp.sign(sd(s_['th'])))])
+        elif k == 'samesine': check(name, [i for i, z in enumerate(o['options']) if abs(math.sin(math.radians(z['v'])) - math.sin(math.radians(s_['a']))) < 1e-9 and z['v'] % 360 != s_['a']] == [o['answer']['choice']])
+        elif k == 'radian': check(name, pick_ == s_['r'] * 1)
+        elif k == 'sidecmp': check(name, pick_ == int(sp.sign(-cd(s_['c']))))
+        elif k == 'globeset': check(name, [i for i, z in enumerate(o['options']) if 180 < sum(z['v']) < 540 and all(0 < a_ < 180 for a_ in z['v'])] == [o['answer']['choice']])
+        elif k == 'sinsum':
+            t_ = sd(s_['a'] + s_['b'])**2
+            check(name, o['bad'] == 1 and o['answer']['line'] == 1 and same(vals(o)[0], t_) and not same(sd(s_['a'] + s_['b']), sd(s_['a']) + sd(s_['b'])))
+        elif k == 'globebug':
+            # normals of the three great-circle planes give the angles independently
+            P_ = [sp.Matrix([0, 0, 1]), sp.Matrix([1, 0, 0]), sp.Matrix([cd(s_['x']), sd(s_['x']), 0])]
+            def corner(a_, b_, c_):
+                u_ = b_ - a_ * a_.dot(b_); v_ = c_ - a_ * a_.dot(c_)
+                return math.degrees(math.acos(float(sp.N(u_.dot(v_) / (u_.norm() * v_.norm())))))
+            tot = corner(P_[0], P_[1], P_[2]) + corner(P_[1], P_[0], P_[2]) + corner(P_[2], P_[0], P_[1])
+            check(name, o['bad'] == 2 and abs(tot - o['answer']['values'][0]) < 1e-9)
+        elif k == 'sinrange': check(name, o['answer']['set'] == [i for i, z in enumerate(o['tools']) if -1 <= sp.Rational(z['t'].replace('−', '-')) <= 1])
+        elif k == 'third': check(name, same(law(s_['a'], s_['b'], s_['c']), vals(o)[0]))
+        elif k == 'height': check(name, same(s_['r'] * sd(s_['th']), vals(o)[0]))
+        elif k == 'arc': check(name, same(sp.integrate(sp.sqrt((s_['r'] * sp.cos(sp.Symbol('u')))**2 + (s_['r'] * sp.sin(sp.Symbol('u')))**2).simplify(), (sp.Symbol('u'), 0, s_['th'])), vals(o)[0]))
+        elif k == 'todeg': check(name, same(sp.deg(sp.Rational(s_['p'], s_['q']) * sp.pi), vals(o)[0]))
+        elif k == 'area':
+            check(name, same(sp.Rational(1, 2) * sp.Abs(sp.Matrix([[s_['a'], 0], [s_['b'] * cd(s_['th']), s_['b'] * sd(s_['th'])]]).det()), vals(o)[0]))
+        elif k == 'sines':
+            sol = sp.solve(sp.Eq(s_['a'] / sd(s_['A']), sp.Symbol('b') / sd(s_['B'])), sp.Symbol('b'))
+            check(name, s_['A'] + s_['B'] < 180 and same(sol[0], vals(o)[0]))
+        elif k == 'excess': check(name, same(q(sum(s_['v']) - 180), vals(o)[0]) and sum(s_['v']) > 180 and all(s_['v'][i] + 180 > s_['v'][(i + 1) % 3] + s_['v'][(i + 2) % 3] for i in range(3)))
+        elif k == 'timesi':
+            z_ = sp.expand(sp.I * (s_['a'] + s_['b'] * sp.I)); check(name, vals(o) == [sp.re(z_), sp.im(z_)])
+        elif k == 'wheel': check(name, same(s_['c'] - s_['r'] * cd(s_['th']), vals(o)[0]))
+        elif k == 'sss':
+            a_, m_, b_ = s_['a'], s_['opp'], s_['b']
+            ang_ = math.degrees(math.acos((a_**2 + b_**2 - m_**2) / (2 * a_ * b_)))
+            p_ = sp.Rational(a_ + m_ + b_, 2); area = sp.sqrt(p_ * (p_ - a_) * (p_ - m_) * (p_ - b_))
+            check(name, abs(ang_ - o['answer']['values'][0]) < 1e-9 and same(area, vals(o)[1] * sp.sqrt(3)))
+        elif k == 'above':
+            N = 36000; h_, c_, r_ = s_['h'], s_['c'], s_['r']
+            frac_ = sum(1 for j in range(N) if c_ - r_ * math.cos(2 * math.pi * (j + .5) / N) > h_) / N
+            check(name, abs(frac_ * s_['P'] - o['answer']['values'][0]) < s_['P'] / N * 3)
+        elif k == 'sarea': check(name, same(s_['R']**2 * (sum(dg(a_) for a_ in s_['v']) - sp.pi), vals(o)[0] * sp.pi) and sum(s_['v']) > 180)
+        elif k == 'sector':
+            th_ = sp.Rational(s_['s'], s_['r']); check(name, vals(o) == [th_, th_ / (2 * sp.pi) * sp.pi * s_['r']**2])
+        elif k == 'cmul':
+            z_ = sp.expand((s_['a'] + s_['b'] * sp.I) * (s_['c'] + s_['e'] * sp.I)); check(name, vals(o) == [sp.re(z_), sp.im(z_), sp.re(z_)**2 + sp.im(z_)**2])
+        elif k == 'coslaw':
+            a_, b_, C_ = sp.symbols('a b C'); check(name, sp.simplify((a_ * sp.cos(C_) - b_)**2 + (a_ * sp.sin(C_))**2 - (a_**2 + b_**2 - 2 * a_ * b_ * sp.cos(C_))) == 0 and o['answer']['chain'] == ['v%d' % j for j in range(5)])
+        elif k in ('lunes', 'phase'):
+            seq = [o['steps'][j] for j in o['answer']['order']]
+            first, last = ('meridian meets', 'Multiply by') if k == 'lunes' else ('Place the tip', 'The new height is also')
+            ok_ = first in seq[0] and last in seq[-1] and sorted(o['answer']['order']) == list(range(5))
+            check(name, ok_ and (same(cd(s_['a']), sd(s_['a'] + 90)) if k == 'phase' else str(180 + s_['x']) in seq[1]))
+        elif k == 'sin15':
+            base = law(s_['L'], s_['L'], 30); v_ = sp.sqrt(2 - sp.sqrt(3)) / 2
+            st_ = o['stages']; got = [st_[j]['options'][o['answer']['picks'][j]] for j in range(2)]
+            check(name, same(base / 2 / s_['L'], sd(15)) and same(sd(15), v_) and got[0].startswith('Drop the height from the apex') and got[1] == 'sin 15° = √(2 − √3) / 2')
+        elif k == 'circum':
+            st_ = o['stages']; got = [st_[j]['options'][o['answer']['picks'][j]] for j in range(2)]
+            check(name, same(s_['a'] / (2 * sd(30)), q(got[1])) and 'diameter' in got[0])
+        elif k == 'lune': check(name, same(4 * sp.pi * s_['R']**2 * sp.Rational(s_['x'], 360), vals(o)[0] * sp.pi))
+        elif k == 'sight':
+            h_ = sp.Symbol('h'); sol = sp.solve(sp.Eq(h_ / sp.tan(dg(30)) - h_ / sp.tan(dg(60)), s_['d']), h_)
+            check(name, same(sol[0], vals(o)[0] * sp.sqrt(3)))
+        elif k == 'dodecagon':
+            pts = [sp.Point(s_['r'] * cd(30 * j), s_['r'] * sd(30 * j)) for j in range(12)]
+            tri_ = sp.Abs(sp.Matrix([[pts[0].x, pts[0].y], [pts[1].x, pts[1].y]]).det()) / 2
+            check(name, same(12 * tri_, vals(o)[0]))
+        elif k == 'girard':
+            A_, R2, al, be, ga = sp.symbols('A R2 al be ga')
+            sol = sp.solve(sp.Eq(4 * R2 * (al + be + ga), 4 * sp.pi * R2 + 4 * A_), A_)[0]
+            check(name, sp.simplify(sol - R2 * (al + be + ga - sp.pi)) == 0 and o['answer']['chain'] == ['v%d' % j for j in range(5)])
+        else: check(name + '/unknown kind', False)
+
+F5 = C5['forge']
+def forge5(k, want):
+    got = {p['id']: p['answer'] for t in F5['f%d' % k]['tasks'] for p in t['parts']}
+    check('ch5/forge%d/all parts' % k, set(got) == set(want) and sorted(sum(F5['f%d' % k]['stars'], [])) == sorted(want))
+    for pid, v in want.items():
+        if isinstance(v, (list, str)): check('ch5/forge%d/%s' % (k, pid), got.get(pid) == v)
+        else: check('ch5/forge%d/%s' % (k, pid), abs(float(got.get(pid)) - float(sp.N(v))) <= 0.006)
+forge5(1, {'h30': 40 * sd(30), 'h150': 40 * sd(150), 'h210': 40 * sd(210), 'h200': 40 * sd(200), 'why': ['a', 'b', 'c']})
+t5 = sp.Symbol('t', real=True); H5 = 12 - 10 * sp.cos(dg(9 * t5))
+ends = sorted(float(z) for z in (sp.Rational(40, 3), sp.Rational(80, 3)) if same(H5.subs(t5, z), 17))
+check('ch5/forge2/crossings', len(ends) == 2 and H5.subs(t5, 20) > 17 and H5.subs(t5, 5) < 17)
+forge5(2, {'h5': H5.subs(t5, 5), 'h10': H5.subs(t5, 10), 'h20': H5.subs(t5, 20), 'above': ends[1] - ends[0]})
+def opening(px, py): return math.degrees(abs(math.atan2(3 - px, py) - math.atan2(-3 - px, py)))
+forge5(3, {'straight': opening(0, 20), 'side': opening(10, 20), 'same': opening(0, math.sqrt(500)), 'why': 'b'})
+forge5(4, {'sum': 90 + 90 + 60, 'kk': sp.pi / dg(90 + 90 + 60 - 180), 'share': dg(60) / (4 * sp.pi), 'why': ['a', 'b', 'c']})
+z5 = sp.expand((2 + sp.I) * (1 + sp.I))
+check('ch5/forge5/turns', sp.expand((2 + sp.I) * sp.I**4) == 2 + sp.I and sp.I**3 == -sp.I)
+forge5(5, {'re': sp.re(z5), 'im': sp.im(z5), 'four': 'a', 'three': 'n'})
+check('ch5/bench', same(cd(120), -sp.Rational(1, 2)) and same(sd(120), sp.sqrt(3) / 2) and abs(float(40 * sd(120)) - 34.64) < .005 and abs(float(sp.deg(2)) - 114.6) < .05
+      and law(3, 8, 60) == 7 and same(sp.Rational(1, 2) * 3 * 8 * sd(60), 6 * sp.sqrt(3)) and 4 * sp.pi / 2 == 16 * sp.pi / 8 and sp.expand(sp.I * (3 + sp.I)) == -1 + 3 * sp.I and abs(3 + sp.I) == sp.sqrt(10) == abs(-1 + 3 * sp.I))
+check('ch5/toys', sd(150) == sp.Rational(1, 2) and cd(120) == -sp.Rational(1, 2) and sd(120) > 0 and same(sd(210)**2 + cd(210)**2, 1) and law(3, 4, 90) == 5 and law(3, 8, 60) == 7 and law(5, 3, 120) == 7
+      and 2**2 * dg(90) == 2 * sp.pi and 3 * sp.pi == 3 * dg(180) and sp.expand((3 + sp.I) * sp.I**2) == -3 - sp.I and sp.expand(sp.I * (3 + sp.I)) == -1 + 3 * sp.I and z5 == 1 + 3 * sp.I)
+check('ch5/pins', len(C5['pins']) == 6 and sorted(p['n'] for p in C5['pins']) == list(range(34, 40)) and not same(sd(60), sd(30) + sd(30)) and 49 != 73)
+check('ch5/cards', len({c['id'] for c in C5['cards']}) == len(C5['cards']) == 16 and all(c['shelf'] == '5' and 1 <= c['sub'] <= 5 for c in C5['cards']))
+check('ch5/records', len(C5['records']) == 5 and all(r['shelf'] == '5' and r['lesson'] == r['req']['lesson'] for r in C5['records']))
+check('ch5/bench tex', all(len(v) == 4 for v in C5['benchTex'].values()) and len(C5['benchTex']) == 5)
+# spherical excess = area, checked numerically on the drafter's triangle
+for gap in (30, 60, 90, 170):
+    th_, ph_ = sp.symbols('th_ ph_')
+    check('ch5/globe area %d' % gap, same(sp.integrate(sp.integrate(sp.cos(th_), (th_, 0, sp.pi / 2)), (ph_, 0, dg(gap))), dg(90 + 90 + gap - 180)))
+print('assay: Shelf V %d items x %d seeds checked' % (len(C5['items']), D['seeds']))
+
 print('verify_math: %d passed, %d failed' % (passed, len(failed)))
 seen = set()
 for f in failed:

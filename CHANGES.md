@@ -1,6 +1,7 @@
 # CHANGES
 
 ## v2.7.0-full-course — full course: Shelves 0 to IX plus The Finale (2026-12-24)
+- **Published:** pushed to `main` and live on GitHub Pages on 2026-12-24. A backup branch of the previous live `main` was made first; only the latest two backup branches and two release archives are kept.
 - **Full course:** Shelf 0, Shelves I to IX and The Finale (F.1 The Dependency Map, F.2 The Master Stamp, F.3 Open Problems Shelf), each with painted opening, closing and thumbnail plates.
 - **Art:** 113 painted plates at 960x720. **Offline:** `sw.js` precaches 257 entries, 0 missing.
 - **QA:** `tests/verify_math.py` 97,866 passed / 0 failed; KaTeX 11,967 strings / 0 bad; `tools/test_stage_m15a.py` 12,786 passed / 0 failed across all 4 viewports; regressions m1, m2, m4 0 failed.

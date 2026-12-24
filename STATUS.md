@@ -5,7 +5,7 @@
 - **Owner:** Alex Bucur
 - **Live URL:** https://albucur.github.io/the-proof-foundry/index.html
 - **Hosting:** GitHub Pages from `main` root (`.nojekyll`), repo `albucur/the-proof-foundry`
-- **Build:** **v2.7.0-full-course**, the complete Chalk & Brass course: Shelves 0 to IX plus The Finale (The Dependency Map, The Master Stamp and the Open Problems Shelf), with 113 painted plates. Built and verified on the bot's computer. Being released as the full-course publish approved by Alex on 2026-12-24; update this line when it goes live.
+- **Build:** **v2.7.0-full-course**, the complete Chalk & Brass course: Shelves 0 to IX plus The Finale (The Dependency Map, The Master Stamp and the Open Problems Shelf), with 113 painted plates. **Published** to GitHub Pages on 2026-12-24 with Alex's approval; the live site serves the new release (HTTP 200, `sw.js` cache `tpf-v2.7.0-full-course`).
 - **Start here:** `READ-ME-FIRST.md` → `docs/HANDOVER.md` → `docs/WORKFLOW-RULES.md` → `docs/OWNER-RULES-LEDGER.md`.
 
 ## Done in v2.7.0-full-course (built on v2.0.0-alpha)

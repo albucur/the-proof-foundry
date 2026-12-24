@@ -1,0 +1,10 @@
+/* The Proof Foundry · Shelf IV (M9a): the Diagram-Faker's voice, construction-move buttons. */
+.line.faker{border-left:3px solid var(--tpf-rust);padding-left:10px}
+.line.faker .who{color:var(--tpf-rust)}
+.lrow.moves{gap:8px}
+.lrow.moves button{padding-left:12px;padding-right:12px}
+.moves.mv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;flex:none}
+.moves.mv button{min-height:var(--tpf-hit);white-space:normal;line-height:1.1;padding:4px 8px;font-size:var(--tpf-t-min)}
+/* three toy cards in a column (a five-lesson shelf) */
+.cols>div:has(>.tcard:nth-child(3))>.tcard{gap:5px;padding-top:8px;padding-bottom:8px}
+.par{font:600 var(--tpf-t-min)/1.2 var(--tpf-mono);color:var(--tpf-brass-hi);align-self:center}

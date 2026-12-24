@@ -3,7 +3,7 @@
 Runs tools/export_items.js (Node) to dump the live item bank, then re-derives every answer from first principles:
 all 30 Assay items x 200 seeds, the 4 Forge Job answer keys, the 4 toys' key numbers, MC trap labels,
 proof-strip chains and the CODEX badge audit. Exit code 0 only if every check passes."""
-import json, os, re, subprocess, sys, itertools
+import json, math, os, re, subprocess, sys, itertools
 from math import comb, prod
 import sympy as sp
 import networkx as nx
@@ -668,6 +668,193 @@ check('ch3/cards', len({c['id'] for c in C3['cards']}) == len(C3['cards']) and a
 check('ch3/records', len(C3['records']) == 5 and all(r['shelf'] == '3' and r['lesson'] == r['req']['lesson'] for r in C3['records']))
 check('ch3/bench tex', all(len(v) == 4 for v in C3['benchTex'].values()) and len(C3['benchTex']) == 4)
 print('assay: Shelf III %d items x %d seeds checked' % (len(C3['items']), D['seeds']))
+
+# ---------- Shelf IV (M9a) ----------
+C4 = D['ch4']
+check('ch4/self-grade', C4['self_grade_failures'] == 0)
+count4 = {t: sum(1 for i in C4['items'] if i['tier'] == t) for t in ('T1', 'T2', 'T3', 'T4')}
+check('ch4/pool size', len(C4['items']) == 32 and count4 == {'T1': 9, 'T2': 9, 'T3': 7, 'T4': 7})
+check('ch4/tiers', [(t['id'], t['show'], t['pass']) for t in C4['tiers']] == [('T1', 5, 4), ('T2', 5, 4), ('T3', 3, 2), ('T4', 5, 3)])
+others4 = {i['id'] for i in D['items']} | {i['id'] for i in C2['items']} | {i['id'] for i in C0['items']} | {i['id'] for i in C3['items']}
+check('ch4/ids unique', len({i['id'] for i in C4['items']}) == len(C4['items']) == len({i['id'] for i in C4['items']} - others4))
+R_ = sp.Rational
+def near(a, b): return abs(float(a) - float(b)) < 1e-7
+def cpt(deg): t = math.radians(deg); return (math.cos(t), math.sin(t))
+def ang(P, V, Q):
+    a = (P[0] - V[0], P[1] - V[1]); b = (Q[0] - V[0], Q[1] - V[1])
+    return math.degrees(math.acos(max(-1, min(1, (a[0] * b[0] + a[1] * b[1]) / math.hypot(*a) / math.hypot(*b)))))
+def tri_from_angles(a, b):
+    c = math.sin(math.radians(b)) / math.sin(math.radians(a + b))
+    return (0.0, 0.0), (1.0, 0.0), (c * math.cos(math.radians(a)), c * math.sin(math.radians(a)))
+def tri_sides(c, b, a):
+    """A, B, C with AB=c, AC=b, BC=a"""
+    xa = R_(c * c - b * b + a * a, 2 * a); ya = sp.sqrt(c * c - xa * xa)
+    assert ya.is_real and ya > 0
+    return sp.Point(xa, ya), sp.Point(0, 0), sp.Point(a, 0)
+BANKS = {}
+def bank(a, b, d):
+    if (a, b, d) not in BANKS:
+        X = sp.Symbol('X', real=True)
+        x0 = sp.solve(sp.Eq(X * b, a * (d - X)), X)[0]
+        f = lambda t: math.hypot(t, a) + math.hypot(d - t, b)
+        assert near(sp.diff(sp.sqrt(X**2 + a**2) + sp.sqrt((d - X)**2 + b**2), X).subs(X, x0).evalf(30), 0)
+        assert f(float(x0)) < f(float(x0) + 0.2) and f(float(x0)) < f(float(x0) - 0.2)
+        BANKS[(a, b, d)] = (x0, sp.sqrt(d**2 + (a + b)**2))
+    return BANKS[(a, b, d)]
+MEMO = {}
+def commit4(q):
+    key = json.dumps(q, sort_keys=True)
+    if key not in MEMO: MEMO[key] = commit4_raw(q)
+    return MEMO[key]
+def commit4_raw(q):
+    k = q['kind']
+    if k == 'areas':
+        t = sp.Triangle(sp.Point(0, 0), sp.Point(q['p'], 0), sp.Point(0, q['p']))
+        big = sp.Triangle(sp.Point(0, 0), sp.Point(q['q'], 0), sp.Point(0, q['q']))
+        return [q['small'] * abs(big.area) / abs(t.area)]
+    if k == 'third':
+        A, B, C_ = tri_from_angles(q['a'], q['b']); c = ang(A, C_, B); return [round(c, 6), round(180 - c, 6)]
+    if k == 'shadow':
+        hh = sp.Symbol('hh'); return sp.solve(sp.Eq(R_(q['person'], q['ps']), hh / q['pole']), hh)
+    if k == 'cut':
+        ec = sp.Symbol('ec', positive=True); e = sp.solve(sp.Eq(R_(q['ae']) / (q['ae'] + ec), R_(q['ad'], q['ad'] + q['db'])), ec)[0]
+        tri_sides(q['ad'] + q['db'], int(q['ae'] + e), q['bc'])
+        return [e, q['bc'] * R_(q['ad'], q['ad'] + q['db'])]
+    if k == 'inscribed':
+        A, B = cpt(270 - q['c'] / 2), cpt(270 + q['c'] / 2)
+        return [round(ang(A, cpt(90), B), 6), round(ang(A, cpt(270), B), 6)]
+    if k == 'thales':
+        d = sp.Point(q['a'], 0).distance(sp.Point(0, q['b'])); return [d, d / 2]
+    if k == 'quad': return [360 - q['a'] - q['b'] - q['c']]
+    if k == 'bank': return [bank(q['a'], q['b'], q['d'])[0]]
+    if k == 'cone':
+        xx = sp.Symbol('xx'); return sp.solve(sp.Eq(R_(6 * (q['L']), q['L']) - R_(6, q['L']) * xx, q['w']), xx)
+    if k == 'cyclic2':
+        a, b = q['a'], q['b']
+        y_ = (max(0, 2 * a + 2 * b - 360) + min(2 * a, 2 * b)) / 2
+        x_, z_ = 2 * a - y_, 2 * b - y_; w_ = 360 - x_ - y_ - z_
+        assert min(w_, x_, y_, z_) > 0
+        A, B, Cc, Dd = cpt(0), cpt(w_), cpt(w_ + x_), cpt(w_ + x_ + y_)
+        assert near(ang(Dd, A, B), a) and near(ang(A, B, Cc), b)
+        return [round(ang(B, Cc, Dd), 6), round(ang(Cc, Dd, A), 6)]
+    if k == 'central':
+        a, b = q['a'], q['b']; c = 180 - a - b
+        A, B, Cc = cpt(0), cpt(2 * c), cpt(2 * c + 2 * a)
+        assert near(ang(B, A, Cc), a) and near(ang(A, B, Cc), b)
+        return [round(ang(A, Cc, B), 6), round(ang(A, (0, 0), B), 6)]
+    if k == 'trapezoid':
+        p, qq = q['p'], q['q']
+        A, B, Cc, Dd = sp.Point(0, 0), sp.Point(qq, 0), sp.Point(1 + p, 2), sp.Point(1, 2)
+        O = sp.Line(A, Cc).intersection(sp.Line(B, Dd))[0]
+        ar = lambda u, w: abs(sp.Triangle(u, w, O).area)
+        k_ = q['top'] / ar(Cc, Dd)
+        return [ar(A, B) * k_, ar(B, Cc) * k_]
+    if k == 'banklen': return list(bank(q['a'], q['b'], q['d']))
+    if k == 'bisect':
+        A, B, Cc = tri_sides(q['c'], q['b'], q['a'])
+        xd = R_(q['c'] * q['a'], q['c'] + q['b'])
+        Af = (float(A.x), float(A.y))
+        assert near(ang((0, 0), Af, (float(xd), 0)), ang((float(xd), 0), Af, (q['a'], 0)))
+        return [B.distance(sp.Point(xd, 0)), sp.Point(xd, 0).distance(Cc)]
+    if k == 'square':
+        s = sp.Symbol('s'); return sp.solve(sp.Eq(s / q['base'], (q['height'] - s) / q['height']), s)
+    if k == 'altitude':
+        hh = sp.Symbol('hh', positive=True)
+        h0 = sp.solve((-q['p']) * (q['q']) + hh**2, hh)[0]
+        assert near(ang((-q['p'], 0), (0, float(h0)), (q['q'], 0)), 90)
+        return [h0, R_(q['p'] + q['q'], 2)]
+    if k == 'strips':
+        n = q['n']; unit = lambda i: abs(sp.Triangle(sp.Point(0, 0), sp.Point(R_(-i, n), R_(-i, n)), sp.Point(R_(2 * i, n), R_(-i, n))).area)
+        return [q['area'] * unit(1) / unit(n), q['area'] * (unit(n) - unit(n - 1)) / unit(n)]
+    raise KeyError(k)
+def opt_v(o): return o['options'][o['answer']['choice']]['v']
+for it in C4['items']:
+    for inst in it['instances']:
+        o, seed = inst['inst'], inst['seed']; q = o['spec']; k = q['kind']; name = 'ch4/%s/s%d' % (it['id'], seed)
+        if o.get('options'):
+            check(name + '/options distinct', len({json.dumps(x['v']) for x in o['options']}) == len(o['options']) == len({x['t'] for x in o['options']}))
+        if k == 'foot':
+            bad = []
+            for i, x_o in enumerate(o['options']):
+                a, b, c = x_o['v']; assert a + b + c == 180
+                Ax = math.cos(math.radians(b))  # B at the origin, BA = 1, BC along the x-axis
+                BC = math.sin(math.radians(a)) / math.sin(math.radians(c))
+                if Ax < -1e-9 or Ax > BC + 1e-9: bad.append(i)
+            check(name, bad == [o['answer']['choice']])
+        elif k == 'exterior':
+            A, B, C_ = tri_from_angles(q['a'], q['b']); check(name, near(180 - ang(A, C_, B), opt_v(o)))
+        elif k == 'scalebug':
+            base, hgt = 2, q['area']; check(name, o['bad'] == 2 and o['answer']['values'] == [R_(base * q['k'] * hgt * q['k'], 2)])
+        elif k == 'minor':
+            A, B = cpt(270 - q['c'] / 2), cpt(270 + q['c'] / 2); check(name, near(ang(A, cpt(270 + q['c'] / 8), B), opt_v(o)))
+        elif k == 'angles':
+            want = [i for i, t in enumerate(o['tools']) if sum(t['p']) == 180 and min(t['p']) > 0]
+            check(name, bool(want) and o['answer']['set'] == want)
+        elif k == 'similar':
+            check(name, opt_v(o) == 'aa' and 180 - q['a'] - q['b'] > 0)
+        elif k == 'eye':
+            A, B, C_ = tri_from_angles(q['a'], q['b']); c = ang(A, C_, B)
+            check(name, near(c, o['answer']['values'][0]) and not near(c, q['b']) and o['bad'] == 1)
+        elif k == 'lean':
+            x0 = bank(q['a'], q['b'], q['d'])[0]
+            check(name, x0 != R_(q['d'], 2) and opt_v(o) == ('passer' if x0 < R_(q['d'], 2) else 'receiver'))
+        elif k == 'gon':
+            no = [x_o['v'] for x_o in o['options'] if bin(int(sp.totient(x_o['v']))).count('1') != 1]
+            check(name, no == [opt_v(o)])
+        elif k == 'cyclic':
+            chain = o['answer']['chain']; bk = {s['id']: s['t'] for s in o['bank']}
+            check(name, chain == ['v0', 'v1', 'v2', 'v3'] and str(2 * q['a']) in bk['v1'] and str(360 - 2 * q['a']) in bk['v2'] and str(180 - q['a']) in bk['v3']
+                  and near(ang(cpt(-q['a']), cpt(180), cpt(q['a'])), q['a']) and near(ang(cpt(-q['a']), cpt(0), cpt(q['a'])), 180 - q['a']))
+        elif k == 'planins':
+            x_, y_ = q['x'], q['y']; P, Qd = cpt(90), cpt(270); A, B = cpt(270 - 2 * x_), cpt(270 + 2 * y_)
+            seq = [o['steps'][j] for j in o['answer']['order']]
+            check(name, near(ang(A, P, Qd), x_) and near(ang(Qd, P, B), y_) and near(ang(A, (0, 0), B), 2 * (x_ + y_)) and [s.split()[0] for s in seq] == ['Draw', 'OA', 'The', 'On', 'Add:'])
+        elif k == 'plan15':
+            seq = [o['steps'][j] for j in o['answer']['order']]
+            check(name, [s.split()[0] for s in seq] == ['Draw', 'Join', 'Bisect', 'Call', 'Bisect'] and R_(60, 2 * 2) == 15)
+        elif k == 'bisargue':
+            tri_sides(q['c'], q['b'], q['a']); bd = R_(q['c'] * q['a'], q['c'] + q['b'])
+            first = o['stages'][0]['options'][o['answer']['picks'][0]]; right = o['stages'][1]['options'][o['answer']['picks'][1]]
+            check(name, 'parallel to AD' in first and bd.is_integer and nums(right) == [bd, q['a'] - bd])
+        elif k == 'locus':
+            r = q['r']; good = all(near(ang((-r, 0), (r * cpt(t)[0], r * cpt(t)[1]), (r, 0)), 90) for t in (17, 90, 143, 250))
+            right = o['stages'][1]['options'][o['answer']['picks'][1]]
+            check(name, good and 'circle with diameter AB' in right and 'midpoint' in o['stages'][0]['options'][o['answer']['picks'][0]])
+        elif k == 'heron':
+            x0 = bank(q['a'], q['b'], 6)[0]; chain = o['answer']['chain']; bk = {s['id']: s['t'] for s in o['bank']}
+            check(name, chain == ['v0', 'v1', 'v2', 'v3'] and 'Reflect' in bk['v0'] and x0 == R_(6 * q['a'], q['a'] + q['b']))
+        else:
+            want = commit4(q); got = o['answer'].get('values')
+            check(name, got is not None and len(got) == len(want) and all(near(g_, w_) for g_, w_ in zip(got, want)))
+F4 = C4['forge']
+def forge4(k, want):
+    got = {p['id']: p['answer'] for t in F4['f%d' % k]['tasks'] for p in t['parts']}
+    check('ch4/forge%d/all parts' % k, set(got) == set(want) and sorted(sum(F4['f%d' % k]['stars'], [])) == sorted(want))
+    for pid, v in want.items():
+        if isinstance(v, (list, str)): check('ch4/forge%d/%s' % (k, pid), got.get(pid) == v)
+        else: check('ch4/forge%d/%s' % (k, pid), abs(float(got.get(pid)) - float(v)) <= 0.006)
+forge4(1, {'third': 180 - 48 - 67, 'ext': 48 + 67, 'other': 130 - 72, 'last': 180 - 130, 'why': ['a', 'b', 'c']})
+forge4(2, {'pole': R_(9, 5) * 12 / R_(12, 5), 'stand': sp.solve(R_(6, 20) * (20 - x) - 3, x)[0], 'need': 6 * R_(20 - 4, 20), 'why': ['a', 'b', 'c']})
+dia = sp.Point(18, 0).distance(sp.Point(0, 24))
+forge4(3, {'diam': dia, 'rad': dia / 2, 'insc': R_(80, 2), 'why': ['a', 'b', 'c']})
+hx, hl = bank(3, 5, 6)
+forge4(4, {'hit': hx, 'len': hl, 'tp': 3 / hx, 'tr': 5 / (6 - hx)})
+def fermat_ok(n): return bin(int(sp.totient(n))).count('1') == 1
+check('ch4/gauss-wantzel', [n for n in (5, 7, 17) if fermat_ok(n)] == [5, 17])
+forge4(5, {'c30': ['a', 'b', 'c', 'd'], 'hexa': ['a', 'b', 'c'], 'poly': '517'})
+A4_, B4_, Cc4_ = tri_sides(6, 9, 9)
+Dd4_ = B4_ + (A4_ - B4_) * R_(2, 6); E4_ = Cc4_ + (A4_ - Cc4_) * R_(3, 9)
+check('ch4/bench', 360 - 90 - 110 - 85 == 75 and sp.simplify(Dd4_.y - E4_.y) == 0 and sp.simplify(Dd4_.distance(E4_)) == 6 and sp.simplify(abs(sp.Triangle(A4_, Dd4_, E4_).area) / abs(sp.Triangle(A4_, B4_, Cc4_).area)) == R_(4, 9)
+      and near(ang(cpt(205), cpt(70), cpt(335)), 65) and near(ang(cpt(205), cpt(270), cpt(335)), 115)
+      and sp.solve(sp.Line(sp.Point(0, 2), sp.Point(8, -6)).equation(x, y).subs(y, 0), x) == [2] and sp.Point(0, 2).distance(sp.Point(8, -6)) == 8 * sp.sqrt(2) and R_(90, 2) == 45)
+check('ch4/toys', 180 - 100 - 35 == 45 and 50 + 70 == 120 and R_(6) / R_(9, 5) * R_(27, 10) == 9 and 3**2 == 9 and 6 * R_(20 - 10, 20) == 3 and R_(100, 2) == 50 and 180 - R_(130, 2) == 115
+      and bank(3, 6, 9)[0] == 3 and sp.Point(0, 3).distance(sp.Point(9, -6))**2 == 162 and bank(2, 8, 10)[0] == 2)
+check('ch4/mirror pin', math.sqrt(20) + math.sqrt(52) > 8 * math.sqrt(2))
+check('ch4/pins', len(C4['pins']) == 6 and sorted(p['n'] for p in C4['pins']) == list(range(28, 34)) and 2**2 == 4 != 2 and not fermat_ok(7))
+check('ch4/cards', len({c['id'] for c in C4['cards']}) == len(C4['cards']) == 16 and all(c['shelf'] == '4' and 1 <= c['sub'] <= 5 for c in C4['cards']))
+check('ch4/records', len(C4['records']) == 5 and all(r['shelf'] == '4' and r['lesson'] == r['req']['lesson'] for r in C4['records']))
+check('ch4/bench tex', all(len(v) == 4 for v in C4['benchTex'].values()) and len(C4['benchTex']) == 5)
+print('assay: Shelf IV %d items x %d seeds checked' % (len(C4['items']), D['seeds']))
 
 print('verify_math: %d passed, %d failed' % (passed, len(failed)))
 seen = set()

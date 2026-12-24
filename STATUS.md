@@ -19,12 +19,14 @@
 - M7a: **Shelf 0, Bench Check** (optional warm-up, never a gate): nine lessons 0.1–0.9 with toys, explanation pop-ups, Bench Demos, Forge Jobs, 18 CODEX cards, 9 pins, 9 margin notes and a 32-item Assay (`#/assay/0`). Coded SVG plates only at M7a; painted art added in M7b. Tests: `tools/test_stage_m7a.py`.
 - M7b: painted Shelf 0 opening, closing and 9 lesson thumbnail plates (11 direct-size 4:3 plates, 1152x864 then Lanczos to 960x720, zero cropping, no sheets). Shelf 0 on the Vault Hub shows the painted opening hero and 9 painted thumbnails; each lesson's first story panel, the shelf opening and the closing show the painted plates, while the other story beats and the math diagrams stay crisp coded SVG. Prompts and raw outputs under `production/art/ch0/`; second copies in the art backup. Contact sheet: `tools/shots/m7b-ch0-art-contact.png`.
 - M8a: **Shelf III, Line Meets Circle**: four lessons with toys, explanation pop-ups, Bench Demos, Forge Jobs, 14 CODEX cards, 6 pins, 5 margin notes and a 32-item Assay (`#/assay/3`). Coded SVG plates only; painted art is M8b. Tests: `tools/test_stage_m8a.py`.
+- M8b: painted Shelf III opening, closing and 4 lesson thumbnail plates.
+- M9a: **Shelf IV, One Clever Line** (IV.1–IV.5): story, toys (drag and construction canvases), explanation pop-ups, Bench Demos, Forge Jobs, 16 CODEX cards, 6 pins, 5 margin notes and a 32-item Assay (`#/assay/4`). Coded SVG plates only; painted art is M9b. Tests: `tools/test_stage_m9a.py`.
 
 ## Next
 1. M5 done (Chapter I story panels and Shelf I plates). Still open from the art standards: chapter landing thumbnails and the later chapters' opening/closing art.
 2. Not yet moved to the stage: the **Proof Log**; the admin console and archive pages still use the old styling.
 3. Professor mode still needs a real passcode (placeholder hash).
-4. Chapters IV–IX, the Finale and The Master Stamp: planned, not built. Shelf III painted art (M8b) still to do.
+4. Shelf IV painted opening, closing and thumbnails (M9b). Chapters V–IX, the Finale and The Master Stamp: planned, not built.
 5. Shelf 0 owner review: `docs/CHAPTER-PLAN.md` says it has no Assay, score or plate; M7a adds a 4-tier Assay and Forge Job stars, and omits the first-launch CALIBRATE / SKIP offer, the Professor CONSOLE lights and `tpf.bench.v1` logging.
 
 ## Known caveats

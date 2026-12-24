@@ -1,6 +1,6 @@
 # HANDOVER · The Proof Foundry (zero-start)
 
-*Updated 2026-12-24 · build v2.0.0-alpha · owner: Alex Bucur · written for a bot that knows nothing about this project and has no access to the previous bot's computer, storage or chat history.*
+*Updated 2026-12-24 · build v2.7.0-full-course · owner: Alex Bucur · written for a bot that knows nothing about this project and has no access to the previous bot's computer, storage or chat history.*
 
 Everything needed to continue is in this repo. Read `READ-ME-FIRST.md` (workflow rules box) and `STATUS.md` first. The rules are **non-negotiable**: `docs/WORKFLOW-RULES.md`.
 
@@ -8,12 +8,12 @@ Everything needed to continue is in this repo. Read `READ-ME-FIRST.md` (workflow
 - **The Proof Foundry**: an interactive, offline-capable, iPad-first course in mathematical thinking and proof, with a player-named hero (default "Avi"). Static HTML/CSS/vanilla JS, no bundler, no CDN.
 - **Live:** https://albucur.github.io/the-proof-foundry/index.html · **Repo:** `albucur/the-proof-foundry` · GitHub Pages from `main` root.
 - **Concept** (`docs/CONCEPT-AND-STYLE.md`, `docs/CHAPTER-PLAN.md`): the Proof Vault with nine shelves; broken claims go on the Scrap Heap; each shelf ends in **The Assay**.
-- **Status:** Chapter I is on the stage; see `STATUS.md`.
+- **Status:** the full course is on the stage: Shelf 0, Shelves I to IX and The Finale (The Dependency Map, The Master Stamp, Open Problems Shelf), v2.7.0-full-course; see `STATUS.md`.
 
 ## 2. Repository map
 | Path | What |
 |---|---|
-| `index.html` | The stage (only real student page). Routes: `#/home`, `#/shelf/1/1`–`4`, `#/assay/1` |
+| `index.html` | The stage (only real student page). Routes: `#/home`, `#/shelf/<shelf>/<lesson>` (shelf 0 to 9, or F for the Finale), `#/assay/<shelf>` |
 | `assets/js/stage-shell.js` | Fit-to-screen, router, Back trail, pop-ups, player name |
 | `assets/js/stage-hub.js`, `stage-lesson.js`, `stage-ch1-*.js`, `stage-assay.js` | Vault Hub, lessons, toys and demos, The Assay |
 | `assets/css/stage*.css` | Stage styles |
@@ -78,7 +78,7 @@ Publish directly from your own computer with the GitHub token in the vault (skil
 
 ## 10. Known issues
 - The Proof Log has no stage screen yet. Admin and archive keep the v1 styling.
-- Chapter I art predates the direct-size rules; M5 regenerates it.
+- Chapter I art was regenerated at direct size in M5; all 113 painted plates now follow the direct-size rules.
 - Professor mode uses a placeholder hash.
 
 ## 11. Open decisions (ask Alex)

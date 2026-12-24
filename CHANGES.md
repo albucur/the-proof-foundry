@@ -1,6 +1,13 @@
 # CHANGES
 
-## v2.0.0-alpha — Chalk & Brass stage cutover (2026-12-24; not yet published)
+## v2.7.0-full-course — full course: Shelves 0 to IX plus The Finale (2026-12-24)
+- **Full course:** Shelf 0, Shelves I to IX and The Finale (F.1 The Dependency Map, F.2 The Master Stamp, F.3 Open Problems Shelf), each with painted opening, closing and thumbnail plates.
+- **Art:** 113 painted plates at 960x720. **Offline:** `sw.js` precaches 257 entries, 0 missing.
+- **QA:** `tests/verify_math.py` 97,866 passed / 0 failed; KaTeX 11,967 strings / 0 bad; `tools/test_stage_m15a.py` 12,786 passed / 0 failed across all 4 viewports; regressions m1, m2, m4 0 failed.
+- **Version:** build label, `package.json`, `sw.js` cache name (`tpf-v2.7.0-full-course`) and the m4 test expectations bumped from v2.0.0-alpha. Living docs updated for the full-course release.
+- The milestone entries below record how the course was built.
+
+## v2.0.0-alpha — Chalk & Brass stage cutover (2026-12-24)
 - **M15b, Finale painted art:** opening, closing and 3 room thumbnail plates at 960x720 (grand vault hall with blank brass plates linked by glowing golden threads down to stone foundation blocks; golden-afternoon closing with the Master Stamp press, blank round Foundry seal, glowing Dependency Map wall and closed folios on the high shelf; F.1 Dependency Map wall with threads to stone anchors; F.2 Master Stamp press with a round seal on red wax; F.3 sunlit sandstone ledge with golden steps, lanterns and closed brass-clasped folios). Wired into the Finale hub, opening, closing and each room's first story panel; sw.js precaches all 5. Only Avi, Iris and Kit are shown. Committed locally; not published.
 - **M15a, The Finale (The Dependency Map & The Master Stamp):** three rooms on the Chalk & Brass stage with opening and closing story beats, the interactive 34-plate Dependency Map with guided missions and a proof-chain explanation pop-up, the audit of four forged plates, the Open Problems Shelf, Bench Demos, Forge Jobs, 11 CODEX cards, pins 62 to 65, 4 margin notes and the 32-item 4-tier Master Stamp (`#/assay/F`). The Finale is unlocked on the Vault Hub, with a coded hero at first (painted art added in M15b). New test `tools/test_stage_m15a.py`.
 - **M14b, Shelf IX painted art:** opening, closing and 5 lesson thumbnail plates at 960x720 (Infinity Hall with the shrinking brass bar, glowing snowflake dome and hotel corridor; closing bench with the snowflake case, disc in a hexagonal frame and arch with golden triangles; halving bar toward the net, parabolic arch with golden triangles, disc in a square frame under the dome, snowflake in its glass case, endless hotel corridor with blank door plates). Wired into the Shelf IX hub, opening, closing and each lesson's first story panel; sw.js precaches all 7. Only Avi, Iris and Kit are shown; no historical likeness. Committed locally; not published.

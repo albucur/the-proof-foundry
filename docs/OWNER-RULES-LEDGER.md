@@ -70,3 +70,4 @@
 | E10 | **Overnight batches** run independently with one all-in Morning Report listing every judgment call; check usage before each batch and stop around 80%. |
 | E11 | **Two backup branches** are kept. |
 | E12 | **Publishing is done directly from the bot’s own computer** with the vault GitHub token, on Alex’s "publish". For the 2026-12-24 overnight batch he also said to push verified backups and the latest verified build to `main`. |
+| E13 | 2026-12-24 | **Full-course publish:** Alex said "publish" for the complete course (Shelves 0 to IX plus The Finale) and "Prune oldest third", so the release is v2.7.0-full-course and only the latest two backup branches and two release archives are kept. |

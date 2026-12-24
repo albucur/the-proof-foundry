@@ -5,13 +5,15 @@
 > **Taking over this project? Read [READ-ME-FIRST.md](READ-ME-FIRST.md) first** (workflow rules are non-negotiable).
 
 - **Live site:** https://albucur.github.io/the-proof-foundry/index.html
-- **Current build:** `v2.0.0-alpha` (Chalk & Brass stage). See [STATUS.md](STATUS.md) for publish state and next steps.
+- **Current build:** `v2.7.0-full-course` (Chalk & Brass stage, the complete course: Shelves 0 to IX plus The Finale). See [STATUS.md](STATUS.md) for publish state and next steps.
 - **Owner:** Alex Bucur
 
 ## What is in it
-- **Vault Hub:** nine shelves (Shelf I open), CODEX, Scrap Heap, Margin Notes, toys, The Assay, save and demo.
-- **Chapter I · The Liar's Workshop:** four lessons with story, toy, Bench Demo and Forge Job.
-- **The Assay:** four tiers, 30 randomised items, instant explanations, shelf stamp.
+- **Vault Hub:** Shelf 0, nine shelves (I to IX) and The Finale, CODEX, Scrap Heap, Margin Notes, toys, The Assay, save and demo.
+- **Shelves:** Shelf 0 The Foundry Bench, I The Liar's Workshop, II Algebra You Can See, III Line Meets Circle, IV One Clever Line, V The Spinning Circle, VI The Undo Machine, VII Clock Codes, VIII Networks & Chance, IX Taming Infinity. Each lesson has story, an interactive toy with explanation pop-ups, a Bench Demo and a Forge Job.
+- **The Finale:** F.1 The Dependency Map, F.2 The Master Stamp (cross-shelf 4-tier Assay), F.3 Open Problems Shelf.
+- **The Assay:** four tiers of randomised items per shelf, instant explanations, shelf stamp.
+- **Art:** 113 painted plates; fully offline after first load (257 precached files).
 - One zero-scroll stage; fully offline after first load; no external requests.
 
 ## Run it locally

@@ -4,7 +4,7 @@ HTML src/href, CSS url(), and asset paths named inside the scripts. A missing fi
 Run: python3 tools/gen_sw.py   (bump VERSION for every release)"""
 import os, posixpath, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = 'v2.0.0-alpha'
+VERSION = 'v2.7.0-full-course'
 PAGES = ['index.html', 'stage.html', 'checkrides.html', 'toys.html', 'deck/index.html', 'chapters/ch1/index.html', 'chapters/ch1/ride.html',
          'chapters/ch1/f1/index.html', 'chapters/ch1/f2/index.html', 'chapters/ch1/f3/index.html', 'chapters/ch1/f4/index.html',
          'admin/index.html', 'archive/index.html', 'archive/record.html']

@@ -31,7 +31,7 @@ def static_checks():
     for s in scripts:
         need += ['./' + a for a in re.findall(r'assets/art/[A-Za-z0-9_/.-]+\.jpg', open(os.path.join(ROOT, s[2:]), encoding='utf8').read())]
     ok('sw.js: every asset index.html needs is precached (%d)' % len(set(need)), not set(need) - set(pre), sorted(set(need) - set(pre)))
-    ok('sw.js: cache name is v2', "const CACHE = 'tpf-v2.0.0-alpha'" in open(os.path.join(ROOT, 'sw.js')).read())
+    ok('sw.js: cache name is v2', "const CACHE = 'tpf-v2.7.0-full-course'" in open(os.path.join(ROOT, 'sw.js')).read())
     files = ['index.html', 'stage.html'] + SHARED + ['assets/js/' + f for f in os.listdir(os.path.join(ROOT, 'assets/js')) if f.startswith('stage-') or f == 'store.js'] \
         + ['assets/css/' + f for f in os.listdir(os.path.join(ROOT, 'assets/css')) if f.startswith('stage')]
     for f in files:
@@ -39,7 +39,7 @@ def static_checks():
         ok(f + ': no retired wording', not RETIRED.search(s), RETIRED.findall(s)[:3])
         ok(f + ': no hardwired hero name', OLD not in s.lower())
     pkg = json.load(open(os.path.join(ROOT, 'package.json')))
-    ok('version is consistent', pkg['version'] == '2.0.0-alpha' and "TPF_BUILD = 'v2.0.0-alpha'" in html)
+    ok('version is consistent', pkg['version'] == '2.7.0-full-course' and "TPF_BUILD = 'v2.7.0-full-course'" in html)
 
 def check(pg, label):
     audit(pg, label)
@@ -222,7 +222,7 @@ def offline(br, base):
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     pg.goto(base + 'index.html'); pg.wait_for_function('navigator.serviceWorker.controller', timeout=60000)
-    got = pg.evaluate("async () => (await (await caches.open('tpf-v2.0.0-alpha')).keys()).length")
+    got = pg.evaluate("async () => (await (await caches.open('tpf-v2.7.0-full-course')).keys()).length")
     ok('service worker precached %d of %d' % (got, n), got >= n)
     ctx.set_offline(True)
     pg.reload(); pg.wait_for_selector('.vhub')

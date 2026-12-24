@@ -1,10 +1,10 @@
 # READ ME FIRST · The Proof Foundry
 
-*Updated 2026-12-24 · build v2.0.0-alpha · owner: **Alex Bucur***
+*Updated 2026-12-24 · build v2.7.0-full-course · owner: **Alex Bucur***
 
-**What it is.** A static, offline-first, iPad-first interactive math course ("mathematical thinking, elegance and proof") with a player-named hero (default "Avi"). Plain HTML/CSS/vanilla JS, no bundler, no CDN. One zero-scroll Chalk & Brass stage: the Vault Hub, Chapter I lessons and The Assay. Sister app: *Build the Suit* (physics, repo `albucur/physics-workshop`).
+**What it is.** A static, offline-first, iPad-first interactive math course ("mathematical thinking, elegance and proof") with a player-named hero (default "Avi"). Plain HTML/CSS/vanilla JS, no bundler, no CDN. One zero-scroll Chalk & Brass stage: the Vault Hub, Shelf 0, Shelves I to IX, The Finale and The Assay. Sister app: *Build the Suit* (physics, repo `albucur/physics-workshop`).
 **Live:** https://albucur.github.io/the-proof-foundry/index.html (GitHub Pages from `main` root, `.nojekyll`) · **Repo:** `albucur/the-proof-foundry` (public)
-**Status:** v2.0.0-alpha is built and verified; see `STATUS.md` for publish state. Next milestone: M5, art regeneration.
+**Status:** v2.7.0-full-course (Shelves 0 to IX plus The Finale, 113 painted plates) is built and verified; see `STATUS.md` for publish state.
 
 > ## WORKFLOW RULES (non-negotiable): the full text is `docs/WORKFLOW-RULES.md`; read it before you touch anything
 > 1. **Owner is Alex Bucur** everywhere (docs, footer, credits). No other name, ever.

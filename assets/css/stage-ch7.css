@@ -1,0 +1,28 @@
+/* The Proof Foundry · Shelf VII (M12a): clock dials, digit tiles, hopping powers and the two keys. */
+.geo .face{fill:var(--tpf-panel);stroke:var(--tpf-brass-line);stroke-width:2}
+.geo .rim7{fill:none;stroke:var(--tpf-line);stroke-width:1.5}
+.geo .seat{fill:var(--tpf-navy);stroke:var(--tpf-brass-line);stroke-width:2}
+.geo .seat.lit{fill:#3a3320;stroke:var(--tpf-brass-hi)}
+.geo .seat.cyan{fill:#12414a;stroke:var(--tpf-iris);stroke-width:3}
+.geo .seat.violet{fill:#5b468f;stroke:var(--tpf-chalk);stroke-width:3}
+.geo .seat.hot{fill:var(--tpf-brass-hi);stroke:var(--tpf-brass-deep);stroke-width:3}
+.geo text.seatn{font:700 20px var(--tpf-sans)}
+.geo text.seatn.onhot{fill:var(--tpf-on-brass)}
+.geo .hand{stroke:var(--tpf-brass-hi);stroke-width:5;stroke-linecap:round}
+.geo .hop{stroke:var(--tpf-brass);stroke-width:2.5;fill:none}
+.geo .hop.cy{stroke:var(--tpf-iris)}
+.geo .hop.vi{stroke:#9d84dc}
+.geo .hop.last{stroke:var(--tpf-iris);stroke-width:4}
+.geo .tile{fill:var(--tpf-panel);stroke:var(--tpf-brass-line);stroke-width:2}
+.geo .tile.cyan{fill:#12414a;stroke:var(--tpf-iris)}
+.geo .tile.violet{fill:#2c2a3e;stroke:#9d84dc}
+.geo .tile.smudge{fill:#3a2b28;stroke:var(--tpf-rust);stroke-dasharray:7 5}
+.geo .link{stroke:var(--tpf-brass-hi);stroke-width:2.5;fill:none}
+.geo .key{stroke-width:5;fill:var(--tpf-navy)}
+.geo .key.gold{stroke:var(--tpf-brass-hi)}
+.geo .key.indigo{stroke:#9d84dc}
+.geo .keystem{stroke-width:7;fill:none}
+.geo .keystem.gold{stroke:var(--tpf-brass-hi)}
+.geo .keystem.indigo{stroke:#9d84dc}
+.geo .keyhole{fill:var(--tpf-chalk)}
+.geo .shackle{fill:none;stroke:var(--tpf-chalk);stroke-width:6}

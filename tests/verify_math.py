@@ -1112,6 +1112,107 @@ check('ch6/records', len(C6['records']) == 5 and all(r['shelf'] == '6' and r['le
 check('ch6/bench tex', all(len(v) == 4 for v in C6['benchTex'].values()) and len(C6['benchTex']) == 5)
 check('ch6/party fold', 0.1e-3 * 2**42 > 384400e3)
 print('assay: Shelf VI %d items x %d seeds checked' % (len(C6['items']), D['seeds']))
+# ---------- Shelf VII (M12a): keys re-derived independently with SymPy ----------
+from sympy.ntheory import n_order, isprime as isprime7
+from sympy.ntheory.modular import crt as crt7
+C7 = D['ch7']
+check('ch7/self-grade', C7['self_grade_failures'] == 0)
+count7 = {t: sum(1 for i in C7['items'] if i['tier'] == t) for t in ('T1', 'T2', 'T3', 'T4')}
+check('ch7/pool size', len(C7['items']) == 32 and count7 == {'T1': 9, 'T2': 9, 'T3': 7, 'T4': 7})
+check('ch7/tiers', [(t['id'], t['show'], t['pass']) for t in C7['tiers']] == [('T1', 5, 4), ('T2', 5, 4), ('T3', 3, 2), ('T4', 5, 3)])
+others7 = others6 | {i['id'] for i in C6['items']}
+check('ch7/ids unique', len({i['id'] for i in C7['items']}) == 32 == len({i['id'] for i in C7['items']} - others7))
+def md(v_, n_): return int(sp.Mod(v_, n_))
+def squares7(n_): return {md(z * z, n_) for z in range(n_)}
+for it in C7['items']:
+    for inst in it['instances']:
+        o, seed = inst['inst'], inst['seed']; s_ = o['spec']; k = s_['kind']; name = 'ch7/%s/s%d' % (it['id'], seed)
+        if o.get('options'):
+            check(name + '/options distinct', len({json.dumps(z['v']) for z in o['options']}) == len(o['options']) == len({z['t'] for z in o['options']}))
+        pick_ = o['options'][o['answer']['choice']]['v'] if o['fmt'] == 'mc' else None
+        vals_ = o['answer'].get('values')
+        def seq_(): return [o['steps'][j] for j in o['answer']['order']]
+        def chain_(n_): return o['answer']['chain'] == ['v%d' % j for j in range(n_)] and len(o['bank']) == n_ + 2
+        def picked_(): return [o['stages'][i_]['options'][o['answer']['picks'][i_]] for i_ in (0, 1)]
+        if k == 'cancel':
+            K_, M_ = s_['k'], s_['m']; y_ = 1 + M_ // math.gcd(K_, M_)
+            check(name, pick_ == 'no' and y_ % M_ != 1 and md(K_ * y_ - K_, M_) == 0 and all(md(K_ * y2 - K_, M_) != 0 for y2 in range(2, y_)))
+        elif k == 'sameplace':
+            n_, a_ = s_['n'], s_['a']
+            check(name, all(str(z['v']) in z['t'] for z in o['options']) and md(pick_ - a_, n_) == 0 and sum(1 for z in o['options'] if md(z['v'] - a_, n_) == 0) == 1)
+        elif k == 'respects':
+            n_, c_ = s_['n'], s_['c']; pairs = [(a_, b_) for a_ in range(3 * n_) for b_ in range(3 * n_) if (a_ - b_) % n_ == 0]
+            check(name, pick_ == 'mul' and all((c_ * a_ - c_ * b_) % n_ == 0 for a_, b_ in pairs) and any((pow(c_, a_, n_) - pow(c_, b_, n_)) % n_ for a_, b_ in pairs) and any((a_ - b_) % (2 * n_) for a_, b_ in pairs) and any((a_ + 1 - b_) % n_ for a_, b_ in pairs))
+        elif k == 'why9': check(name, pick_ == 'ten1' and md(10, 9) == 1 and md(s_['d'] - sum(int(c_) for c_ in str(s_['d'])), 9) == 0)
+        elif k == 'hypothesis':
+            p_ = s_['p']; fails_ = [z['v'] for z in o['options'] if pow(z['v'], p_ - 1, p_) != 1]; check(name, isprime7(p_) and fails_ == [pick_])
+        elif k == 'public': check(name, pick_ == 'ne' and all(pow(m_, s_['e'] * s_['d'], s_['n']) == m_ for m_ in range(s_['n'])))
+        elif k in ('cancelbug',):
+            K_, M_ = s_['k'], s_['m']; sols = [z for z in range(2, 3 * M_) if md(K_ * z - K_, M_) == 0]; check(name, o['bad'] == 2 and vals_ == [sols[0]] and math.gcd(K_, M_) > 1)
+        elif k == 'fermatbug':
+            a_, e_, p_ = s_['a'], s_['e'], s_['p']; check(name, o['bad'] == 2 and isprime7(p_) and a_ % p_ and vals_ == [md(sp.Integer(a_)**e_, p_)])
+        elif k == 'expclock':
+            p_, k_ = s_['p'], s_['k']; check(name, pick_ == p_ - 1 and pow(2, k_, p_) == pow(2, k_ % (p_ - 1), p_))
+        elif k == 'pow': check(name, vals_ == [md(sp.Integer(s_['a'])**s_['e'], s_['n'])])
+        elif k == 'sumprod': check(name, vals_ == [md(s_['a'] + s_['b'], s_['n']), md(s_['a'] * s_['b'], s_['n'])])
+        elif k == 'triple': check(name, vals_ == [md(sp.prod([s_['a'], s_['b'], s_['c']]), s_['n'])])
+        elif k == 'missing':
+            sols = [x_ for x_ in range(1, 10) if (1000 * s_['a'] + 100 * s_['b'] + 10 * x_ + s_['c']) % 9 == 0]; check(name, sols == vals_)
+        elif k == 'rem': check(name, vals_ == [md(s_['v'], s_['n'])])
+        elif k == 'meet': check(name, vals_ == [int(sp.ilcm(s_['p'], s_['q']))] and math.gcd(s_['p'], s_['q']) == 1)
+        elif k == 'encrypt': check(name, vals_ == [md(sp.Integer(s_['m'])**s_['e'], s_['n'])])
+        elif k == 'n5':
+            q_ = seq_(); z_ = sp.Symbol('z7', integer=True)
+            check(name, q_[0].startswith('Fermat') and q_[1].startswith('Factor') and q_[4].startswith('They share') and sp.expand(z_**5 - z_ - (z_ - 1) * z_ * (z_ + 1) * (z_**2 + 1)) == 0 and all((j**5 - j) % 30 == 0 for j in range(60)))
+        elif k == 'twoclocks':
+            a_, e_ = s_['a'], s_['e']; x_, y_, z_ = vals_; check(name, x_ == md(sp.Integer(a_)**e_, 5) and y_ == md(sp.Integer(a_)**e_, 7) and z_ == md(sp.Integer(a_)**e_, 35) == int(crt7([5, 7], [x_, y_])[0]))
+        elif k == 'crt': check(name, vals_ == [int(crt7([s_['m1'], s_['m2']], [s_['r1'], s_['r2']])[0])])
+        elif k == 'three':
+            v_, w_ = picked_(); check(name, v_.startswith('Yes') == (s_['v'] % 3 == 0) and 'digit sum' in w_ and md(10, 3) == 1)
+        elif k == 'key':
+            p_, q_, e_ = s_['p'], s_['q'], s_['e']; check(name, vals_ == [int(sp.mod_inverse(e_, (p_ - 1) * (q_ - 1)))] and isprime7(p_) and isprime7(q_))
+        elif k == 'decrypt':
+            m_ = md(sp.Integer(s_['c'])**s_['d'], s_['n']); check(name, vals_ == [m_] and pow(m_, 3, 33) == s_['c'])
+        elif k == 'pseudo':
+            v_, w_ = picked_(); n_ = s_['n']; check(name, pow(2, n_ - 1, n_) == 1 and not isprime7(n_) and s_['f'] * s_['g'] == n_ and v_ == 'It is not prime.' and 'rule numbers out' in w_)
+        elif k == 'squares':
+            n_ = s_['n']; q_ = seq_(); two = {(a_ + b_) % 4 for a_ in squares7(4) for b_ in squares7(4)}
+            check(name, q_[0].startswith('Choose') and q_[4].startswith('So no') and md(n_, 4) == 3 and two == {0, 1, 2} and (n_ > 10**5 or not any(sp.sqrt(n_ - x_ * x_).is_integer for x_ in range(int(math.isqrt(n_)) + 1))))
+        elif k == 'flt':
+            p_ = s_['p']; check(name, chain_(5) and all(sorted(a_ * j % p_ for j in range(1, p_)) == list(range(1, p_)) and pow(a_, p_ - 1, p_) == 1 for a_ in range(1, p_)))
+        elif k == 'digitproof':
+            q_ = seq_(); v_ = s_['v']; check(name, q_[0].startswith('Write') and q_[4].startswith('Hence') and (v_ % 9 == 0) == (sum(int(c_) for c_ in str(v_)) % 9 == 0) and md(10, 9) == 1)
+        elif k == 'inverse':
+            p_, a_ = s_['p'], s_['a']; u_, v_, g_ = sp.gcdex(a_, p_) if False else (None, None, math.gcd(a_, p_))
+            check(name, chain_(4) and g_ == 1 and a_ * int(sp.mod_inverse(a_, p_)) % p_ == 1)
+        elif k == 'toylock': check(name, chain_(4) and all(pow(m_, 21, 33) == m_ for m_ in range(33)))
+        elif k == 'n3':
+            q_ = seq_(); check(name, q_[0].startswith('Factor') and q_[4].startswith('2 and 3') and all((j**3 - j) % 6 == 0 for j in range(50)) and (s_['n']**3 - s_['n']) % 6 == 0)
+        elif k == 'mod3':
+            check(name, chain_(4) and s_['k'] % 3 == 2 and 2 not in squares7(3) and not any(x_ * x_ - 3 * y_ * y_ == s_['k'] for x_ in range(200) for y_ in range(200)))
+        else: check(name + '/unknown kind', False)
+
+F7 = C7['forge']
+def forge7(k, want):
+    got = {p['id']: p['answer'] for t in F7['f%d' % k]['tasks'] for p in t['parts']}
+    check('ch7/forge%d/all parts' % k, set(got) == set(want) and sorted(sum(F7['f%d' % k]['stars'], [])) == sorted(want))
+    for pid, v in want.items(): check('ch7/forge%d/%s' % (k, pid), got.get(pid) == v)
+forge7(1, {'next': int(sp.ilcm(7, 4)), 'order': [(4 * j) % 7 for j in range(7)], 'why': 'b'})
+forge7(2, {'digit': [x_ for x_ in range(10) if (8205 + 10 * x_) % 9 == 0][0], 'alt': 7 - 2 + 9 - 0 + 8, 'quot': 80927 // 11, 'why': 'c'})
+check('ch7/forge2/unique', [x_ for x_ in range(10) if (8205 + 10 * x_) % 9 == 0] == [3] and 80927 % 11 == 0)
+forge7(3, {'warm': md(sp.Integer(7)**2026, 10), 'day': md(sp.Integer(3)**2026, 7), 'len': int(n_order(3, 7)), 'why': 'a'})
+net = [ord(c_) - 64 for c_ in 'NET']; locked = [pow(v_, 3, 33) for v_ in net]
+forge7(4, {'c1': locked[0], 'c2': locked[1], 'c3': locked[2], 'o1': pow(locked[0], 7, 33), 'o2': pow(locked[1], 7, 33), 'o3': pow(locked[2], 7, 33), 'why': 'a'})
+check('ch7/forge4/roundtrip', [pow(c_, 7, 33) for c_ in locked] == net == [14, 5, 20] and locked == [5, 26, 14])
+check('ch7/bench', 38 * 29 % 12 == 10 and 38 % 12 == 2 and 29 % 12 == 5 and 91 * 12 + 10 == 38 * 29 and 4725 % 9 == 0 and 4725 % 11 == 6 and pow(2, 10, 11) == 1 and pow(2, 103, 11) == 8 and pow(2, 3, 15) == 8 and pow(8, 3, 15) == 2)
+check('ch7/toys', (9 + 8) % 12 == 5 and 5 * 4 % 7 == 6 and [b_ for b_ in range(1, 12) if 3 * b_ % 12 == 0][0] == 4 and n_order(3, 7) == 6 and n_order(2, 7) == 3 and pow(2, 14, 11) == 5 and pow(4, 3, 33) == 31 and [d_ for d_ in range(1, 20) if all(pow(m_, 3 * d_, 33) == m_ for m_ in range(33))] == [7, 17] and pow(10, 3, 33) == 10 and [x_ for x_ in range(10) if (5071 + 100 * x_) % 9 == 0] == [5])
+check('ch7/story', [(4 * j) % 7 for j in range(7)] == [0, 4, 1, 5, 2, 6, 3] and pow(31, 7, 33) == 4 and [pow(v_, 3, 33) for v_ in (14, 9, 3, 5)] == [5, 3, 27, 26] and 1 == 2 * 11 - 3 * 7 and [pow(3, j, 7) for j in range(1, 7)] == [3, 2, 6, 4, 5, 1])
+check('ch7/lucky41', all(isprime7(n_ * n_ - n_ + 41) for n_ in range(1, 41)) and not isprime7(41 * 41 - 41 + 41) and all(all(isprime7(n_ * n_ - n_ + p_) for n_ in range(1, p_)) for p_ in (2, 3, 5, 11, 17, 41)))
+check('ch7/pins', len(C7['pins']) == 5 and sorted(p['n'] for p in C7['pins']) == list(range(46, 51)) and 6 * 4 % 9 == 6 and 29 % 11 == 7 and pow(2, 3, 4) == 0 and pow(2, 340, 341) == 1 and 341 == 11 * 31)
+check('ch7/cards', len({c['id'] for c in C7['cards']}) == len(C7['cards']) == 16 and all(c['shelf'] == '7' and 1 <= c['sub'] <= 4 for c in C7['cards']))
+check('ch7/records', len(C7['records']) == 6 and all(r['shelf'] == '7' and r['lesson'] == r['req']['lesson'] for r in C7['records']))
+check('ch7/bench tex', all(len(v) == 4 for v in C7['benchTex'].values()) and len(C7['benchTex']) == 4)
+print('assay: Shelf VII %d items x %d seeds checked' % (len(C7['items']), D['seeds']))
 print('verify_math: %d passed, %d failed' % (passed, len(failed)))
 seen = set()
 for f in failed:

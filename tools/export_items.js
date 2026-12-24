@@ -174,7 +174,28 @@ load(c6, 'assets/js/stage-ch6-bench.js');
 ch6.benchTex = JSON.parse(JSON.stringify(c6.TPF_BENCH['6'].tex));
 ch6.self_grade_failures = fails6;
 out.ch6 = ch6;
-fails += fails5;
+const c7 = sandbox();
+load(c7, 'chapters/ch1/ride-data.js'); load(c7, 'chapters/ch7/ride-data.js'); load(c7, 'assets/js/stage-ch7-data.js');
+const D7 = c7.TPF_ASSAYS['7'], CH7 = c7.TPF_STAGE_CH7;
+let fails7 = 0;
+const ch7 = { tiers: JSON.parse(JSON.stringify(D7.TIERS)), items: [], forge: {}, cards: JSON.parse(JSON.stringify(CH7.cards)), records: JSON.parse(JSON.stringify(CH7.records)), pins: CH7.pins.map((x) => ({ n: x.n, lesson: x.lesson, claim: x.claim, tex_killer: x.tex_killer })) };
+for (const it of D7.ITEMS) {
+  const rec = { id: it.id, tier: it.tier, fmt: it.fmt, instances: [] };
+  for (let s = 0; s < SEEDS; s++) {
+    const o = D7.inst(it, s);
+    const g = D7.grade(o, JSON.parse(JSON.stringify(o.answer)));
+    if (!g.ok) fails7++;
+    rec.instances.push({ seed: s, self_ok: !!g.ok, inst: JSON.parse(JSON.stringify(o)) });
+  }
+  ch7.items.push(rec);
+}
+for (let k = 1; k <= 4; k++) ch7.forge['f' + k] = JSON.parse(JSON.stringify(CH7.lessons[k].forge));
+c7.TPFStage = stub(); c7.TPF_CH7_KIT = stub(); c7.TPF_CH7_ART = stub(); c7.TPF_BENCH = {}; c7.TPF_SHELVES = {};
+load(c7, 'assets/js/stage-ch7-bench.js');
+ch7.benchTex = JSON.parse(JSON.stringify(c7.TPF_BENCH['7'].tex));
+ch7.self_grade_failures = fails7;
+out.ch7 = ch7;
+fails += fails5 + fails6 + fails7;
 const file = process.argv[2] || path.join(ROOT, 'tools', 'items.json');
 fs.writeFileSync(file, JSON.stringify(out));
 /* every TeX string the Assay can show, for tools/check_tex.js */
@@ -210,6 +231,11 @@ const strings6 = [];
 for (const str of strings6) for (const m of str.matchAll(/data-tex="(.*?)"/g)) tex.add(m[1].replace(/&quot;/g, '"'));
 for (const list of Object.values(ch6.benchTex)) list.forEach((t) => tex.add(t));
 ch6.pins.forEach((x) => tex.add(x.tex_killer));
+const strings7 = [];
+(function walk(v) { if (typeof v === 'string') strings7.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); })([ch7.items, ch7.cards, ch7.records, CH7.lessons, CH7.opening, CH7.closing]);
+for (const str of strings7) for (const m of str.matchAll(/data-tex="(.*?)"/g)) tex.add(m[1].replace(/&quot;/g, '"'));
+for (const list of Object.values(ch7.benchTex)) list.forEach((t) => tex.add(t));
+ch7.pins.forEach((x) => tex.add(x.tex_killer));
 fs.writeFileSync(path.join(ROOT, 'tools', 'tex-assay.json'), JSON.stringify([...tex]));
 console.log('export_items: ' + out.items.length + ' items x ' + SEEDS + ' seeds = ' + out.items.length * SEEDS + ' instances; self-grade failures ' + fails + '; fields ' + Object.keys(out.fields).length + '; toys ' + Object.values(out.toys).filter(Boolean).length);
 console.log('export_items: Shelf II ' + ch2.items.length + ' items x ' + SEEDS + ' seeds = ' + ch2.items.length * SEEDS + ' instances; self-grade failures ' + fails2 + '; forge ' + Object.keys(ch2.forge).length + '; TeX strings ' + tex.size);
@@ -218,4 +244,5 @@ console.log('export_items: Shelf III ' + ch3.items.length + ' items x ' + SEEDS 
 console.log('export_items: Shelf IV ' + ch4.items.length + ' items x ' + SEEDS + ' seeds = ' + ch4.items.length * SEEDS + ' instances; self-grade failures ' + fails4 + '; forge ' + Object.keys(ch4.forge).length + '; TeX strings (all shelves) ' + tex.size);
 console.log('export_items: Shelf V ' + ch5.items.length + ' items x ' + SEEDS + ' seeds = ' + ch5.items.length * SEEDS + ' instances; self-grade failures ' + fails5 + '; forge ' + Object.keys(ch5.forge).length + '; TeX strings (all shelves) ' + tex.size);
 console.log('export_items: Shelf VI ' + ch6.items.length + ' items x ' + SEEDS + ' seeds = ' + ch6.items.length * SEEDS + ' instances; self-grade failures ' + fails6 + '; forge ' + Object.keys(ch6.forge).length + '; TeX strings (all shelves) ' + tex.size);
+console.log('export_items: Shelf VII ' + ch7.items.length + ' items x ' + SEEDS + ' seeds = ' + ch7.items.length * SEEDS + ' instances; self-grade failures ' + fails7 + '; forge ' + Object.keys(ch7.forge).length + '; TeX strings (all shelves) ' + tex.size);
 process.exit(fails ? 1 : 0);

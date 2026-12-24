@@ -9,6 +9,7 @@
 - **Start here:** `READ-ME-FIRST.md` → `docs/HANDOVER.md` → `docs/WORKFLOW-RULES.md` → `docs/OWNER-RULES-LEDGER.md`.
 
 ## Done in v2.0.0-alpha
+- M12a: **Shelf VII, Clock Codes** (VII.1–VII.4): story, CLOCK DIAL toys, explanation pop-ups, Bench Demos, Forge Jobs, 16 CODEX cards, pins 46–50, 6 margin notes (coffee cup 7) and a 32-item Assay (`#/assay/7`). Coded SVG plates only; painted art is M12b. Not committed or published. Tests: `tools/test_stage_m12a.py`.
 - M1–M2: fixed zero-scroll stage and non-scrolling Vault Hub.
 - M3: Chapter I lesson stage (story, toys, Bench Demos, Forge Jobs, opening and closing).
 - M4: **The Assay** (`#/assay/1`, four tiers, 30 items), cutover to `index.html`, rebuilt offline service worker, living docs.

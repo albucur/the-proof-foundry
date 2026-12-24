@@ -113,7 +113,7 @@ def run(br, base, w, h, shots):
     act(pg, 'drawer-scrap'); act(pg, 'home'); ok('Home closes pop-up; Back names it', not modal_open(pg) and 'Scrap Heap' in text(pg, '[data-act="back"]'))
     act(pg, 'back'); ok('Back reopens pop-up', modal_open(pg) and pg.locator('[data-pin]').count() == 6)
     act(pg, 'back'); ok('Back closes it, trail empty', not modal_open(pg) and pg.locator('[data-act="back"]').is_hidden())
-    act(pg, 'shelf-3'); act(pg, 'shelf-1'); act(pg, 'lesson-1'); pg.wait_for_selector('.play')
+    act(pg, 'shelf-3'); act(pg, 'shelf-1'); act(pg, 'lesson-1'); pg.wait_for_selector('.lsn')
     ok('I.1 opens stage lesson', pg.evaluate('location.hash') == '#/shelf/1/1')
     act(pg, 'back'); pg.wait_for_selector('.vhub'); ok('Back returns to hub', pg.get_attribute('.vplate', 'data-shelf') == '1')
 
@@ -162,11 +162,11 @@ def run(br, base, w, h, shots):
 
     ok('no console or page errors', not errors, errors[:5])
     ok('no external requests', not external, external[:5])
-    # launches into the current lesson pages
-    for act_, drawer, tail in (('lesson-2', None, 'chapters/ch1/f2/'), ('toy-3', 'drawer-toys', 'chapters/ch1/f3/#toy')):
+    # lessons and toys launch on the stage (M3)
+    for act_, drawer, route_ in (('lesson-2', None, '#/shelf/1/2'), ('toy-3', 'drawer-toys', '#/shelf/1/3')):
         p2 = ctx.new_page(); p2.goto(base + 'stage.html'); p2.wait_for_selector('.vhub')
         if drawer: act(p2, drawer)
-        act(p2, act_); p2.wait_for_url('**/chapters/**'); ok(act_ + ' launches the lesson page', tail.split('#')[0] in p2.url); p2.close()
+        act(p2, act_); p2.wait_for_selector('.lsn'); ok(act_ + ' opens on the stage', route_ in p2.url and '/chapters/' not in p2.url); p2.close()
     ctx.close()
 
 def static_checks():

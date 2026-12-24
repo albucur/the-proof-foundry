@@ -62,15 +62,15 @@
 
   function status(k) {
     var d = store.lesson(k), toy = d.toy || {};
-    if (store.lessonDone(k)) return { cls: 'done', text: 'Vaulted' };
+    if (store.lessonDone(k)) return { cls: 'done', text: store.fieldStars(k) ? 'Vaulted' : 'Forge Job next' };
     if (d.story || d.field || Object.keys(toy).length) return { cls: 'started', text: 'In progress' };
     return { cls: 'new', text: 'Not started' };
   }
-  function classic(k, hash) { location.href = 'chapters/ch1/f' + k + '/' + (hash || ''); }
-  /* I.1 opens the stage lesson; I.2 to I.4 open the current lesson pages until M3 */
-  function launch(k) { if (k === 1) S.go('#/shelf/1/1'); else classic(k); }
+  /* every lesson and toy opens on the stage (stage-lesson.js) */
+  function launch(k) { g.TPFStageLesson.open(k); }
+  function complete(k) { return store.lessonDone(k) && store.fieldStars(k) > 0; }
   function shelfOne() {
-    var done = store.lessonsDone(), todo = LESSONS.filter(function (l) { return !store.lessonDone(l.k); })[0];
+    var done = store.lessonsDone(), todo = LESSONS.filter(function (l) { return !complete(l.k); })[0];
     var fresh = LESSONS.every(function (l) { return status(l.k).cls === 'new'; });
     return { done: done, k: todo ? todo.k : 1, cta: fresh ? 'OPEN SHELF I ▸' : todo ? 'CONTINUE ▸' : 'REVISIT SHELF I ▸' };
   }
@@ -183,7 +183,7 @@
       kids.push(h('div', { 'class': 'vtop' }, [
         h('img', { 'class': 'vhero', src: HERO.img, alt: disp(HERO.alt) }),
         h('div', { 'class': 'vinfo' }, [T('p', 'vclaim', s.claim),
-          T('p', 'vmeta', '{{PLAYER}}’s shelf: ' + one.done + ' of 4 plates vaulted. ' + store.pins().length + ' of 6 pins on the Scrap Heap.'),
+          T('p', 'vmeta', '{{PLAYER}}’s shelf: ' + one.done + ' of 4 plates vaulted, ' + LESSONS.filter(function (l) { return store.fieldStars(l.k) > 0; }).length + ' of 4 Forge Jobs done. ' + store.pins().length + ' of 6 pins on the Scrap Heap.'),
           btn('open-shelf', one.cta, function () { launch(one.k); }, { 'class': 'pri vcta' })])
       ]));
       kids.push(h('div', { 'class': 'vlessons' }, LESSONS.map(function (l) {
@@ -317,7 +317,7 @@
         halves[i < 2 ? 0 : 1].appendChild(h('div', { 'class': 'tcard' }, [
           T('p', 'ckind', 'Lesson I.' + l.k),
           T('h3', null, l.toy),
-          h('div', { 'class': 'line2' }, [T('span', null, n + ' of 3 missions'), btn('toy-' + l.k, 'OPEN TOY ▸', function () { classic(l.k, '#toy'); })]),
+          h('div', { 'class': 'line2' }, [T('span', null, n + ' of 3 missions'), btn('toy-' + l.k, 'OPEN TOY ▸', function () { g.TPFStageLesson.open(l.k, 'toy'); })]),
           T('p', 'vmeta', 'Forge Job: ' + l.job + ' · ' + '★★★'.slice(0, store.fieldStars(l.k)) + '☆☆☆'.slice(store.fieldStars(l.k)))
         ]));
       });

@@ -1,6 +1,6 @@
 /* The Proof Foundry · Shelf IX coded plates and figures (M14a): Taming Infinity. Exact Chalk & Brass SVG only: no figures of people, no cartoons.
    Every partial sum, triangle, polygon bound, fractal step, room move and diagonal digit is computed. TPF_CH9_ART.fig holds the pure builders (shared by plates, toys,
-   pop-ups, Bench Demos and Forge figures). No painted art yet (M14b): every picture slot is a coded plate from this file. */
+   pop-ups, Bench Demos and Forge figures). M14b: the shelf opening, the closing and each lesson's p1 (also the Hub thumbnail) are painted 960x720 plates; these coded plates serve every other picture slot. */
 (function (g) {
   'use strict';
   var B = g.TPF_CH3_ART.fig, R = B.R, L = B.L, C = B.C, P = B.P, Tx = B.Tx, svg = B.svg, fx = B.fx, poly = B.poly;

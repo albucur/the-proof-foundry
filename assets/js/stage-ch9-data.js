@@ -1,5 +1,6 @@
 /* The Proof Foundry · Shelf IX stage data (M14a): Taming Infinity. Script: docs/CHAPTER-PLAN.md, Shelf IX.
-   {{PLAYER}} is filled in at render time. No painted art yet (M14b): every picture slot is a coded Chalk & Brass plate from stage-ch9-art.js.
+   {{PLAYER}} is filled in at render time. M14b: painted 960x720 plates for the shelf opening, the closing and each lesson's first story panel (p1, also the Hub thumbnail);
+   every other picture slot stays a coded Chalk & Brass plate from stage-ch9-art.js.
    IX.5 cameo: John von Neumann (approved by Alex Bucur). */
 (function (g) {
   'use strict';
@@ -8,7 +9,7 @@
     V = function (s) { return ['console', '', s]; }, A = function (s) { return ['archie', 'Archie', s]; };
   function panel(k, tag, alt, lines, cup) { return { id: 'ch9/f' + k + '/' + tag, svg: tag === 'h' ? 'h' + k : 'f' + k + tag, alt: alt, cup: !!cup, lines: lines }; }
   var opening = {
-    id: 'ch9/opening', svg: 'open', alt: 'A coded Chalk and Brass plate: a bar halved again and again, the hotel corridor, and a snowflake.', cup: false,
+    id: 'ch9/opening', img: 'assets/art/ch9/ch9-opening.jpg', alt: 'The bright Infinity Hall of the Foundry: a brass bar of shrinking segments on the table, a glowing snowflake under a glass dome, and a long corridor of brass doors; {{PLAYER}} traces the segments, Kit holds a volleyball, Iris stands with folded arms.', cup: false,
     kicker: 'Chapter IX opens', title: 'Taming Infinity', claim: 'Infinity can be tamed, and sized.',
     lines: [
       V('SHELF IX · TAMING INFINITY.'),
@@ -18,7 +19,7 @@
     ]
   };
   var closing = {
-    svg: 'close', alt: 'A coded plate: the parabola filled with fading gold triangles, and the snowflake inside its circle.',
+    img: 'assets/art/ch9/ch9-closing.jpg', alt: 'A Foundry bench at the close of Shelf IX: a glowing snowflake in a round glass case, a brass disc inside a hexagonal frame, and a brass arch holding a large golden triangle with smaller triangles along its curve; Kit proudly holds up a brass medal, {{PLAYER}} stands with folded arms, Iris rests a hand on the arch.',
     kicker: 'Chapter IX closes', title: 'What is still endless?',
     lines: [
       V('SHELF IX · Sums, arches, circles, monsters and hotels.'),
@@ -39,10 +40,10 @@
       plate: { title: 'Endless Sums and the Geometric Series', stmt: 'The sum of endlessly many terms is the number its partial sums get and stay as close to as you like. For ' + T('-1<r<1') + ', ' + T('1+r+r^2+\\cdots=\\tfrac{1}{1-r}') + '.',
         proof: 'From VI.2: ' + '(1 − r)(1 + r + … + rⁿ) = 1 − rⁿ⁺¹, so the partial sum is (1 − rⁿ⁺¹)/(1 − r). With |r| < 1, rⁿ shrinks to 0, so the partial sums approach 1/(1 − r). The harmonic series is the warning: its terms shrink too, yet each block 1/3 + 1/4, 1/5 + … + 1/8, … exceeds 1/2, so its partial sums pass every bound.' },
       panels: [opening,
-        panel(1, 'p1', 'A volleyball serve drawn as a bar halved again and again toward the net.', [
+        Object.assign(panel(1, 'p1', 'A long brass bar of shrinking segments on a Foundry bench, ending at a small brass net, with a volleyball and a puck; Kit gestures toward the net, {{PLAYER}} points along the segments, Iris watches with folded arms.', [
           K('Halfway. Then half of that. I will be serving forever.'),
           I('Each piece takes half the time of the one before. Add the times.'),
-          Me('Half, a quarter, an eighth... the pieces shrink fast.')]),
+          Me('Half, a quarter, an eighth... the pieces shrink fast.')]), { img: 'assets/art/ch9/f1-thumb.jpg' }),
         panel(1, 'p2', 'A rink line with the puck stopping halfway again and again.', [
           Me('The puck crosses half the line, then half the rest.'),
           K('It never gets there.'),
@@ -76,10 +77,10 @@
       plate: { title: 'Parabola Segment', stmt: 'The segment cut from a parabola by a chord is exactly ' + T('\\tfrac43') + ' of the triangle with the same base whose top touches the parabola at the end of the axis.',
         proof: 'Put the big triangle in: area T. The two leftover pieces are smaller parabola segments. On each, the new triangle has total area T/4 for the pair (coordinates, III). The next layer adds T/16, then T/64. So the segment is T(1 + 1/4 + 1/16 + …) = T · 4/3, by the geometric series of IX.1.' },
       panels: [
-        panel(2, 'p1', 'A parabolic arch window with one triangle framed inside.', [
+        Object.assign(panel(2, 'p1', 'A brass parabolic arch on a Foundry bench holding a large golden triangle with smaller golden triangles along its curve; Kit laughs, {{PLAYER}} points at the top of the arch, Iris watches with folded arms.', [
           A('One triangle in my arch, my friend. The rest is exactly a third of this.'),
           K('A third? The leftovers look smaller than that.'),
-          I('Exactly. So prove it.')]),
+          I('Exactly. So prove it.')]), { img: 'assets/art/ch9/f2-thumb.jpg' }),
         panel(2, 'p2', 'The triangle under the arch: base 2, height 1.', [
           Me('Base from −1 to 1, top at the peak. Area 1.'),
           I('Now two pieces remain, one on each side.'),
@@ -113,10 +114,10 @@
       plate: { title: 'π, the Circle and the Sphere', stmt: T('3\\tfrac{10}{71}<\\pi<3\\tfrac17') + ' from the 96-gons. Circle area ' + T('\\pi r^2') + '; sphere volume ' + T('\\tfrac43\\pi r^3') + '; sphere area ' + T('4\\pi r^2') + '.',
         proof: 'Trap the circle between an inscribed and a circumscribed polygon and double the sides: the perimeters close in on the circumference, so π is squeezed. Thin wedges of the circle rearrange into a rectangle r by πr. For the sphere: at every height a hemisphere slice equals a cylinder-minus-cone slice (the Slice Principle, an IOU), so the hemisphere is πr³ − πr³/3. Thin pyramids from the centre give V = rS/3, hence S = 4πr².' },
       panels: [
-        panel(3, 'p1', 'Polygon rings closing on a brass circle.', [
+        Object.assign(panel(3, 'p1', 'A round brass disc inside a square brass frame on a round Foundry table, with brass polygon rings beside it; Kit holds up a brass hexagon, {{PLAYER}} adjusts the disc, Iris watches with folded arms.', [
           I('Trap the circle between two polygons and tighten.'),
           K('A hexagon inside, a square outside. Done?'),
-          Me('That gives 3 < π < 4. True, and sloppy.')]),
+          Me('That gives 3 < π < 4. True, and sloppy.')]), { img: 'assets/art/ch9/f3-thumb.jpg' }),
         panel(3, 'p2', 'A circle cut into thin wedges.', [
           Me('Cut the circle into thin wedges and lay them out.'),
           I('What shape do they nearly make?'),
@@ -150,10 +151,10 @@
       plate: { title: 'The Koch Snowflake', stmt: 'Each step multiplies the perimeter by ' + T('\\tfrac43') + ', so it passes every bound; the area tends to ' + T('\\tfrac85') + ' of the starting triangle.',
         proof: 'Each edge becomes four edges of a third the length: perimeter × 4/3 per step. Step k adds 3 · 4ᵏ⁻¹ triangles, each of area A/9ᵏ, so it adds A/3 · (4/9)ᵏ⁻¹. The total is A[1 + (1/3)/(1 − 4/9)] = 8A/5, by IX.1.' },
       panels: [
-        panel(4, 'p1', 'A snowflake lamp growing new edges at every step.', [
+        Object.assign(panel(4, 'p1', 'A glowing brass snowflake inside a round glass dome on a Foundry bench, with brass triangles beside it; Kit points at the snowflake, {{PLAYER}} holds a brass triangle, Iris watches with folded arms.', [
           I('Start with a triangle. On every edge, raise a smaller triangle.'),
           K('Pretty. And pointy.'),
-          Me('Every step, each edge becomes four. The edge keeps growing.')]),
+          Me('Every step, each edge becomes four. The edge keeps growing.')]), { img: 'assets/art/ch9/f4-thumb.jpg' }),
         panel(4, 'p2', 'The snowflake held inside a small round case.', [
           Me('And yet it fits inside this small round case.'),
           K('Endless edge in a finite case?'),
@@ -187,10 +188,10 @@
       plate: { title: 'Same Size, and the Diagonal', stmt: 'Two sets have the same size when there is a perfect pairing between them. The decimals between 0 and 1 cannot be listed.',
         proof: 'Evens match whole numbers: pair n with 2n. Hotel: move room n to n + 1 and room 1 is free; for a bus of endlessly many, move room n to 2n and newcomer k takes room 2k − 1. Diagonal: suppose a list held every decimal. Build a number whose n-th digit differs from the n-th digit of the n-th entry, using only 4s and 5s so no double spellings (like 0.4999… = 0.5000…) arise. It differs from every entry, so it is missing from the list.' },
       panels: [
-        panel(5, 'p1', 'A hotel corridor with endless brass doors, every room taken.', [
+        Object.assign(panel(5, 'p1', 'A long warm hotel corridor lined with brass-framed doors with blank plates, receding into golden light; Kit stands with arms crossed, {{PLAYER}} looks down the corridor, Iris holds the handle of an open door.', [
           V('The hotel is full. Every room has a guest. A new guest arrives.'),
           K('Full means full. Sorry.'),
-          I('Full for a finite hotel. Count the rooms here.')]),
+          I('Full for a finite hotel. Count the rooms here.')]), { img: 'assets/art/ch9/f5-thumb.jpg' }),
         panel(5, 'p2', 'Guests shifting one door along the corridor.', [
           Me('Ask every guest to move one room up: room n to n + 1.'),
           K('Nobody is evicted?'),
@@ -278,11 +279,11 @@
   ];
 
   var meta = [
-    { k: 1, title: 'Zeno and the Endless Sum', toy: 'INFINITY SCRUBBER', job: 'The Bouncing Puck' },
-    { k: 2, title: 'Archimedes and the Parabola', toy: 'TRIANGLE STACKER', job: 'The Arch Window' },
-    { k: 3, title: 'Squeezing π', toy: 'POLYGON SQUEEZE', job: 'Paint the Dome' },
-    { k: 4, title: 'Monsters with Finite Area', toy: 'KOCH STEPPER', job: 'Three Steps' },
-    { k: 5, title: 'Hilbert’s Hotel and Cantor’s Diagonal', toy: 'HOTEL SHUFFLER', job: 'Make Room' }
+    { k: 1, img: 'assets/art/ch9/f1-thumb.jpg', title: 'Zeno and the Endless Sum', toy: 'INFINITY SCRUBBER', job: 'The Bouncing Puck' },
+    { k: 2, img: 'assets/art/ch9/f2-thumb.jpg', title: 'Archimedes and the Parabola', toy: 'TRIANGLE STACKER', job: 'The Arch Window' },
+    { k: 3, img: 'assets/art/ch9/f3-thumb.jpg', title: 'Squeezing π', toy: 'POLYGON SQUEEZE', job: 'Paint the Dome' },
+    { k: 4, img: 'assets/art/ch9/f4-thumb.jpg', title: 'Monsters with Finite Area', toy: 'KOCH STEPPER', job: 'Three Steps' },
+    { k: 5, img: 'assets/art/ch9/f5-thumb.jpg', title: 'Hilbert’s Hotel and Cantor’s Diagonal', toy: 'HOTEL SHUFFLER', job: 'Make Room' }
   ];
   g.TPF_STAGE_CH9 = { opening: opening, closing: closing, lessons: lessons, meta: meta, cards: cards, records: records, pins: pins };
 })(window);

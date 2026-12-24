@@ -4,12 +4,14 @@
   'use strict';
   g.TPF_STAGE_CH1 = {
  "opening": {
+  "img": "assets/art/ch1/ch1-opening.jpg",
+  "alt": "{{PLAYER}} steps into the bright forge-observatory where the empty round vault waits; Iris leans by the vault door.",
   "kicker": "Chapter I opens",
   "title": "The Liar’s Workshop",
   "claim": "Patterns lie. Only a proof goes on a shelf."
  },
  "closing": {
-  "img": "assets/art/ch1/f4/p10.jpg",
+  "img": "assets/art/ch1/ch1-closing.jpg",
   "alt": "{{PLAYER}}, Iris and Kit beside the vault shelf at the close of Chapter I.",
   "kicker": "Chapter I closes",
   "title": "What survived the hammer",

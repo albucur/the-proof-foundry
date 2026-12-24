@@ -7,6 +7,8 @@ const PRE = [
   './archive/index.html',
   './archive/record.html',
   './archive/records.js',
+  './assets/art/ch1/ch1-closing.jpg',
+  './assets/art/ch1/ch1-opening.jpg',
   './assets/art/ch1/f1/p1.jpg',
   './assets/art/ch1/f1/p10.jpg',
   './assets/art/ch1/f1/p2.jpg',

@@ -48,7 +48,7 @@
     { k: 3, title: 'The Drowned Number', img: 'assets/art/ch1/f3/p9.jpg', toy: 'DESCENT STRIP', job: 'The Rink Carpenter’s Brace & the √4 Test' },
     { k: 4, title: 'The Mutilated Chessboard', img: 'assets/art/ch1/f4/p3.jpg', toy: 'BREAK-IT SANDBOX · Tiling', job: 'The Damaged Bathroom Floor' }
   ];
-  var HERO = { img: 'assets/art/ch1/f1/p1.jpg', alt: '{{PLAYER}} enters the forge-observatory where the empty vault waits; Iris leans by the door.' };
+  var HERO = { img: 'assets/art/ch1/ch1-opening.jpg', alt: '{{PLAYER}} enters the forge-observatory where the empty vault waits; Iris leans by the door.' };
 
   function status(k) {
     var d = store.lesson(k), toy = d.toy || {};

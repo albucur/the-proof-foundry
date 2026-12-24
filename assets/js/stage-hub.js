@@ -74,7 +74,7 @@
     return { done: done, total: list.length, todo: !!todo, k: todo ? todo.k : 1, cta: fresh ? 'OPEN ' + name + ' ▸' : todo ? 'CONTINUE ▸' : 'REVISIT ' + name + ' ▸' };
   }
   /* the first built shelf with a lesson or Forge Job still open */
-  function nextShelf() { return Object.keys(BUILT).sort().filter(function (id) { return shelfState(id).todo; })[0] || '1'; }
+  function nextShelf() { return Object.keys(BUILT).sort().filter(function (id) { return !BUILT[id].optional && shelfState(id).todo; })[0] || '1'; }
 
   /* ---------- diagrams: computed geometry, 356x267, drawn 1:1. No pictures of people, no clip-art. ---------- */
   var DW = 356, DH = 267;
@@ -177,19 +177,19 @@
   /* ---------- detail plate ---------- */
   function plate(s) {
     var built = !!BUILT[s.id];
-    var head = h('div', {}, [T('p', 'kicker', s.num + (built ? (s.id === nextShelf() ? ' · Your next bench' : ' · Open') : s.id === '0' ? ' · Optional' : ' · Sealed')),
+    var head = h('div', {}, [T('p', 'kicker', s.num + (built ? (BUILT[s.id].optional ? ' · Optional warm-up' : s.id === nextShelf() ? ' · Your next bench' : ' · Open') : ' · Sealed')),
       T('h2', null, s.id === 'F' ? 'The Finale: three rooms' : s.title)]);
     var kids = [head];
     if (built) {
       var sh = BUILT[s.id], one = shelfState(s.id), list = lessonsOf(s.id);
       kids = [h('div', { 'class': 'vhead' }, [head, btn('open-assay', g.TPFStageAssay.stamped(s.id) ? 'ASSAY ✓ STAMPED' : 'THE ASSAY ▸', function () { S.go('#/assay/' + s.id); }, { 'class': 'vassay' })])];
       kids.push(h('div', { 'class': 'vtop' }, [
-        HEROES[s.id] ? h('img', { 'class': 'vhero', src: HEROES[s.id].img, alt: disp(HEROES[s.id].alt) }) : h('div', { 'class': 'vhero coded', html: sh.thumb(1, 336) }),
+        HEROES[s.id] ? h('img', { 'class': 'vhero', src: HEROES[s.id].img, alt: disp(HEROES[s.id].alt) }) : h('div', { 'class': 'vhero coded', html: sh.hero ? sh.hero(disp('Nine brass gauges on the bench')) : sh.thumb(1, 336) }),
         h('div', { 'class': 'vinfo' }, [T('p', 'vclaim', s.claim),
           T('p', 'vmeta', '{{PLAYER}}’s shelf: ' + one.done + ' of ' + one.total + ' plates vaulted, ' + list.filter(function (l) { return store.fieldStars(l.k, s.id) > 0; }).length + ' of ' + one.total + ' Forge Jobs done. ' + store.pins(s.id).length + ' of ' + sh.pins.length + ' pins on the Scrap Heap.'),
           btn('open-shelf', one.cta, function () { launch(one.k, s.id); }, { 'class': 'pri vcta' })])
       ]));
-      kids.push(h('div', { 'class': 'vlessons' + (list.length > 4 ? ' five' : '') }, list.map(function (l) {
+      kids.push(h('div', { 'class': 'vlessons' + (list.length > 5 ? ' nine' : list.length > 4 ? ' five' : '') }, list.map(function (l) {
         var st = status(l.k, s.id);
         return add(h('button', { type: 'button', 'data-act': 'lesson-' + l.k, onclick: function () { launch(l.k, s.id); } }), [
           l.img ? h('img', { src: l.img, alt: disp('Story picture for lesson ' + sh.roman + '.' + l.k) }) : h('span', { 'class': 'fprint', html: sh.thumb(l.k, 120) }),
@@ -201,9 +201,9 @@
       var count = s.meta || s.lessons.length + ' lessons';
       kids.push(h('div', { 'class': 'vtop' }, [diagram(s.id),
         h('div', { 'class': 'vinfo' }, [T('p', 'vclaim', s.claim), T('p', 'vmeta', count),
-          T('p', 'vlock', s.id === '0' ? 'UPCOMING · opens in a later build' : 'SEALED · opens in a later build')])]));
+          T('p', 'vlock', 'SEALED · opens in a later build')])]));
       kids.push(h('div', { 'class': 'vnames' }, s.lessons.map(function (name, i) {
-        var code = s.codes ? s.codes + '.' + (i + 1) : s.id === '0' ? String(i + 1) : 'Room ' + (i + 1);
+        var code = s.codes ? s.codes + '.' + (i + 1) : 'Room ' + (i + 1);
         return h('p', {}, [T('b', null, code), T('span', null, name)]);
       })));
     }
@@ -228,7 +228,7 @@
     draw();
   }
   function tabs(list, cur, pick) {
-    return h('div', { 'class': 'tabs', role: 'tablist' }, list.map(function (t) {
+    return h('div', { 'class': 'tabs' + (list.length > 5 ? ' many' : ''), role: 'tablist' }, list.map(function (t) {
       return btn('tab-' + t[0], t[1], function () { pick(t[0]); }, { role: 'tab', 'aria-selected': String(t[0] === cur) });
     }));
   }
@@ -274,15 +274,16 @@
   S.modal('hub-scrap', {
     label: 'Scrap Heap', get kicker() { return 'Scrap Heap · Shelf ' + reg().roman; }, title: 'Pinned With Their Killers',
     render: function (cols) {
-      var got = pinsGot(), halves = [h('div'), h('div')];
-      var pins = reg().pins, half = Math.ceil(pins.length / 2);
+      var pins = reg().pins, many = pins.length > 8, got = pinsGot(), halves = many ? [h('div'), h('div'), h('div')] : [h('div'), h('div')];
+      var half = Math.ceil(pins.length / halves.length);
+      cols.classList.toggle('three', many);
       pins.forEach(function (p, i) {
         var on = got.indexOf(p.n) >= 0;
         var card = h('div', { 'class': 'pinc', 'data-pin': String(p.n) }, [T('p', 'ckind', 'Pin ' + p.n + ' · Lesson ' + reg().roman + '.' + p.lesson + (on ? ' · broken' : ''))]);
         if (on) add(card, [T('p', 'claim', p.claim),
           h('p', {}, [h('b', { text: 'Killer: ' }), h('span', { 'data-tex': p.tex_killer, 'aria-label': disp(p.killer) })])]);
         else card.appendChild(T('p', 'vmeta', 'Not yet broken. Break it in lesson ' + reg().roman + '.' + p.lesson + '.'));
-        halves[i < half ? 0 : 1].appendChild(card);
+        halves[Math.floor(i / half)].appendChild(card);
       });
       add(cols, halves);
     }
@@ -316,10 +317,11 @@
   S.modal('hub-toys', {
     label: 'Toys', get kicker() { return 'Toys · Shelf ' + reg().roman; }, title: 'Hands-on Gear',
     render: function (cols) {
-      var halves = [h('div'), h('div')], list = lessonsOf(cur), half = Math.ceil(list.length / 2), id = cur;
+      var list = lessonsOf(cur), many = list.length > 6, halves = many ? [h('div'), h('div'), h('div')] : [h('div'), h('div')], half = Math.ceil(list.length / halves.length), id = cur;
+      cols.classList.toggle('three', many);
       list.forEach(function (l, i) {
         var toy = store.lesson(l.k, id).toy || {}, n = ['M1', 'M2', 'M3'].filter(function (m) { return toy[m] && toy[m].done; }).length, stars = store.fieldStars(l.k, id);
-        halves[i < half ? 0 : 1].appendChild(h('div', { 'class': 'tcard' }, [
+        halves[Math.floor(i / half)].appendChild(h('div', { 'class': 'tcard' }, [
           T('p', 'ckind', 'Lesson ' + reg().roman + '.' + l.k),
           T('h3', null, l.toy),
           h('div', { 'class': 'line2' }, [T('span', null, n + ' of 3 missions'), btn('toy-' + l.k, 'OPEN TOY ▸', function () { g.TPFStageLesson.open(l.k, 'toy', id); })]),
@@ -430,8 +432,8 @@
       var tiles = SHELVES.map(function (s) {
         var next = s.id === nx, built = !!BUILT[s.id], row = s.id === '0' || s.id === 'F';
         /* half-width tiles carry the count beside the shelf number (no room for a third line) */
-        var count = built && s.id !== '1' && !next ? ' · ' + shelfState(s.id).done + '/' + lessonsOf(s.id).length : '';
-        var sub = s.id === '1' ? shelfState(s.id).done + ' of 4 plates vaulted' : s.id === '0' ? 'optional' : s.id === 'F' ? '3 rooms' : null;
+        var count = built && s.id !== '1' && !next && !BUILT[s.id].optional ? ' · ' + shelfState(s.id).done + '/' + lessonsOf(s.id).length : '';
+        var sub = s.id === '1' ? shelfState(s.id).done + ' of 4 plates vaulted' : s.id === '0' ? 'OPTIONAL WARM-UP' : s.id === 'F' ? '3 rooms' : null;
         return h('button', {
           type: 'button', 'class': 'shelf' + (next ? ' is-next' : '') + (s.id === '1' ? ' wide first' : '') + (row ? ' wide row' : ''), 'data-act': 'shelf-' + s.id, 'aria-pressed': String(s === sel),
           onclick: function () { view.sel = s.id; redraw(); }

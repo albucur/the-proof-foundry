@@ -396,6 +396,135 @@ check('ch2/cards', len({c['id'] for c in C2['cards']}) == len(C2['cards']) == 18
 check('ch2/bench tex', all(len(v) == 4 for v in C2['benchTex'].values()) and len(C2['benchTex']) == 5)
 print('assay: Shelf II %d items x %d seeds checked' % (len(C2['items']), D['seeds']))
 
+# ====================================================================================
+# Shelf 0 · Bench Check (M7a): every key re-derived from the raw numbers in "spec".
+# ====================================================================================
+C0 = D['ch0']
+Q = sp.Rational
+check('ch0/self-grade', C0['self_grade_failures'] == 0)
+count0 = {t: sum(1 for i in C0['items'] if i['tier'] == t) for t in ('T1', 'T2', 'T3', 'T4')}
+check('ch0/pool size', len(C0['items']) >= 30 and all(count0[t['id']] >= t['show'] for t in C0['tiers']))
+check('ch0/tiers', [(t['id'], t['show'], t['pass']) for t in C0['tiers']] == [('T1', 5, 4), ('T2', 5, 4), ('T3', 3, 2), ('T4', 5, 3)])
+others = {i['id'] for i in D['items']} | {i['id'] for i in C2['items']}
+check('ch0/ids unique', len({i['id'] for i in C0['items']}) == len(C0['items']) and not {i['id'] for i in C0['items']} & others)
+xs, bs = sp.symbols('x b')
+def rel(s):
+    op = '<' if '<' in s else '>'
+    l, r = s.split(op); r = sp.Integer(r); v = sp.Symbol(l, real=True)
+    return sp.solve_univariate_inequality(v < r if op == '<' else v > r, v, relational=False)
+def truth0(s):
+    """(expected committed values, or expected machine value of the right option)"""
+    k = s['kind']
+    if k == 'negsq': return -sp.Integer(s['n'])**2
+    if k == 'lcm': return sp.ilcm(s['a'], s['b'])
+    if k == 'zeroexp': return sp.Integer(s['a'])**0
+    if k == 'flip': return sp.solve_univariate_inequality(-xs < s['c'], xs, relational=False)
+    if k == 'cube': return sp.Integer(s['k'])**3
+    if k == 'fracadd': return Q(1, s['a']) + Q(1, s['b'])
+    if k == 'perp': return -1 / sp.Integer(s['m'])
+    if k == 'cancel': return sp.expand((s['a'] + bs) / s['a'])
+    if k == 'typical': return sorted(s['data'])[2]
+    if k == 'order': return [-sp.Integer(s['a'])**2 + (-sp.Integer(s['b']))**3 / sp.Integer(s['c'])]
+    if k == 'lcmgcd': return [sp.ilcm(s['a'], s['b']), sp.igcd(s['a'], s['b'])]
+    if k == 'tower': return [(sp.Integer(2)**s['m'])**s['n']]
+    if k == 'lineq': return sp.solve(s['b'] - s['a'] * xs - s['c'], xs)
+    if k == 'ineq': return sp.solve_univariate_inequality(s['c'] - s['k'] * xs > s['d'], xs, relational=False)
+    if k == 'slope': return [Q(s['q'][1] - s['p'][1], s['q'][0] - s['p'][0])]
+    if k == 'third': return [180 - s['a'] - s['b']]
+    if k == 'notch':
+        w, h, a, b = s['w'], s['h'], s['a'], s['b']
+        pts = [(0, 0), (w, 0), (w, h - b), (w - a, h - b), (w - a, h), (0, h)]
+        P = sp.Polygon(*pts)
+        return [abs(P.area), P.perimeter]
+    if k == 'dice': return [sum(1 for i in range(1, 7) for j in range(1, 7) if i + j == s['s'])]
+    if k == 'scaleA': return [s['A'] * sp.Integer(s['k'])**2]
+    if k == 'medmean': return [sorted(s['data'])[2], Q(sum(s['data']), len(s['data']))]
+    if k == 'dist':
+        x = sp.solve(s['a'] * xs - s['p'] * s['q'] - s['c'], xs)[0]
+        return [x**2, -x**2]
+    if k == 'ratio':
+        u = Q(180, sum(s['parts']))
+        return [min(s['parts']) * u, max(s['parts']) * u]
+    if k == 'perpline': return [s['p'][1] + (-Q(1, s['m'])) * (0 - s['p'][0])]
+    if k == 'trophy': return [s['m'] * s['k']**3, s['A'] * s['k']**2]
+    if k == 'budget':
+        n = max(h for h in range(0, 200) if s['fee'] + s['rate'] * h <= s['bud'])
+        return [n, s['bud'] - s['fee'] - s['rate'] * n]
+    if k == 'bestrect':
+        half = s['per'] // 2; best = max((a * (half - a), a) for a in range(1, half))
+        return [best[1], best[0]]
+    if k == 'buildpair':
+        sols = [b for b in range(1, 2000) if sp.igcd(s['lo'], b) == s['g'] and sp.ilcm(s['lo'], b) == s['l']]
+        return sols
+    if k == 'design':
+        v = sp.Symbol('v'); f = sp.solve((4 * s['med'] + v) / 5 - sp.nsimplify(s['mean']), v)[0]
+        assert sorted([s['med']] * 4 + [f])[2] == s['med']
+        return [f]
+    if k == 'reverse':
+        n = sp.Symbol('n'); return sp.solve((s['c'] - n) / s['k'] + s['x'], n)
+    raise KeyError(k)
+def machine(kind, v):
+    if kind in ('flip', 'ineq'): return rel(v)
+    if kind in ('fracadd', 'perp'): return sp.Rational(v)
+    if kind == 'cancel': return sp.expand(sp.sympify(v))
+    return sp.nsimplify(v)
+for item in C0['items']:
+    for rec in item['instances']:
+        o = rec['inst']; kind = o['spec']['kind']; name = 'ch0/%s/%s' % (item['id'], rec['seed'])
+        if o['fmt'] == 'mc':
+            want = truth0(o['spec']); got = [machine(kind, q['v']) == want for q in o['options']]
+            check(name, sum(got) == 1 and got[o['answer']['choice']] and all(q.get('why') for i, q in enumerate(o['options']) if i != o['answer']['choice']))
+        elif o['fmt'] == 'commit':
+            want = truth0(o['spec']); have = [sp.nsimplify(a) for a in o['answer']['values']]
+            check(name, len(have) == len(want) and all(a == b for a, b in zip(have, want)) and [f['answer'] for f in o['fields']] == o['answer']['values'])
+        elif o['fmt'] == 'plan':
+            seq = [o['steps'][i] for i in o['answer']['order']]
+            def side(t):
+                t = tex(t)[0]; op = '\\ge' if '\\ge' in t else '\\le'
+                l, r = [sp.sympify(re.sub(r'(\d)\s*([x(])', r'\1*\2', p)) for p in t.split(op)]
+                v = sorted(l.free_symbols, key=str)[0]
+                return sp.solve_univariate_inequality(l >= r if op == '\\ge' else l <= r, v, relational=False)
+            X = sp.Symbol('x')
+            sols = [side(t) for t in seq]
+            start = sp.solve_univariate_inequality(7 - 2 * (X - 1) >= 1, X, relational=False)
+            check(name, all(sv == start for sv in sols) and tex(seq[-1])[0].startswith('x') and sorted(o['answer']['order']) == list(range(4)))
+        else:
+            by = {s['id']: s for s in o['bank']}
+            check(name, o['answer']['chain'] == ['v0', 'v1', 'v2', 'v3'] and all(i in by for i in o['answer']['chain']) and sum(1 for s in o['bank'] if s.get('who')) == 2)
+F0 = C0['forge']
+def keys0(k): return {p['id']: p['answer'] for t in F0['f%d' % k]['tasks'] for p in t['parts']}
+def forge0(k, want):
+    got = keys0(k)
+    check('ch0/forge%d/all parts' % k, set(got) == set(want) and sorted(sum(F0['f%d' % k]['stars'], [])) == sorted(want))
+    for pid, v in want.items():
+        check('ch0/forge%d/%s' % (k, pid), got.get(pid) == v if isinstance(v, (str, list)) else sp.nsimplify(got.get(pid)) == v)
+h_ = sp.Symbol('h')
+forge0(1, {'total': 2 - 3 + 1 - 4, 'gap': 18 - (-6), 'neg': -sp.Integer(5)**2, 'br': sp.Integer(-5)**2, 'why': ['a', 'b', 'c']})
+forge0(2, {'next': sp.ilcm(6, 4), 'count': sum(1 for n in range(1, 61) if n % 6 == 0 and n % 4 == 0), 'gcd': sp.igcd(6, 4), 'why': 'a'})
+forge0(3, {'six': 5 * 2**6, 'times': Q(5 * 2**6, 5 * 2**3), 'pow': (2**2)**4, 'neg': Q(1, 4)})
+hrs = max(h for h in range(100) if 85 + 45 * h <= 400)
+forge0(4, {'hours': hrs, 'left': 400 - 85 - 45 * hrs, 'eq': sp.solve(4 * (xs - 3) - 2 * xs - 10, xs)[0], 'edge': sp.solve(12 - 3 * xs, xs)[0], 'dir': 'b'})
+m_ = Q(4 - 1, 8 - 2)
+forge0(5, {'m': m_, 'perp': -1 / m_, 'b': 1 - m_ * 2, 'prod': -1})
+forge0(6, {'lac': 40 * 2**2, 'mass': 150 * 2**3, 'len': sp.sqrt(25), 'vol': 5**3})
+forge0(7, {'third': 180 - 35 - 65, 'ext': 180 - (180 - 35 - 65), 'base': Q(180 - 40, 2), 'why': 'a'})
+forge0(8, {'area': 10 * 7 - 3 * 2, 'per': sp.Polygon((0, 0), (10, 0), (10, 5), (7, 5), (7, 7), (0, 7)).perimeter,
+           'mid': sp.Polygon((0, 0), (10, 0), (10, 7), (6, 7), (6, 6), (4, 6), (4, 7), (0, 7)).perimeter})
+dice = [(i, j) for i in range(1, 7) for j in range(1, 7)]
+forge0(9, {'nine': sum(1 for p in dice if sum(p) == 9), 'six': sum(1 for p in dice if 6 in p), 'med': sorted([1, 2, 2, 3, 12])[2], 'mean': Q(sum([1, 2, 2, 3, 12]), 5)})
+# the nine checks of the script, the toys' key numbers and the Bench Demos
+check('ch0/script checks', -3**2 + Q((-2)**3, 4) == -11 and sp.ilcm(12, 18) == 36 and Q(2**(3**2), (2**3)**2) == 8 and sp.solve_univariate_inequality(5 - 2 * xs > 11, xs, relational=False) == sp.Interval.open(-sp.oo, -3)
+      and Q(11 - 2, 4 - 1) == 3 and 3 * -Q(1, 3) == -1 and (3**2, 3**3) == (9, 27) and Q(180 * 4, 9) == 80 and (8 * 6 - 2 * 3, 2 * (8 + 6)) == (42, 28) and Q(sum(1 for p in dice if sum(p) == 7), 36) == Q(1, 6) and Q(2 + 3 + 3 + 4 + 100, 5) == Q(112, 5))
+check('ch0/toys', Q(1, 12) + Q(1, 18) == Q(5, 36) and sp.solve_univariate_inequality(3 - xs <= 8, xs, relational=False) == sp.Interval(-5, sp.oo) and (3 * sp.cos(sp.pi / 2) - 9 * sp.sin(sp.pi / 2), 3 * sp.sin(sp.pi / 2) + 9 * sp.cos(sp.pi / 2)) == (-9, 3)
+      and sp.Polygon((0, 0), (3, 0), (3, 3), (5, 3), (5, 0), (8, 0), (8, 6), (0, 6)).perimeter == 34 and sum(1 for p in dice if sum(p) == 12) == 1)
+check('ch0/bench', 10 - Q((-4)**2, 2) == 2 and sp.ilcm(8, 20) == 40 and Q(3**(2**3), (3**2)**3) == 9 and sp.solve_univariate_inequality(7 - 4 * xs <= 19, xs, relational=False) == sp.Interval(-3, sp.oo)
+      and Q(-3 - 5, 3 - (-1)) == -2 and (4**2, 4**3) == (16, 64) and Q(180, 6) == 30 and (10 * 9 - 4 * 2, 2 * 19) == (82, 38) and Q(sum(1 for p in dice if sum(p) == 10), 36) == Q(1, 12) and sorted([4, 5, 5, 6, 30])[2] == 5 and Q(50, 5) == 10)
+check('ch0/pins', len(C0['pins']) == 9 and sorted(p['n'] for p in C0['pins']) == list(range(13, 22)) and -9 != 9 and Q(1, 2) + Q(1, 3) == Q(5, 6) and Q(2 + 4, 2) == 3 and 3 * -3 != -1)
+check('ch0/cards', len({c['id'] for c in C0['cards']}) == len(C0['cards']) == 18 and all(c['shelf'] == '0' and 1 <= c['sub'] <= 9 for c in C0['cards']))
+check('ch0/records', len(C0['records']) == 9 and all(r['shelf'] == '0' and r['lesson'] == r['req']['lesson'] for r in C0['records']))
+check('ch0/bench tex', all(len(v) == 4 for v in C0['benchTex'].values()) and len(C0['benchTex']) == 9)
+print('assay: Shelf 0 %d items x %d seeds checked' % (len(C0['items']), D['seeds']))
+
 print('verify_math: %d passed, %d failed' % (passed, len(failed)))
 seen = set()
 for f in failed:

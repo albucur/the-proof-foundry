@@ -1,6 +1,7 @@
 # CHANGES
 
 ## v2.0.0-alpha — Chalk & Brass stage cutover (2026-12-24; not yet published)
+- **M7a, Shelf 0 (Bench Check):** optional warm-up shelf with nine lessons (story, toy, explanation pop-up, Bench Demo, Forge Job), CODEX cards, Scrap Heap pins, margin notes and a 32-item Assay, in coded SVG plates (painted art to follow). The hub opens it any time; NEXT still points at Shelf I, then II. SymPy checks and `tools/test_stage_m7a.py` cover it.
 - **M6a, Shelf II (Algebra You Can See):** five lessons with toys, explanation pop-ups, Bench Demos, Forge Jobs, CODEX cards, Scrap Heap pins and a 32-item Assay; coded SVG plates (painted art to follow). Lesson, Assay, hub and save code now work per shelf; Chapter I saves are unchanged. SymPy checks and a new `tools/test_stage_m6a.py` cover it.
 - **M5 art regeneration:** all 40 Chapter I story panels (I.1–I.4) and the Shelf I opening and closing plates regenerated directly at 4:3, 1152×864, and Lanczos-downscaled to 960×720 JPG, zero cropping and no 2×2 sheets (replacing the old 576×432 cropped panels). Rerolls only for clear rule violations (stray lettering, wrong or duplicated characters, scribble text).
 - **The stage is now `index.html`.** `stage.html` redirects and keeps the `#/…` address. Old checkride, lesson, toy and deck pages redirect to their stage screens.

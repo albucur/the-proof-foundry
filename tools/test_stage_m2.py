@@ -80,7 +80,7 @@ def run(br, base, w, h, shots):
         act(pg, 'shelf-' + i)
         ok('shelf %s: detail swaps in place' % i, pg.get_attribute('.vplate', 'data-shelf') == i and pg.evaluate('location.hash') == '#/home' and pg.locator('[data-act="back"]').is_hidden())
         # M6a: Shelf II is built too, so it shows a coded hero and a live call to action
-        ok('shelf %s: art or exact diagram' % i, (pg.locator('img.vhero').count() == 1) if i == '1' else (pg.locator('img.vhero').count() == 1 and board_mode(pg) == 'action') if i == '2' else pg.locator('.vdiagram svg').count() == 1 and board_mode(pg) == 'hint')
+        ok('shelf %s: art or exact diagram' % i, (pg.locator('img.vhero').count() == 1) if i == '1' else (pg.locator('img.vhero').count() == 1 and board_mode(pg) == 'action') if i == '2' else (pg.locator('.vhero.coded svg').count() == 1 and board_mode(pg) == 'action') if i == '0' else pg.locator('.vdiagram svg').count() == 1 and board_mode(pg) == 'hint')
         check(pg, 'shelf ' + i)
         if i == '2': shot('2-shelf2')
     act(pg, 'shelf-2'); act(pg, 'shelf-F'); act(pg, 'shelf-1'); ok('II, Finale, back to I', pg.get_attribute('.vplate', 'data-shelf') == '1' and board_mode(pg) == 'action')

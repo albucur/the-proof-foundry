@@ -15,12 +15,15 @@
 - M5: art regeneration complete. All 40 Chapter I story panels (I.1–I.4) and the Shelf I opening and closing plates regenerated individually at 4:3 (1152×864) and Lanczos-downscaled to 960×720, zero cropping, no sheets. Prompts and raw outputs under `production/art/ch1/`; second copies in the art backup on the bot's computer.
 
 - M6a: **Shelf II, Algebra You Can See** (II.1–II.5): story, toys, explanation pop-ups, Bench Demos, Forge Jobs, CODEX cards, pins and a 32-item Assay (`#/assay/2`). Visual slots use coded SVG plates; painted art is M6b. Tests: `tools/test_stage_m6a.py`.
+- M6b: painted Shelf II opening, closing and lesson thumbnails.
+- M7a: **Shelf 0, Bench Check** (optional warm-up, never a gate): nine lessons 0.1–0.9 with toys, explanation pop-ups, Bench Demos, Forge Jobs, 18 CODEX cards, 9 pins, 9 margin notes and a 32-item Assay (`#/assay/0`). Coded SVG plates only; painted art is M7b. Tests: `tools/test_stage_m7a.py`.
 
 ## Next
 1. M5 done (Chapter I story panels and Shelf I plates). Still open from the art standards: chapter landing thumbnails and the later chapters' opening/closing art.
 2. Not yet moved to the stage: the **Proof Log**; the admin console and archive pages still use the old styling.
 3. Professor mode still needs a real passcode (placeholder hash).
-4. Shelf II painted art (M6b). Chapters III–IX, Shelf 0, the Finale and The Master Stamp: planned, not built.
+4. Shelf 0 painted art (M7b). Chapters III–IX, the Finale and The Master Stamp: planned, not built.
+5. Shelf 0 owner review: `docs/CHAPTER-PLAN.md` says it has no Assay, score or plate; M7a adds a 4-tier Assay and Forge Job stars, and omits the first-launch CALIBRATE / SKIP offer, the Professor CONSOLE lights and `tpf.bench.v1` logging.
 
 ## Known caveats
 - The old v1 lesson, toy, deck and checkride pages now redirect to the stage. Their old script files remain in the repo, unused and not precached.

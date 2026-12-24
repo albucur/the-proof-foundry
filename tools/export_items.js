@@ -62,6 +62,29 @@ ch2.benchTex = JSON.parse(JSON.stringify(c2.TPF_BENCH['2'].tex));
 ch2.self_grade_failures = fails2;
 out.ch2 = ch2;
 fails += fails2;
+/* ---------- Shelf 0 (M7a): item bank, Forge Job keys, cards, pins, Bench Demo TeX ---------- */
+const c0 = sandbox();
+load(c0, 'chapters/ch1/ride-data.js'); load(c0, 'chapters/ch0/ride-data.js'); load(c0, 'assets/js/stage-ch0-data.js');
+const D0 = c0.TPF_ASSAYS['0'], CH0 = c0.TPF_STAGE_CH0;
+let fails0 = 0;
+const ch0 = { tiers: JSON.parse(JSON.stringify(D0.TIERS)), items: [], forge: {}, cards: JSON.parse(JSON.stringify(CH0.cards)), records: JSON.parse(JSON.stringify(CH0.records)), pins: CH0.pins.map((x) => ({ n: x.n, lesson: x.lesson, claim: x.claim, tex_killer: x.tex_killer })) };
+for (const it of D0.ITEMS) {
+  const rec = { id: it.id, tier: it.tier, fmt: it.fmt, instances: [] };
+  for (let s = 0; s < SEEDS; s++) {
+    const o = D0.inst(it, s);
+    const g = D0.grade(o, JSON.parse(JSON.stringify(o.answer)));
+    if (!g.ok) fails0++;
+    rec.instances.push({ seed: s, self_ok: !!g.ok, inst: JSON.parse(JSON.stringify(o)) });
+  }
+  ch0.items.push(rec);
+}
+for (let k = 1; k <= 9; k++) ch0.forge['f' + k] = JSON.parse(JSON.stringify(CH0.lessons[k].forge));
+c0.TPFStage = stub(); c0.TPF_CH0_KIT = stub(); c0.TPF_CH0_ART = stub(); c0.TPF_BENCH = {}; c0.TPF_SHELVES = {};
+load(c0, 'assets/js/stage-ch0-bench.js');
+ch0.benchTex = JSON.parse(JSON.stringify(c0.TPF_BENCH['0'].tex));
+ch0.self_grade_failures = fails0;
+out.ch0 = ch0;
+fails += fails0;
 const file = process.argv[2] || path.join(ROOT, 'tools', 'items.json');
 fs.writeFileSync(file, JSON.stringify(out));
 /* every TeX string the Assay can show, for tools/check_tex.js */
@@ -71,8 +94,14 @@ const strings = [];
 (function walk(v) { if (typeof v === 'string') strings.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); })([ch2.items, ch2.cards, ch2.records, CH2.lessons, CH2.opening, CH2.closing]);
 for (const str of strings) for (const m of str.matchAll(/data-tex="(.*?)"/g)) tex.add(m[1].replace(/&quot;/g, '"'));
 for (const list of Object.values(ch2.benchTex)) list.forEach((t) => tex.add(t));
+const strings0 = [];
+(function walk(v) { if (typeof v === 'string') strings0.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); })([ch0.items, ch0.cards, ch0.records, CH0.lessons]);
+for (const str of strings0) for (const m of str.matchAll(/data-tex="(.*?)"/g)) tex.add(m[1].replace(/&quot;/g, '"'));
+for (const list of Object.values(ch0.benchTex)) list.forEach((t) => tex.add(t));
+ch0.pins.forEach((x) => tex.add(x.tex_killer));
 ch2.pins.forEach((x) => tex.add(x.tex_killer));
 fs.writeFileSync(path.join(ROOT, 'tools', 'tex-assay.json'), JSON.stringify([...tex]));
 console.log('export_items: ' + out.items.length + ' items x ' + SEEDS + ' seeds = ' + out.items.length * SEEDS + ' instances; self-grade failures ' + fails + '; fields ' + Object.keys(out.fields).length + '; toys ' + Object.values(out.toys).filter(Boolean).length);
 console.log('export_items: Shelf II ' + ch2.items.length + ' items x ' + SEEDS + ' seeds = ' + ch2.items.length * SEEDS + ' instances; self-grade failures ' + fails2 + '; forge ' + Object.keys(ch2.forge).length + '; TeX strings ' + tex.size);
+console.log('export_items: Shelf 0 ' + ch0.items.length + ' items x ' + SEEDS + ' seeds = ' + ch0.items.length * SEEDS + ' instances; self-grade failures ' + fails0 + '; forge ' + Object.keys(ch0.forge).length);
 process.exit(fails ? 1 : 0);

@@ -1340,6 +1340,111 @@ check('ch8/records', len(C8['records']) == 7 and all(r['shelf'] == '8' and r['le
 check('ch8/bench tex', all(len(v_) == 4 for v_ in C8['benchTex'].values()) and len(C8['benchTex']) == 6)
 check('ch8/no excluded name', 'ramanu' + 'jan' not in json.dumps(C8).lower())
 print('assay: Shelf VIII %d items x %d seeds checked' % (len(C8['items']), D['seeds']))
+from fractions import Fraction as Fr9
+C9 = D['ch9']
+check('ch9/self-grade', C9['self_grade_failures'] == 0)
+count9 = {t: sum(1 for i in C9['items'] if i['tier'] == t) for t in ('T1', 'T2', 'T3', 'T4')}
+check('ch9/pool size', len(C9['items']) == 32 and count9 == {'T1': 9, 'T2': 9, 'T3': 7, 'T4': 7})
+check('ch9/tiers', [(t['id'], t['show'], t['pass']) for t in C9['tiers']] == [('T1', 5, 4), ('T2', 5, 4), ('T3', 3, 2), ('T4', 5, 3)])
+others9 = others8 | {i['id'] for i in C8['items']}
+check('ch9/ids unique', len({i['id'] for i in C9['items']}) == 32 == len({i['id'] for i in C9['items']} - others9))
+def geo9(a_, b_): return sp.Rational(a_) / (1 - sp.Rational(1, b_))
+def harm9(n_): return sum(sp.Rational(1, j) for j in range(1, n_ + 1))
+def kochp9(n_): return 3 * sp.Rational(4, 3) ** n_
+def kocha9(n_): return 1 + sum(sp.Rational(1, 3) * sp.Rational(4, 9) ** (j - 1) for j in range(1, n_ + 1))
+def poly_bounds9(n_):
+    return float(n_ * sp.sin(sp.pi / n_)), float(n_ * sp.tan(sp.pi / n_))
+for it in C9['items']:
+    for inst in it['instances']:
+        o, seed = inst['inst'], inst['seed']; s_ = o['spec']; k = s_['kind']; name = 'ch9/%s/s%d' % (it['id'], seed)
+        if o.get('options'):
+            check(name + '/options distinct', len({json.dumps(z['v']) for z in o['options']}) == len(o['options']) == len({z['t'] for z in o['options']}))
+        got = o['options'][o['answer']['choice']]['v'] if o['fmt'] == 'mc' else o['answer'].get('values')
+        def picked(): return [o['stages'][j]['options'][o['answer']['picks'][j]] for j in (0, 1)]
+        def ordered(n_): return sorted(o['answer']['order']) == list(range(n_)) and len(o['steps']) == n_
+        def chain(n_): return o['answer']['chain'] == ['v%d' % j for j in range(n_)] and len(o['bank']) == n_ + 2
+        def plan_text(): return ' | '.join(o['steps'][j] for j in o['answer']['order'])
+        def chain_text(): return ' | '.join(next(b['t'] for b in o['bank'] if b['id'] == i_) for i_ in o['answer']['chain'])
+        def in_order(txt, *keys):
+            at = [txt.find(x) for x in keys]; return -1 not in at and at == sorted(at)
+        if k == 'shrink': ok_ = got == 'blocks' and harm9(4) > 2
+        elif k == 'ratio':
+            v_, why = picked(); ok_ = v_.startswith('No') and s_['b'] > 1 and why.startswith('Each term')
+        elif k == 'hotel1': ok_ = got == 'shift'
+        elif k == 'samesize': ok_ = got == 'pair'
+        elif k == 'koch': ok_ = got == 'endless' and kochp9(40) > 1000
+        elif k == 'diagwhy':
+            v_, why = picked(); ok_ = v_.startswith('To avoid') and '9s' in why
+        elif k == 'sphere': ok_ = Fr9(got).limit_denominator(10) == Fr9(4, 3) / 2
+        elif k == 'zeno': ok_ = got == 'sum' and sum(sp.Rational(1, 2) ** j for j in range(1, 60)) < 1
+        elif k == 'vonn': ok_ = got == 'set'
+        elif k == 'geo': ok_ = len(got) == 1 and abs(got[0] - float(geo9(s_['a'], s_['b']))) < 1e-9
+        elif k == 'pgap': ok_ = got == [float(sp.Rational(1, 2) ** s_['n'])]
+        elif k == 'parab': ok_ = abs(got[0] - 4 * s_['t'] / 3) < 1e-9
+        elif k == 'circ': ok_ = got == [s_['r'] ** 2]
+        elif k == 'sph': ok_ = abs(got[0] - 4 * s_['r'] ** 3 / 3) < 1e-9
+        elif k == 'kochp': ok_ = abs(got[0] - float(kochp9(s_['n']))) < 1e-9
+        elif k == 'bus': ok_ = got == [2 * s_['k'] - 1]
+        elif k == 'bounce':
+            h_ = s_['h']; ok_ = got == [2 * h_ + 2 * sum(h_ * sp.Rational(1, 2) ** j for j in range(0, 80))] or abs(got[0] - 6 * h_) < 1e-9
+        elif k == 'sierp': ok_ = abs(got[0] - float(sp.Rational(3, 4) ** s_['n'])) < 1e-9
+        elif k == 'nested': ok_ = abs(got[0] - float(s_['n'] / (1 - sp.Rational(1, 2)))) < 1e-9 and all(sp.Rational(1, 2) ** j > 0 for j in range(3))
+        elif k == 'kocha': ok_ = abs(got[0] - float(sp.Rational(8, 5) * s_['s'])) < 1e-9
+        elif k == 'cyl':
+            r_ = s_['r']; ok_ = abs(got[0] - float(2 * r_ ** 3 - sp.Rational(4, 3) * r_ ** 3)) < 1e-9
+        elif k == 'bounceq':
+            p_ = s_['p']; ok_ = abs(got[0] - float(p_ + 2 * (sp.Rational(p_, 4) / (1 - sp.Rational(1, 4))))) < 1e-9
+        elif k == 'layers':
+            n_ = s_['n']; tot = sum(sp.Rational(1, 4) ** j for j in range(0, n_ + 1)); ok_ = abs(got[0] - float(sp.Rational(4, 3) - tot)) < 1e-12
+        elif k == 'harmplan': ok_ = ordered(5) and in_order(plan_text(), 'Write', 'every term is at least', 'one half', 'passes any bound', 'without bound')
+        elif k == 'busk':
+            v_, why = picked(); ok_ = v_ == 'Yes.' and why.startswith('Move old guests')
+        elif k == 'fraclist': ok_ = ordered(5) and in_order(plan_text(), 'sum of top and bottom', 'in order', 'by the top', 'Skip', 'appears')
+        elif k == 'diagproof': ok_ = chain(4) and in_order(chain_text(), 'Suppose', 'differs', 'every entry', 'missing')
+        elif k == 'geoproof': ok_ = chain(4) and in_order(chain_text(), 'VI.2', 'shrinks to 0', 'close', 'definition')
+        elif k == 'evens': ok_ = ordered(5) and in_order(plan_text(), 'Match', 'exactly one partner', 'none is missed', 'No two', 'same size')
+        elif k == 'kochproof': ok_ = chain(4) and in_order(chain_text(), '4/3', 'every bound', 'area', '8/5')
+        elif k == 'hotelplan': ok_ = ordered(5) and in_order(plan_text(), '2n', 'even rooms', 'odd rooms', '2k − 1', 'nobody is evicted')
+        elif k == 'parabproof': ok_ = chain(4) and in_order(chain_text(), 'first triangle', 'quarter', '1 + 1/4', '4/3')
+        else: ok_ = False
+        check(name + '/' + k, ok_)
+F9 = C9['forge']
+want9 = {1: dict(path=6, quart=Fr9(4, 3), harm='b', why='a'),
+         2: dict(tri=1, seg=Fr9(4, 3), tall=Fr9(32, 3), why='a'),
+         3: dict(area=200, litres=63, rink=225, why='b'),
+         4: dict(per=Fr9(64, 9), area=Fr9(376, 243), klim=Fr9(8, 5), why='a'),
+         5: dict(one='a', bus='a', new='b', why='a', diag='a')}
+for k, want in want9.items():
+    parts = [p for t in F9['f%d' % k]['tasks'] for p in t['parts']]
+    got = {p['id']: p['answer'] for p in parts}
+    check('ch9/forge%d/all parts' % k, set(got) == set(want) and sorted(sum(F9['f%d' % k]['stars'], [])) == sorted(want))
+    for pid, v_ in want.items():
+        gv = got.get(pid)
+        if isinstance(v_, str): check('ch9/forge%d/%s' % (k, pid), gv == v_)
+        else: check('ch9/forge%d/%s' % (k, pid), gv is not None and abs(float(gv) - float(v_)) < 1e-12)
+# independent checks of the shelf's own numbers
+check('ch9/geometric', geo9(1, 2) == 2 and geo9(1, 4) == sp.Rational(4, 3) and geo9(2, 3) == 3 and sp.Rational(1, 3) / (1 - sp.Rational(1, 3)) == sp.Rational(1, 2))
+check('ch9/harmonic blocks', harm9(4) == sp.Rational(25, 12) and harm9(8) == sp.Rational(761, 280) and all(sum(sp.Rational(1, j) for j in range(2 ** m + 1, 2 ** (m + 1) + 1)) >= sp.Rational(1, 2) for m in range(1, 8)))
+xs = sp.Symbol('x')
+seg_area = sp.integrate(1 - xs ** 2, (xs, -1, 1)); tri_area = sp.Rational(1, 2) * 2 * 1
+check('ch9/parabola', seg_area == sp.Rational(4, 3) and seg_area / tri_area == sp.Rational(4, 3) and sp.integrate(4 - xs ** 2, (xs, -2, 2)) == sp.Rational(32, 3))
+lo96, hi96 = poly_bounds9(96)
+check('ch9/pi bounds', 3 < float(sp.pi) < 4 and float(sp.Rational(223, 71)) < float(sp.pi) < float(sp.Rational(22, 7)) and lo96 < float(sp.pi) < hi96 and abs(lo96 - float(sp.Rational(223, 71))) < 2e-3 and hi96 < float(sp.Rational(22, 7)) + 1e-4)
+r_ = sp.Symbol('r', positive=True)
+check('ch9/sphere', sp.Rational(4, 3) * sp.pi * r_ ** 3 / (2 * sp.pi * r_ ** 3) == sp.Rational(2, 3) and 2 * sp.pi * 10 ** 2 == 200 * sp.pi and sp.ceiling(200 * sp.pi / 10) == 63 and sp.pi * 15 ** 2 == 225 * sp.pi)
+check('ch9/koch', [kochp9(n_) for n_ in range(4)] == [3, 4, sp.Rational(16, 3), sp.Rational(64, 9)] and kocha9(3) == sp.Rational(376, 243) and kocha9(2) == sp.Rational(40, 27) and 1 + sp.Rational(1, 3) / (1 - sp.Rational(4, 9)) == sp.Rational(8, 5))
+check('ch9/sierpinski', [sp.Rational(3, 4) ** n_ for n_ in (1, 2)] == [sp.Rational(3, 4), sp.Rational(9, 16)])
+check('ch9/hotel', [n_ + 1 for n_ in (1, 7)] == [2, 8] and [2 * n_ for n_ in (1, 3)] == [2, 6] and [2 * k_ - 1 for k_ in (1, 5)] == [1, 9] and len({2 * n_ for n_ in range(1, 50)} | {2 * k_ - 1 for k_ in range(1, 50)}) == 98)
+def vn(n_): return frozenset() if n_ == 0 else frozenset(vn(j) for j in range(n_))
+check('ch9/von neumann', vn(0) == frozenset() and len(vn(3)) == 3 and vn(2) == frozenset({frozenset(), frozenset({frozenset()})}))
+check('ch9/bounce', 2 + 2 * 1 / (1 - sp.Rational(1, 2)) == 6 and 2 + 2 * (sp.Rational(2, 4) / (1 - sp.Rational(1, 4))) == sp.Rational(10, 3))
+check('ch9/bench', sp.Rational(1, 3) / (1 - sp.Rational(1, 3)) == sp.Rational(1, 2) and sp.Rational(4, 3) * 8 == sp.Rational(32, 3) and 6 / 2 == 3 and 8 / 2 == 4 and 27 * sp.Rational(4, 3) == 36 and 7 + 1 == 8)
+check('ch9/pins', len(C9['pins']) == 5 and sorted(p['n'] for p in C9['pins']) == list(range(57, 62)))
+check('ch9/cards', len({c['id'] for c in C9['cards']}) == len(C9['cards']) == 18 and all(c['shelf'] == '9' and 1 <= c['sub'] <= 5 for c in C9['cards']))
+check('ch9/records', len(C9['records']) == 7 and all(r['shelf'] == '9' and r['lesson'] == r['req']['lesson'] for r in C9['records']))
+check('ch9/bench tex', all(len(v_) == 4 for v_ in C9['benchTex'].values()) and len(C9['benchTex']) == 5)
+check('ch9/no excluded name', 'ramanu' + 'jan' not in json.dumps(C9).lower())
+print('assay: Shelf IX %d items x %d seeds checked' % (len(C9['items']), D['seeds']))
 print('verify_math: %d passed, %d failed' % (passed, len(failed)))
 seen = set()
 for f in failed:

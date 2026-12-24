@@ -1,0 +1,42 @@
+/* The Proof Foundry · Shelf IX (M14a): sums, triangles, polygons, fractals, rooms and digits. */
+.geo .seg{fill:#3a3320;stroke:var(--tpf-brass-hi);stroke-width:2}
+.geo .seg.alt{fill:#12414a;stroke:var(--tpf-iris)}
+.geo .seg.base{fill:none;stroke:var(--tpf-brass-line);stroke-width:2}
+.geo text.segtxt{font:700 20px var(--tpf-sans)}
+.geo .axis{stroke:var(--tpf-chalk);stroke-width:2.5}
+.geo .tick{stroke:var(--tpf-chalk);stroke-width:2}
+.geo .limit{stroke:var(--tpf-brass-hi);stroke-width:3;stroke-dasharray:8 6}
+.geo .segshade{fill:#1d2740;stroke:none}
+.geo .curve{fill:none;stroke:var(--tpf-chalk);stroke-width:3}
+.geo .ptri{stroke:var(--tpf-brass-hi);stroke-width:2}
+.geo .ptri.l0{fill:#8a6a22;fill-opacity:.95}
+.geo .ptri.l1{fill:#a8842c;fill-opacity:.8}
+.geo .ptri.l2{fill:#c9a24a;fill-opacity:.7}
+.geo .ptri.l3{fill:#e0be6a;fill-opacity:.6}
+.geo .ptri.l4{fill:#f0d690;fill-opacity:.55}
+.geo .ring{fill:none;stroke:var(--tpf-chalk);stroke-width:3}
+.geo .poly{fill:none;stroke-width:3}
+.geo .poly.in{stroke:var(--tpf-iris)}
+.geo .poly.out{stroke:var(--tpf-brass-hi)}
+.geo .spoke{stroke:var(--tpf-brass-line);stroke-width:2}
+.geo .cyl{fill:none;stroke:var(--tpf-brass);stroke-width:3}
+.geo .cyl.back{stroke-dasharray:6 5}
+.geo .sphere{fill:#12414a;fill-opacity:.6;stroke:var(--tpf-iris);stroke-width:3}
+.geo .snow{fill:#3a3320;fill-opacity:.85;stroke:var(--tpf-brass-hi);stroke-width:2.5;stroke-linejoin:round}
+.geo .case{fill:none;stroke:var(--tpf-iris);stroke-width:3;stroke-dasharray:10 7}
+.geo .stri{fill:#3a3320;stroke:var(--tpf-brass-hi);stroke-width:1.5}
+.geo .pcell{fill:#141c33}
+.geo .pcell.odd{fill:var(--tpf-brass-hi)}
+.geo .hdoor{fill:#3a3320;stroke:var(--tpf-brass);stroke-width:2.5}
+.geo .hdoor.fresh{fill:#12414a;stroke:var(--tpf-iris);stroke-width:3.5}
+.geo .guest{fill:var(--tpf-brass-hi)}
+.geo .guest.new{fill:var(--tpf-iris)}
+.geo text.gtxt{font:700 19px var(--tpf-sans);fill:var(--tpf-on-brass)}
+.geo .dcell{fill:var(--tpf-panel);stroke:var(--tpf-brass-line);stroke-width:1.5}
+.geo .dcell.diag{fill:var(--tpf-brass-hi);stroke:var(--tpf-brass-deep);stroke-width:2.5}
+.geo .dcell.built{fill:#12414a;stroke:var(--tpf-iris);stroke-width:2.5}
+.geo text.dtxt{font:700 22px var(--tpf-mono)}
+.geo text.dtxt.on{fill:var(--tpf-on-brass)}
+.geo .diagline{stroke:var(--tpf-brass-hi);stroke-width:3;opacity:.55}
+.geo .vbox{fill:#3a3320;stroke:var(--tpf-brass-hi);stroke-width:2.5}
+.geo .bounce{stroke:var(--tpf-brass-hi)}

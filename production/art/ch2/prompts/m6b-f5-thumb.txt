@@ -1,0 +1,9 @@
+PANEL: ch2/f5-thumb
+SLOT: Lesson II.5 thumbnail and opening story panel, historical-only (4:3) — ship 960x720 JPG 4:3
+OUTPUT: assets/art/ch2/f5-thumb.jpg
+GENERATE: one image per call, aspect_ratio 4:3, direct size, NO crop, NO sheet
+REFS:
+production/art/swatch/tpf-style-swatch-v2.jpg
+
+PROMPT:
+Single full-frame 4:3 landscape illustration (ONE scene only, not a sheet, no grid, no gutters, no borders, no panel frames), historical-only scene painted in the same bright, clean painted anime / game-cinematic style as the style swatch reference. Faces large and readable; keep the lower third calm and uncluttered. NO modern people, NO teenagers, NO hoodies, NO modern glasses or electronics; only Renaissance-era adult figures in sixteenth-century Italian clothing. Scene: Venice, 1535: a grand Venetian hall with tall arched windows and marble columns. Two Renaissance adult Italian men face each other across a long table for a public mathematics contest. On the left, Niccolò Tartaglia, a bearded adult man in his thirties with a short dark beard and a plain dark Renaissance doublet, calm and steady, rests his hands on a sealed folded paper. On the right, Antonio Fior, an adult man in a fine crimson Renaissance robe and soft cap, looks confident. Several sealed folded papers lie in two neat stacks on the table. Adult scholars in Renaissance robes watch from the sides. Bright daylight through the arches, lagoon glimpsed beyond. Style: match the reference style swatch's bright, crisp painted anime / game-cinematic look with warm Venetian light, high-key, crisp and clear, never dark, murky or muddy. Teen-appropriate. NO modern people, NO teenagers, NO hoodies. Every brass plaque, wall sign, chalkboard edge, and scroll is completely blank. NO text, NO letters, NO words, NO numbers, NO symbols, NO labels, NO logos, NO speech bubbles anywhere in the image.

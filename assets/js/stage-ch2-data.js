@@ -1,5 +1,6 @@
 /* The Proof Foundry · Chapter II stage data (M6a): Algebra You Can See. Script: docs/CHAPTER-PLAN.md, Shelf II.
-   {{PLAYER}} is filled in at render time. Picture slots are coded plates from stage-ch2-art.js until the M6b painted panels. */
+   {{PLAYER}} is filled in at render time. M6b: painted 960x720 plates for the chapter opening, the closing and each lesson's first story panel (p1, also the Hub thumbnail);
+   every other picture slot stays a coded Chalk & Brass plate from stage-ch2-art.js. */
 (function (g) {
   'use strict';
   function T(t) { return '<span data-tex="' + t.replace(/"/g, '&quot;') + '"></span>'; }
@@ -7,7 +8,7 @@
     V = function (s) { return ['console', '', s]; }, Z = function (s) { return ['zero', 'Zero-Divider', s]; };
   function panel(k, tag, alt, lines, cup) { return { id: 'ch2/f' + k + '/' + tag, svg: 'f' + k + tag, alt: alt, cup: !!cup, lines: lines }; }
   var opening = {
-    id: 'ch2/opening', svg: 'o', alt: 'A square of side a plus b cut into a squared, two ab rectangles and b squared.', cup: false,
+    id: 'ch2/opening', img: 'assets/art/ch2/ch2-opening.jpg', alt: 'The bright Algebra bay of the Foundry: {{PLAYER}} sets a brass tile into the inlaid workbench beside a brass balance, Kit puzzled, Iris watching.', cup: false,
     kicker: 'Chapter II opens', title: 'Algebra You Can See', claim: 'Formulas are pictures, not spells.',
     lines: [
       V('SHELF II · ALGEBRA YOU CAN SEE. Deprecated: chants.'),
@@ -19,7 +20,7 @@
     ]
   };
   var closing = {
-    svg: 'c', alt: 'Five small pictures: the split square, the missing corner, the four tile pinwheel, the three root pins and the bridge in fog.',
+    img: 'assets/art/ch2/ch2-closing.jpg', alt: 'The Algebra bay in warm light: Iris, {{PLAYER}} and Kit at the bench beside completed brass tile frames and a blank stamped brass shelf plate.',
     kicker: 'Chapter II closes', title: 'Spells, or pictures?',
     lines: [
       V('SHELF II · Five pictures shelved. Zero chants.'),
@@ -38,11 +39,11 @@
         stmt: T('(a+b)^2=a^2+2ab+b^2') + ' and ' + T('a^2-b^2=(a-b)(a+b)') + ' for all numbers a and b.',
         proof: 'Cut and slide shows it for a > b > 0. The distributive law carries it to every number: ' + T('(a+b)(a+b)=a^2+ab+ba+b^2') + '.' },
       panels: [opening,
-        panel(1, 'p1', 'A square riser extended by b on two sides leaves two bare rectangles.', [
+        Object.assign(panel(1, 'p1', 'A square drum riser extended on two sides with bare strips of floor; {{PLAYER}} and Kit on the riser, Iris watching from below.', [
           V('The drum riser grows by b on each side.'),
           K('Old floor a², new bit b². Ordering a² + b² of flooring!'),
           I('Lay it. I’ll wait.'),
-          Me('Kit… there are two bald rectangles up here.')]),
+          Me('Kit… there are two bald rectangles up here.')]), { img: 'assets/art/ch2/f1-thumb.jpg' }),
         panel(1, 'p2', 'Brass tiles a squared, ab, ab and b squared fill the big square.', [
           Me('One a-square, one b-square, and two a-by-b strips. No gaps.'),
           V('(a + b)² = a² + 2ab + b²'),
@@ -83,11 +84,11 @@
         stmt: 'For ' + T('a\\ne 0') + ' and ' + T('b^2-4ac\\ge 0') + ': ' + T('x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}') + '. The sign of ' + T('b^2-4ac') + ' counts real roots: 2, 1 or 0.',
         proof: 'Divide by a, then fill the missing corner: ' + T('\\left(x+\\dfrac{b}{2a}\\right)^2=\\dfrac{b^2-4ac}{4a^2}') + '. Take both square roots. Derived first, named second.' },
       panels: [
-        panel(2, 'p1', 'A scroll reads: a square and ten of its roots make thirty-nine.', [
+        Object.assign(panel(2, 'p1', 'Iris reads a blank parchment scroll to {{PLAYER}} beside brass tiles: a square with strips along two sides and an open corner.', [
           I('“A square and ten of its roots make thirty-nine.”'),
           Me('A square… and ten of its sides?'),
           K('Where’s the x? You can’t have algebra without an x!'),
-          I('He did. Solve it anyway.')]),
+          I('He did. Solve it anyway.')]), { img: 'assets/art/ch2/f2-thumb.jpg' }),
         panel(2, 'p2', 'A square of side x with two strips of width 5 and a missing corner.', [
           Me('Square x². Ten roots are a strip, so split it: 5x on two sides.'),
           V('x² + 5x + 5x = 39. One corner is missing.'),
@@ -128,11 +129,11 @@
         stmt: 'If ' + T('a<b') + ' then ' + T('-a>-b') + '. For ' + T('a,b\\ge 0') + ': ' + T('\\dfrac{a+b}{2}\\ge\\sqrt{ab}') + ', with equality only when ' + T('a=b') + '.',
         proof: T('(-a)-(-b)=b-a>0') + '. And ' + T('(a+b)^2-4ab=(a-b)^2\\ge 0') + ': a square is never negative.' },
       panels: [
-        panel(3, 'p1', 'Three is less than five; Kit writes minus three is less than minus five.', [
+        Object.assign(panel(3, 'p1', 'Kit proudly holds up a flipped brass arrow tile beside a long mirrored brass rail; Iris unimpressed, {{PLAYER}} sceptical.', [
           V('3 < 5. Multiply both sides by −1.'),
           K('Easy. −3 < −5. The arrow stays. I like that arrow.'),
           I('Is it colder at minus three, or minus five?'),
-          Me('Minus five. Kit’s arrow is pointing at the wrong kid.')]),
+          Me('Minus five. Kit’s arrow is pointing at the wrong kid.')]), { img: 'assets/art/ch2/f3-thumb.jpg' }),
         panel(3, 'p2', 'A number line reflected at zero; the order of two points reverses.', [
           Me('Times −1 is a mirror at zero. Left and right swap places.'),
           V('If a < b then b − a > 0, so (−a) − (−b) > 0, so −a > −b.'),
@@ -173,11 +174,11 @@
         stmt: 'Dividing ' + T('p(x)') + ' by ' + T('x-r') + ' leaves ' + T('p(r)') + '. So ' + T('p(r)=0') + ' exactly when ' + T('x-r') + ' is a factor, and a nonzero polynomial of degree n has at most n roots.',
         proof: 'Write ' + T('p(x)=(x-r)q(x)+c') + ' with c a constant, and put ' + T('x=r') + '. Expanding ' + T('(x-r)(x-s)') + ' gives Vieta: ' + T('r+s=-B,\\;rs=C') + '. IOU: division always works (shown on examples).' },
       panels: [
-        panel(4, 'p1', 'A locked scoreboard showing a cubic polynomial and three unknown dials.', [
+        Object.assign(panel(4, 'p1', 'The brass ring gremlin Zero-Divider guards a locked brass scoreboard cabinet beside three brass wheels; Iris and Kit look on.', [
           Z('My scoreboard reads zero at three secret numbers. Guess all three.'),
           K('I’ll try every number!'),
           I('All of them?'),
-          Me('No. Find one, and see what it leaves behind.')]),
+          Me('No. Find one, and see what it leaves behind.')]), { img: 'assets/art/ch2/f4-thumb.jpg' }),
         panel(4, 'p2', 'Three number wheels.', [
           Me('x = 1: 1 − 4 − 7 + 10 = 0. One wheel clicks.'),
           V('p(1) = 0. So (x − 1) comes out as a factor.'),
@@ -218,11 +219,11 @@
         stmt: T('(2\\pm\\sqrt{-1})^3=2\\pm\\sqrt{-121}') + ', so the formula’s two cube-root terms add to 4. And ' + T('4^3=64=15\\cdot 4+4') + ' checks without any of it.',
         proof: 'With the rule ' + T('i^2=-1') + ': ' + T('(2+i)^2=3+4i') + ', then ' + T('(3+4i)(2+i)=2+11i') + '. Note ' + T('11i=\\sqrt{-121}') + '. The general cubic formula is in DEEP CODEX.' },
       panels: [
-        panel(5, 'p1', 'A timeline of sealed envelopes from 1535 to 1572.', [
+        Object.assign(panel(5, 'p1', 'Venice, 1535: Tartaglia and Fior face each other across a table with two stacks of blank papers, scholars watching.', [
           V('Venice, 1535. Antonio Fior challenges Niccolò Tartaglia: thirty problems each.'),
           V('Fior holds a secret method from Scipione del Ferro. Tartaglia, “the stammerer”, holds his nerve.'),
           V('Days before the deadline Tartaglia finds the method. He solves all of Fior’s. Fior solves none of his.'),
-          Me('Thirty-nothing. That’s not a game, that’s a shutout.')]),
+          Me('Thirty-nothing. That’s not a game, that’s a shutout.')]), { img: 'assets/art/ch2/f5-thumb.jpg' }),
         panel(5, 'p2', 'A plank bridge vanishing into indigo fog.', [
           V('1539. Cardano coaxes the secret out, as a poem, under oath not to publish.'),
           V('1545. He finds del Ferro had it earlier, decides the oath no longer binds, prints it, credits both.'),
@@ -313,11 +314,11 @@
   ];
 
   var meta = [
-    { k: 1, title: 'Tiles That Multiply', toy: 'TILE SLIDER · Square and Difference', job: 'The Practice Sheet' },
-    { k: 2, title: 'Al-Khwarizmi’s Missing Corner', toy: 'TILE SLIDER · Complete the Square', job: 'Over the Glass' },
-    { k: 3, title: 'The Flip and the Fence', toy: 'BALANCE FLIP · Mirror and Pinwheel', job: 'The Boards' },
-    { k: 4, title: 'Roots Are Factors', toy: 'ROOT FINDER', job: 'The Scoreboard Code' },
-    { k: 5, title: 'The Cubic Duel', toy: 'DUEL CLOCK', job: 'The Other Two' }
+    { k: 1, title: 'Tiles That Multiply', img: 'assets/art/ch2/f1-thumb.jpg', toy: 'TILE SLIDER · Square and Difference', job: 'The Practice Sheet' },
+    { k: 2, title: 'Al-Khwarizmi’s Missing Corner', img: 'assets/art/ch2/f2-thumb.jpg', toy: 'TILE SLIDER · Complete the Square', job: 'Over the Glass' },
+    { k: 3, title: 'The Flip and the Fence', img: 'assets/art/ch2/f3-thumb.jpg', toy: 'BALANCE FLIP · Mirror and Pinwheel', job: 'The Boards' },
+    { k: 4, title: 'Roots Are Factors', img: 'assets/art/ch2/f4-thumb.jpg', toy: 'ROOT FINDER', job: 'The Scoreboard Code' },
+    { k: 5, title: 'The Cubic Duel', img: 'assets/art/ch2/f5-thumb.jpg', toy: 'DUEL CLOCK', job: 'The Other Two' }
   ];
   g.TPF_STAGE_CH2 = { opening: opening, closing: closing, lessons: lessons, meta: meta, cards: cards, records: records, pins: pins };
 })(window);

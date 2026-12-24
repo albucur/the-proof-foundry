@@ -35,6 +35,7 @@
 .fprint svg{display:block}
 .vlessons.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .vlessons.five svg{display:block;width:120px;height:90px}
+.vlessons.five img{width:124px;height:93px} /* M6b painted 4:3 thumbnails, whole and uncropped */
 .vlessons.five .lt{font-size:19px;min-height:64px}
 .vhero.coded{width:344px;height:260px;padding:4px;border-radius:var(--tpf-r);background:var(--tpf-grain),var(--tpf-frame)}
 .vhero.coded svg{display:block;width:336px;height:252px}

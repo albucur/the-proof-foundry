@@ -13,6 +13,8 @@ FILES = ['index.html', 'assets/js/stage-registry.js', 'assets/js/stage-shelf1.js
          'assets/js/stage-ch2-toys.js', 'assets/js/stage-ch2-bench.js', 'chapters/ch2/ride-data.js', 'assets/css/stage-ch2.css',
          'assets/js/stage-lesson.js', 'assets/js/stage-assay.js', 'assets/js/stage-hub.js', 'assets/js/store.js', 'assets/js/save.js']
 OLD = 'av' + 'ram'
+# M6b painted story beats: (lesson, beat index) -> file; every other story beat stays a coded SVG plate
+PAINTED = {(1, 1): 'ch2-opening.jpg', (1, 2): 'f1-thumb.jpg', (2, 1): 'f2-thumb.jpg', (3, 1): 'f3-thumb.jpg', (4, 1): 'f4-thumb.jpg', (5, 1): 'f5-thumb.jpg'}
 RETIRED = re.compile('break one rule|remove one' + ' axiom|iris' + ' asks|check' + ' ?ride|all-up' + ' test', re.I)
 
 def static_checks():
@@ -139,7 +141,11 @@ def run(br, base, w, h, shots):
 
     # ---- hub, fresh Shelf II ----
     act(pg, 'shelf-2')
-    ok(L + ': Shelf II open on the hub', pg.locator('.vlessons button').count() == 5 and pg.locator('.vhero.coded svg').count() == 1 and pg.locator('.vlock').count() == 0)
+    ok(L + ': Shelf II open on the hub', pg.locator('.vlessons button').count() == 5 and pg.locator('img.vhero').count() == 1 and pg.locator('.vlock').count() == 0)
+    # M6b: painted opening hero + five painted 4:3 lesson thumbnails, loaded whole and uncropped
+    ok(L + ': Shelf II hub shows the painted opening plate and 5 painted thumbnails', pg.get_attribute('img.vhero', 'src').endswith('assets/art/ch2/ch2-opening.jpg')
+       and pg.evaluate("[...document.querySelectorAll('.vlessons img')].map(i => i.getAttribute('src'))") == ['assets/art/ch2/f%d-thumb.jpg' % j for j in range(1, 6)]
+       and pg.evaluate("[...document.querySelectorAll('#stage img.vhero,#stage .vlessons img')].every(i => i.complete && i.naturalWidth === 960 && i.naturalHeight === 720 && Math.abs((i.clientWidth - parseFloat(getComputedStyle(i).paddingLeft) * 2) / (i.clientHeight - parseFloat(getComputedStyle(i).paddingTop) * 2) - 4 / 3) < 0.02)"))
     ok(L + ': live count 0 of 5', '0 of 5' in pg.inner_text('.vplate'))
     subs = pg.locator('.drawer .d-sub').all_inner_texts()
     ok(L + ': drawers follow Shelf II', subs[:5] == ['18 cards', '6 pins', 'None yet', '5 benches', '32 items ready'], subs)
@@ -160,7 +166,13 @@ def run(br, base, w, h, shots):
         seen = 0
         while m3.kind(pg) in ('opening', 'story'):
             seen += 1; check(pg, L + ' II.%d plate %d' % (k, seen))
-            ok(L + ' II.%d plate %d is a coded SVG, no raster' % (k, seen), pg.locator('.lplate svg').count() == 1 and pg.locator('.lview img').count() == 0)
+            painted = PAINTED.get((k, seen))
+            if painted:  # M6b: chapter opening and each lesson's first story panel are painted 960x720 plates
+                ok(L + ' II.%d plate %d is the painted plate %s' % (k, seen, painted), pg.locator('.lview img.lart').count() == 1 and pg.locator('.lplate').count() == 0
+                   and pg.evaluate("document.querySelector('.lview img.lart').getAttribute('src')") == 'assets/art/ch2/' + painted
+                   and pg.evaluate("(() => { const i = document.querySelector('.lview img.lart'); return i.complete && i.naturalWidth === 960 && i.naturalHeight === 720; })()"))
+            else:
+                ok(L + ' II.%d plate %d is a coded SVG, no raster' % (k, seen), pg.locator('.lplate svg').count() == 1 and pg.locator('.lview img').count() == 0)
             if pg.locator('[data-act="cup"]').count(): act(pg, 'cup')
             act(pg, 'beat-next')
         ok(L + ' II.%d: story panel count' % k, seen == (6 if k == 1 else 5), seen)
@@ -184,6 +196,7 @@ def run(br, base, w, h, shots):
         act(pg, 'beat-next'); ok(L + ' II.%d: Forge Job' % k, m3.kind(pg) == 'forge'); check(pg, L + ' II.%d forge' % k)
         forge(pg, k, L)
     act(pg, 'beat-next'); ok(L + ': chapter closing', m3.kind(pg) == 'closing' and '5 of 5' in pg.inner_text('.lsn')); check(pg, L + ' closing')
+    ok(L + ': chapter closing shows the painted closing plate', pg.evaluate("(() => { const i = document.querySelector('.lview img.lart'); return !!i && i.getAttribute('src') === 'assets/art/ch2/ch2-closing.jpg' && i.complete && i.naturalWidth === 960 && i.naturalHeight === 720; })()") and pg.locator('.lplate').count() == 0)
     ok(L + ': all five lessons done', pg.evaluate("TPF.store.lessonsDone('2')") == 5)
     ok(L + ': Shelf I progress untouched', pg.evaluate("TPF.store.lessonsDone()") == 0 and pg.evaluate("TPF.store.pins().length") == 0)
 

@@ -55,6 +55,8 @@
   ];
   function lessonsOf(id) { return id === '1' ? LESSONS : BUILT[id].lessons; }
   var HERO = { img: 'assets/art/ch1/ch1-opening.jpg', alt: '{{PLAYER}} enters the forge-observatory where the empty vault waits; Iris leans by the door.' };
+  /* painted shelf opening plates (4:3); a built shelf without one shows its first lesson's exact coded fingerprint */
+  var HEROES = { '1': HERO, '2': { img: 'assets/art/ch2/ch2-opening.jpg', alt: 'The bright Algebra bay of the Foundry: {{PLAYER}} sets a brass tile into the inlaid workbench beside a brass balance, Kit puzzled, Iris watching.' } };
 
   function status(k, id) {
     var d = store.lesson(k, id), toy = d.toy || {};
@@ -182,7 +184,7 @@
       var sh = BUILT[s.id], one = shelfState(s.id), list = lessonsOf(s.id);
       kids = [h('div', { 'class': 'vhead' }, [head, btn('open-assay', g.TPFStageAssay.stamped(s.id) ? 'ASSAY ✓ STAMPED' : 'THE ASSAY ▸', function () { S.go('#/assay/' + s.id); }, { 'class': 'vassay' })])];
       kids.push(h('div', { 'class': 'vtop' }, [
-        s.id === '1' ? h('img', { 'class': 'vhero', src: HERO.img, alt: disp(HERO.alt) }) : h('div', { 'class': 'vhero coded', html: sh.thumb(1, 336) }),
+        HEROES[s.id] ? h('img', { 'class': 'vhero', src: HEROES[s.id].img, alt: disp(HEROES[s.id].alt) }) : h('div', { 'class': 'vhero coded', html: sh.thumb(1, 336) }),
         h('div', { 'class': 'vinfo' }, [T('p', 'vclaim', s.claim),
           T('p', 'vmeta', '{{PLAYER}}’s shelf: ' + one.done + ' of ' + one.total + ' plates vaulted, ' + list.filter(function (l) { return store.fieldStars(l.k, s.id) > 0; }).length + ' of ' + one.total + ' Forge Jobs done. ' + store.pins(s.id).length + ' of ' + sh.pins.length + ' pins on the Scrap Heap.'),
           btn('open-shelf', one.cta, function () { launch(one.k, s.id); }, { 'class': 'pri vcta' })])

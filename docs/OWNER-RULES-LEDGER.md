@@ -1,6 +1,6 @@
 # OWNER RULES LEDGER · The Proof Foundry
 
-*Last updated 2026-12-24 · owner: Alex Bucur.* Every decision and standing rule, with its date. A build must satisfy all of them. Rules about how to work are in full in `docs/WORKFLOW-RULES.md`; this ledger is the decision record. New decisions go at the bottom of the matching section with the date and who decided (Alex unless stated).
+*Last updated 2026-12-29 · owner: Alex Bucur.* Every decision and standing rule, with its date. A build must satisfy all of them. Rules about how to work are in full in `docs/WORKFLOW-RULES.md`; this ledger is the decision record. New decisions go at the bottom of the matching section with the date and who decided (Alex unless stated).
 
 ## A. Standing rules and guardrails
 | # | Date | Decision |
@@ -71,3 +71,8 @@
 | E11 | **Two backup branches** are kept. |
 | E12 | **Publishing is done directly from the bot’s own computer** with the vault GitHub token, on Alex’s "publish". For the 2026-12-24 overnight batch he also said to push verified backups and the latest verified build to `main`. |
 | E13 | 2026-12-24 | **Full-course publish:** Alex said "publish" for the complete course (Shelves 0 to IX plus The Finale) and "Prune oldest third", so the release is v2.7.0-full-course and only the latest two backup branches and two release archives are kept. |
+
+## F. Handover refresh of 2026-12-29
+| # | Date | Decision |
+|---|---|---|
+| F1 | 2026-12-29 | **Zero-start handover for a bot on another account:** Alex asked for a handover a brand-new bot with no context and no files can start from. Docs and handover kit refreshed; E11 (latest two backups) and E12 (direct publish from the bot's own computer with the vault token, now named `PROOF_FOUNDRY_GITHUB_TOKEN`) restated everywhere, replacing leftover cloud-agent publish text. Live site runtime unchanged. |

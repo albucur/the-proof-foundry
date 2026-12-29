@@ -5,7 +5,8 @@
 > **Taking over this project? Read [READ-ME-FIRST.md](READ-ME-FIRST.md) first** (workflow rules are non-negotiable).
 
 - **Live site:** https://albucur.github.io/the-proof-foundry/index.html
-- **Current build:** `v2.7.0-full-course` (Chalk & Brass stage, the complete course: Shelves 0 to IX plus The Finale). See [STATUS.md](STATUS.md) for publish state and next steps.
+- **Current build:** `v2.7.0-full-course` (Chalk & Brass stage, the complete course: Shelves 0 to IX plus The Finale), **published** on GitHub Pages on 2026-12-24. See [STATUS.md](STATUS.md) for next steps.
+- **New bot on another account?** Start at [READ-ME-FIRST.md](READ-ME-FIRST.md); the handover kit is in [handover/](handover/README.md). Docs refreshed for a zero-start handover on 2026-12-29.
 - **Owner:** Alex Bucur
 
 ## What is in it
@@ -29,7 +30,8 @@ node tools/export_items.js
 python3 tests/verify_math.py
 node tools/check_tex.js tools/out-tex.json
 node tools/check_tex.js tools/tex-assay.json
-for n in 1 2 3 4; do python3 tools/test_stage_m$n.py; done
+python3 tools/test_stage_m15a.py
+for n in 1 2 4; do python3 tools/test_stage_m$n.py; done
 python3 tools/gen_sw.py          # after any file or version change
 ```
 

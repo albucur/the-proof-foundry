@@ -1,33 +1,37 @@
 # READ ME FIRST · The Proof Foundry
 
-*Updated 2026-12-24 · build v2.7.0-full-course · owner: **Alex Bucur***
+*Updated 2026-12-29 · build v2.7.0-full-course · owner: **Alex Bucur** · written as the front door for a brand-new bot on another account, with zero prior context and an empty computer.*
+
+## Where things stand (2026-12-29)
+- **Live:** **v2.7.0-full-course** is published on GitHub Pages: https://albucur.github.io/the-proof-foundry/index.html (served from `main` root, `.nojekyll`).
+- **Scope:** the complete Chalk & Brass course, Shelf 0 through Shelf IX plus The Finale (The Dependency Map, The Master Stamp, Open Problems Shelf); **113 painted plates** (direct-size 960x720, zero cropping); **257 offline precache entries** in `sw.js` (cache `tpf-v2.7.0-full-course`).
+- **QA at publish:** 0 failures (97,866 math checks, 11,967 KaTeX strings, `tools/test_stage_m15a.py` 12,786 checks across 4 viewports, regressions m1, m2, m4).
+- **Backups:** the remote backups are the latest **two** `backup/main-*` branches on GitHub. The previous bot's local archives (`/workspace/tpf-backups/`) live only on its own computer and will **not** exist on yours; create your own local archives in `/workspace/tpf-backups/` from your next release.
+- **Repo:** `albucur/the-proof-foundry` (public for now; Alex plans to make it private soon). Everything needed is in the repo: code, all art, the canonical character refs (`refs/`), art sources (`production/art/`) and the skills (`handover/skills/`).
+- **Owner review:** Alex has not yet reviewed the published course on the iPad. Treat every open item in `PATCH-LIST.md` and `STATUS.md` as unreviewed.
+- **2026-12-29:** docs and handover refreshed for a zero-start bot. The live site runtime is unchanged.
 
 **What it is.** A static, offline-first, iPad-first interactive math course ("mathematical thinking, elegance and proof") with a player-named hero (default "Avi"). Plain HTML/CSS/vanilla JS, no bundler, no CDN. One zero-scroll Chalk & Brass stage: the Vault Hub, Shelf 0, Shelves I to IX, The Finale and The Assay. Sister app: *Build the Suit* (physics, repo `albucur/physics-workshop`).
-**Live:** https://albucur.github.io/the-proof-foundry/index.html (GitHub Pages from `main` root, `.nojekyll`) · **Repo:** `albucur/the-proof-foundry` (public)
-**Status:** v2.7.0-full-course (Shelves 0 to IX plus The Finale, 113 painted plates) is built and verified; see `STATUS.md` for publish state.
 
-> ## WORKFLOW RULES (non-negotiable): the full text is `docs/WORKFLOW-RULES.md`; read it before you touch anything
-> 1. **Owner is Alex Bucur** everywhere (docs, footer, credits). No other name, ever.
-> 2. **Milestone gate.** Nothing is built until Alex approves the plan. Conservative numbered milestones. Never publish a partial milestone.
-> 3. **Build, test, screenshot and review ONLY on your own computer.** Publish directly from it with the vault GitHub token (backup branch, replace main keeping structure, STATUS follow-up, live HTTP 200 and `sw.js` cache check).
-> 4. **Never push to `main` without Alex's explicit OK.** Never send, post or spend without his explicit approval.
-> 5. **Keep two backup branches.**
-> 6. **Living docs always current:** STATUS, CHANGES, PATCH-LIST, README, READ-ME-FIRST, docs/HANDOVER, docs/OWNER-RULES-LEDGER. **Zero secrets** in the repo.
-> 7. **Cost and stability:** look at each screenshot once, run long jobs in the background, save milestones so a crash can resume, ping Alex only at real milestones (at most every 10–20 min unless important), check usage before big batches.
-> 8. **Copy guardrail:** never write the two banned "source-of-material" disclaimers (regex in `tools/test_v1.py` and `tools/test_stage_m1.py`); use `BONUS:` alone. No `VECTOR` badges. The assessment is **The Assay**.
-> 9. **Math integrity:** every vaulted theorem true, every proof valid; `verify_math` passes with zero wrong keys. KaTeX vendored, zero `.katex-error`, zero external requests.
-> 10. **Security:** passcodes are stored as hashes only (`tpf|<role>|<trimmed>` SHA-256). Never write a plaintext passcode or token anywhere. Demo hash is real, Professor hash is a placeholder; `inject_hashes.py` rewrites BOTH. The plaintext comes from Alex, never from the repo.
-> 11. **Art rules:** generate directly at slot size, never crop; no text in art; strict character kit; math visuals are coded and precise, never cartoonish (`docs/ART-PIPELINE.md`).
-> 12. **UI rules:** zero-scroll stage, at least 16 px text and 44 px targets on screen, navy Chalk & Brass theme, clear next action.
-> 13. **Tie-ins:** ice hockey primary; volleyball and drums secondary; video games core.
-> 14. **Hosting:** GitHub Pages from `main` root. Vercel only as a fallback if Alex says so.
+## 5-minute boot sequence on a fresh computer
+1. **Clone:** `git clone https://github.com/albucur/the-proof-foundry.git && cd the-proof-foundry`
+2. **Set up:** `bash tools/setup_fresh_box.sh && . .venv/bin/activate` (Python venv, pinned packages, headless Chromium for the stage tests).
+3. **Install the skills:** copy each folder in `handover/skills/` (`proof-foundry-workflow`, `proof-foundry-art-pipeline`, `proof-foundry-publish`, `kids-character-kit`, `alex-mentor-voice`) into your skills.
+4. **Read, in this order:** `STATUS.md`, `PATCH-LIST.md`, `docs/WORKFLOW-RULES.md`, `docs/OWNER-RULES-LEDGER.md`, `docs/HANDOVER.md` (then `CHANGES.md`, `README.md`, `docs/ART-PIPELINE.md`).
+5. **Run the QA gate** (`docs/HANDOVER.md` §4) once to confirm your setup reproduces a green baseline.
+6. **Check what Alex supplies on the new account:** `handover/OWNER-MUST-SUPPLY.md`. In short: the Vault secret `PROOF_FOUNDRY_GITHUB_TOKEN` (needed only when he says "publish"), and the real Demo/Professor passcodes only if you are rotating or testing them. Never ask for a token to be pasted into chat or files.
+7. **Wait.** Introduce yourself to Alex, confirm you have read the rules, and **do not build anything** until he has reviewed the course and approved a numbered plan.
 
-## Reading order
-1. `STATUS.md` (where we are, open items) → 2. `docs/HANDOVER.md` (architecture, file map, how to add a chapter, art pipeline, QA, packaging, publish) → 3. `docs/OWNER-RULES-LEDGER.md` (every decision, dated) → 4. `docs/WORKFLOW-RULES.md` (full rules) → 5. `docs/README.md` (index of the plans: cast bible, chapter plan, The Assay plan history, Chapter 0, M0 proposal, Chapter I script) → 6. `docs/ART-PIPELINE.md` + `production/README.md` → 7. `CHANGES.md`, `PATCH-LIST.md`, `README.md`, `handover/OWNER-MUST-SUPPLY.md`.
+## Top non-negotiables (full text: `docs/WORKFLOW-RULES.md`)
+- **Build, test, screenshot, review, package and publish directly on your own computer.** Do **not** call Grok Build or any cloud coding agent.
+- **Milestone gate:** nothing is built without Alex's approved numbered plan. Parcel work into reasonable numbered milestones; never publish a partial milestone.
+- **Publish on command only:** never push to `main` without Alex's explicit "publish" for that specific release. Publish directly with `PROOF_FOUNDRY_GITHUB_TOKEN` through an ephemeral `GIT_ASKPASS` script that is deleted right after use.
+- **Keep the latest 2 backups** (remote `backup/main-*` branches and your local archives). Ask Alex before your first prune of remote branches.
+- **Clean reports omit SHAs and hashes** unless something failed.
+- **Zero secrets** in the repo, docs, commits or logs: passcodes exist only as hashes.
+- **≥ 16 px font floor**, 44 px touch targets, zero-scroll iPad-first stage.
+- **Art:** generate directly at the slot size (2× Retina), **never crop**, no multi-panel sheets, no text in art.
+- **Owner is Alex Bucur** everywhere.
 
-## First-hour checklist
-- [ ] Read this file, then STATUS, HANDOVER, WORKFLOW-RULES and the ledger (section E is the latest).
-- [ ] Install the skills from `handover/skills/`.
-- [ ] Set up the box: `bash tools/setup_fresh_box.sh && . .venv/bin/activate`.
-- [ ] Run the QA gate (HANDOVER §4); everything must pass.
-- [ ] Do **not** build, push or publish without Alex's approval.
+## Reading order (full)
+1. `STATUS.md` → 2. `PATCH-LIST.md` → 3. `docs/WORKFLOW-RULES.md` → 4. `docs/OWNER-RULES-LEDGER.md` (section E is the 2026-12-24 decisions; section F is the 2026-12-29 handover refresh) → 5. `docs/HANDOVER.md` (architecture, file map, QA, packaging, publish) → 6. `docs/README.md` (index of the plans) → 7. `docs/ART-PIPELINE.md` + `production/README.md` → 8. `CHANGES.md`, `README.md`, `handover/README.md`, `handover/OWNER-MUST-SUPPLY.md`.

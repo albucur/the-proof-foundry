@@ -1,6 +1,6 @@
 # PATCH LIST (open items, v2.7.0-full-course)
 
-*Updated 2026-12-24 · owner: Alex Bucur*
+*Updated 2026-12-29 · owner: Alex Bucur · none of the open items below has been reviewed by Alex yet*
 
 ## Done
 - [x] M1–M3: stage, Vault Hub, Chapter I lesson stage.

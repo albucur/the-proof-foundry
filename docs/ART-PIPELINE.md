@@ -9,7 +9,7 @@
 - **Character kit is strict:** one face, one age, one build per character across every image; check each image against the kit and reroll on drift.
 - **Precision diagrams:** all math visuals are coded SVG/KaTeX, computed from real geometry, never cartoonish. If a diagram cannot be made right it is left out.
 - **The player character** is named by the player (default "Avi"); prompts and alt text never hardwire a name into the app. Ice hockey is the primary tie-in.
-- Next step (M5): regenerate art under these rules. The current Chapter I panels predate them.
+- Done (M5 to M15b): all 113 painted plates of v2.7.0-full-course were made under these rules.
 
 ## History: how the Chapter I art was made (superseded method)
 The sheet-and-crop steps below are a record of the 2026-12-13 art. Do not follow §2 and §3 for new art where they mention sheets, grids or cropping.

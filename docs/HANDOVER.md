@@ -1,6 +1,6 @@
 # HANDOVER · The Proof Foundry (zero-start)
 
-*Updated 2026-12-24 · build v2.7.0-full-course · owner: Alex Bucur · written for a bot that knows nothing about this project and has no access to the previous bot's computer, storage or chat history.*
+*Updated 2026-12-29 (zero-start handover refresh; live site runtime unchanged) · build v2.7.0-full-course · owner: Alex Bucur · written for a bot that knows nothing about this project and has no access to the previous bot's computer, storage or chat history.*
 
 Everything needed to continue is in this repo. Read `READ-ME-FIRST.md` (workflow rules box) and `STATUS.md` first. The rules are **non-negotiable**: `docs/WORKFLOW-RULES.md`.
 
@@ -40,13 +40,15 @@ Pinned versions: `sympy==1.14.0`, `mpmath==1.3.0`, `networkx==3.7`, `playwright=
 
 ## 4. QA gate (must be 100% green before any package)
 ```bash
-node tools/export_items.js                     # 30 items x 200 seeds, no self-grade failures
-python3 tests/verify_math.py                   # independent re-derivation
-node tools/check_tex.js tools/out-tex.json
-node tools/check_tex.js tools/tex-assay.json
-for n in 1 2 3 4; do python3 tools/test_stage_m$n.py; done
+. .venv/bin/activate
+node tools/export_items.js                     # every Assay item x 200 seeds, all shelves; writes tools/items.json, tools/out-tex.json, tools/tex-assay.json
+python3 tests/verify_math.py                   # independent re-derivation; expect 97,866 passed, 0 failed
+node tools/check_tex.js tools/out-tex.json     # Chapter I lesson TeX; expect checked 166, bad 0
+node tools/check_tex.js tools/tex-assay.json   # every TeX string, all shelves; expect checked 11,967, bad 0
+python3 tools/test_stage_m15a.py               # full-course stage suite (Finale + all shelves); expect 12,786 passed, 0 failed
+for n in 1 2 4; do python3 tools/test_stage_m$n.py; done   # regressions; expect 0 failed
 ```
-The stage suites cover 1024×768, 1180×820, 1366×1024 and 1440×900: no page scroll, 16 px and 44 px floors, no console errors or external requests, every Assay item right and wrong, redirects, save persistence and a real offline run. `tools/test_v1.py` tested the v1 pages and is retired.
+Run `export_items.js` first on a fresh clone: `tools/items.json` and `tools/tex-assay.json` are generated and not committed. The per-shelf suites `test_stage_m3.py` and `m6a` to `m14a` are still in `tools/` for targeted checks. The stage suites cover 1024×768, 1180×820, 1366×1024 and 1440×900: no page scroll, 16 px and 44 px floors, no console errors or external requests, every Assay item right and wrong, redirects, save persistence and a real offline run. `tools/test_v1.py` tested the v1 pages and is retired. Screenshots go to `tools/shots/` (not committed).
 
 ## 5. Data formats
 - **Chapter I content source:** `docs/plans/src/c_l12.py`, `c_l34.py` (lessons L1..L4 as Python dicts: `panels`, `toy`, `forge`, `plate`, `log`, `margin`, `codex`), `c_checkride.py`, `c_extra.py` (Scrap Heap pins, vault ledger), `c_common.py` (cast descriptions, style string, speakers). `python3 tools/gen_data.py` is idempotent and writes the generated files below. **Do not hand-edit generated files.**
@@ -68,13 +70,30 @@ See `docs/ART-PIPELINE.md` ("Current rules") and `docs/ART-PLAN.md`: generate di
 ## 8. Packaging (flat tar, checksum, manifest)
 ```bash
 python3 tools/gen_sw.py                                   # refresh sw.js after any file or version change
-python3 tools/package_release.py 1.1.2 --out ../releases --qa "math 13640/13640; tex 166/0 bad; test_v1 2335/2335"
-( cd ../releases && sha256sum -c site-v1.1.2.tar.gz.sha256 )
+mkdir -p /workspace/tpf-backups
+python3 tools/package_release.py 2.7.0-full-course --out /workspace/tpf-backups --qa "math 97866/97866; tex 11967/0 bad; m15a 12786/12786; m1 m2 m4 0 failed"
+( cd /workspace/tpf-backups && sha256sum -c site-v2.7.0-full-course.tar.gz.sha256 )
 ```
-This writes `site-v<V>.tar.gz` (flat: files at the archive root, no wrapper folder, same layout as the repo root), `.sha256` and `.manifest.txt` (header with size/file count/QA + sorted file list). It excludes `.git`, `.venv`, `node_modules`, `tools/shots`, `tools/items.json`, `__pycache__`, `*.pyc`, `*.log` and fails if any file is ≥ 50 MB or the archive ≥ 95 MB. Keep archives for the previous 1–2 releases (rule 5). **Fresh-clone dry run:** extract the archive into an empty folder and run §3–§4 there before handing it over.
+This writes `site-v<V>.tar.gz` (flat: files at the archive root, no wrapper folder, same layout as the repo root), `.sha256` and `.manifest.txt` (header with size/file count/QA + sorted file list). It excludes `.git`, `.venv`, `node_modules`, `tools/shots`, `tools/items.json`, `__pycache__`, `*.pyc`, `*.log` and fails if any file is ≥ 50 MB or the archive ≥ 95 MB. Keep only the latest 2 archives (rule 5). On a new account `/workspace/tpf-backups/` starts empty: the previous bot's local archives are not in the repo; the latest two remote `backup/main-*` branches on GitHub are the durable backups. **Fresh-clone dry run:** extract the archive into an empty folder and run §3–§4 there before handing it over.
 
-## 9. Publish (Alex must say "publish" or have authorised the batch)
-Publish directly from your own computer with the GitHub token in the vault (skill `proof-foundry-publish`): backup branch first (keep two), replace `main` keeping the structure, STATUS follow-up commit, then check the live pages return 200 and `sw.js` shows the new cache name. Never write a token into the repo.
+## 9. Publish (only when Alex says "publish" for that release)
+Publish **directly from your own computer**; do not call Grok Build or a cloud coding agent (skill `proof-foundry-publish`, checklist `handover/PUBLISH-PROMPT-TEMPLATE.md`).
+1. Alex stores a fine-grained GitHub token with write access to this repo in the vault as the environment secret `PROOF_FOUNDRY_GITHUB_TOKEN`. Use it only through an ephemeral askpass script:
+```bash
+umask 077
+printf '#!/bin/sh\ncase "$1" in Username*) echo x-access-token;; *) echo "$PROOF_FOUNDRY_GITHUB_TOKEN";; esac\n' > /tmp/pf-askpass.sh
+chmod 700 /tmp/pf-askpass.sh
+GIT_ASKPASS=/tmp/pf-askpass.sh GIT_TERMINAL_PROMPT=0 git push origin <backup-branch>
+# ... push main the same way ...
+rm -f /tmp/pf-askpass.sh
+git config --local --get-regexp 'token|extraheader' || echo "no token in .git/config"
+```
+2. Push `backup/main-<sha>` pointing at the current live `main` **before** changing `main`.
+3. Replace `main` with the verified archive, keeping its root structure; commit and push.
+4. Follow-up commit marking `STATUS.md` Published (version and date); push.
+5. Check the live `index.html` and `sw.js` return HTTP 200 and `sw.js` carries the new cache name.
+6. Prune remote backup branches to the latest two only with Alex's OK (already given on 2026-12-24).
+Never write a token into the repo, `.git/config`, docs or logs. Clean reports omit SHAs and hashes.
 
 ## 10. Known issues
 - The Proof Log has no stage screen yet. Admin and archive keep the v1 styling.
@@ -85,4 +104,4 @@ Publish directly from your own computer with the GitHub token in the vault (skil
 See `PATCH-LIST.md`.
 
 ## 12. What you must ask Alex for (not in the repo)
-See `handover/OWNER-MUST-SUPPLY.md` (Demo passcode for the optional hash check, any real photo references he wants used privately, the generator/storage access you will have, his approval for each milestone and publish).
+See `handover/OWNER-MUST-SUPPLY.md` (the vault secret `PROOF_FOUNDRY_GITHUB_TOKEN` for publishing, the Demo or Professor passcode only if rotating or testing, any real photo references he wants used privately, image-generation access on the new account, his review of the published course, and his approval for each milestone and publish).

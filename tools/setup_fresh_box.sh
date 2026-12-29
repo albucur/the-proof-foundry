@@ -10,8 +10,10 @@ python3 -m venv .venv
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -r requirements-docs.txt      # optional: plan-doc generators and image helpers
-python -m playwright install chromium     # headless browser for tools/test_v1.py
+python -m playwright install chromium     # headless browser for the stage suites (tools/test_stage_*.py)
 # If Chromium then fails to launch for missing system libraries, run once as root:
 #   python -m playwright install-deps chromium
 echo "python: $(python -V)  node: $(node -v)  playwright: $(pip show playwright | sed -n 2p)"
-echo "setup done. Next: node tools/export_items.js && python tests/verify_math.py && node tools/check_tex.js tools/out-tex.json && python tools/test_v1.py"
+echo "setup done. Next (QA gate, see docs/HANDOVER.md section 4):"
+echo "  node tools/export_items.js && python3 tests/verify_math.py && node tools/check_tex.js tools/out-tex.json && node tools/check_tex.js tools/tex-assay.json"
+echo "  python3 tools/test_stage_m15a.py && for n in 1 2 4; do python3 tools/test_stage_m\$n.py; done"

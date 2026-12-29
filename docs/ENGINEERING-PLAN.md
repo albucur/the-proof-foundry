@@ -23,7 +23,7 @@
 | Network | Zero external requests, online and offline |
 | Art | Mandatory dual backup: persistent store + staging branch |
 | Release | Clean-clone builds in a fresh build folder; overlay tarball + .sha256 + .manifest.txt in the store |
-| Publish | CloudAgent publish flow only after the owner says “publish”; clean publish report without SHAs or hashes |
+| Publish | Direct publish from the bot's own computer with the vault GitHub token, only after the owner says “publish” (superseded the earlier cloud-agent flow on 2026-12-24); clean publish report without SHAs or hashes |
 
 
 ### 8.3 Milestone roadmap
